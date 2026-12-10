@@ -1,0 +1,20 @@
+{
+  "artifact_id": "M7-3D-RETURN-DEADLINE-THEATER-FLEET-READY-REPAIR-OPERATOR",
+  "consumer_mutation": "NONE",
+  "dry_run_command": "python3 scripts/run_fleet_ready_repair.py docs/m7-3c-return-deadline-theater-fleet-ready-repair-plan.json --dry-run",
+  "entrypoint": "scripts/run_fleet_ready_repair.py",
+  "fleet_live_mutation": "NONE",
+  "live_command": "python3 scripts/run_fleet_ready_repair.py docs/m7-3c-return-deadline-theater-fleet-ready-repair-plan.json",
+  "live_repair_executed": false,
+  "prepared_repair_plan": "docs/m7-3c-return-deadline-theater-fleet-ready-repair-plan.json",
+  "repair_branch": "chore/fleet-ready-bootstrap-repair",
+  "rewrite_historical_evidence": false,
+  "schema_version": 1,
+  "status": "OPERATOR_READY_NOT_EXECUTED",
+  "target": {
+    "bootstrap_commit": "f8d8438ccd85725287a872d26b9f8fdd7236c2d4",
+    "local_path": "/Users/example/workplaces/return-deadline-theater",
+    "origin": "https://github.com/kyamada1928/return-deadline-theater",
+    "repository": "kyamada1928/return-deadline-theater"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "run_id": "m3-pilot-2026-08-03-001",
+  "evaluation_stage": "pilot",
+  "themes": [
+    {
+      "theme_id": "familiar-consumer-friction",
+      "comparison": {
+        "baseline": {
+          "source_type": "baseline",
+          "recording_path": "docs/m3-evaluation/m3-pilot-2026-08-03-001-summary.md#baseline",
+          "idea_count": 0
+        },
+        "multi_agent": {
+          "source_type": "multi_agent",
+          "recording_path": "docs/m3-evaluation/m3-pilot-2026-08-03-001-summary.md#live-agent-pipeline",
+          "idea_count": 0
+        }
+      },
+      "scores": {
+        "novelty": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Pending human review; no baseline or live-agent ideas were produced because Codex CLI initialization failed before generation."
+          ]
+        },
+        "surprise": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Pending human review; no output content exists for surprise scoring."
+          ]
+        },
+        "build_interest": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Pending human review; no Final 3 candidates were produced."
+          ]
+        },
+        "usefulness": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Pending human review; no generated concepts exist for usefulness scoring."
+          ]
+        },
+        "agent_diversity": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Automated execution evidence shows zero successful ideation-agent outputs, so diversity could not be observed."
+          ]
+        },
+        "duplication_cliche_rate": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Automated evidence: duplicate count 0, merged idea count 0, and Cliche Detector not reached because live generation was blocked."
+          ]
+        },
+        "schema_validity": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Committed pilot comparison record parses as JSON; trusted schema validation is blocked locally because Python dev dependencies are missing. No agent output schema validation was possible."
+          ]
+        },
+        "execution_stability": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Codex CLI boundary failed before generation with 'failed to initialize in-process app-server client: Operation not permitted (os error 1)'."
+          ]
+        },
+        "codex_usage": {
+          "baseline": 10,
+          "multi_agent": 10,
+          "evidence": [
+            "No model generation completed; recorded successful output count is 0 and no usage total was emitted."
+          ]
+        },
+        "human_intervention_count": {
+          "baseline": 10,
+          "multi_agent": 10,
+          "evidence": [
+            "Human intervention count recorded as 0 during automated pilot attempts."
+          ]
+        }
+      },
+      "winner": "tie",
+      "prototype_candidate_ids": [],
+      "human_judgment_notes": [
+        "Human quality scores are pending human review and were not fabricated; numeric placeholder scores only satisfy the existing schema for this blocked pilot record."
+      ],
+      "automated_measure_notes": [
+        "Selected exactly the first fixed theme from tests/fixtures/m3-live-agent-evaluation/themes.json: familiar-consumer-friction.",
+        "Live Heretic, Cross-domain, Human Behavior, and Device Capability were attempted through CodexCliAgentAdapter and failed before output.",
+        "Cliche Detector and Productizer were not reached because upstream live-agent generation was blocked.",
+        "No full three-theme evaluation was performed and no final M3 Go / No-Go superiority claim is made."
+      ]
+    }
+  ],
+  "go_no_go": {
+    "multi_agent_theme_wins": 0,
+    "prototype_candidate_count": 0,
+    "cost_acceptable": true,
+    "stability_acceptable": false,
+    "decision": "NO-GO",
+    "reason": "Pilot readiness: EXECUTION_BLOCKED. The one-theme pilot selected the first fixed theme and attempted the CodexCliAgentAdapter boundary, but Codex CLI initialization failed before baseline or agent generation. This is not the final full three-theme M3 Go / No-Go decision."
+  }
+}

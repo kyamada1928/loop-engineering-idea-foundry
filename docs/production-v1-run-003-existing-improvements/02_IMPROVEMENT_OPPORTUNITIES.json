@@ -1,0 +1,99 @@
+[
+  {
+    "opportunity_id": "OPP-001",
+    "problem": "Existing shelf editing screen is not implemented",
+    "target_user": "unknown: target users are not explicitly identified in repository evidence",
+    "rationale": "A published or draft shelf cannot be revised through an explicit editing workflow.",
+    "proposed_change": "Add a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.",
+    "expected_user_value": "Users can correct or improve a shelf after initial creation instead of recreating it.",
+    "scope_estimate": "medium",
+    "risks": [
+      "Editing rules may affect draft, private, and published shelf states differently"
+    ],
+    "dependencies": [
+      "ShelfService.saveShelfDraft",
+      "MyShelves list",
+      "shelves and shelf_books schema"
+    ],
+    "source_context": [
+      "README.md#未実装",
+      "implementation_summary.md#残課題"
+    ],
+    "priority_signal": {
+      "score": 9,
+      "reason": "explicit product gap on a core shelf-management workflow"
+    }
+  },
+  {
+    "opportunity_id": "OPP-002",
+    "problem": "openBD ISBN enrichment is not implemented",
+    "target_user": "unknown: target users are not explicitly identified in repository evidence",
+    "rationale": "BookSearchService keeps openBD as a service-layer TODO for better metadata and cover enrichment.",
+    "proposed_change": "Add openBD lookup behind the existing BookSearchService extension point when an ISBN is available.",
+    "expected_user_value": "Book entries become more complete with less manual correction.",
+    "scope_estimate": "small",
+    "risks": [
+      "External metadata may be incomplete or inconsistent with Google Books results"
+    ],
+    "dependencies": [
+      "BookSearchService",
+      "Google Books result identifiers"
+    ],
+    "source_context": [
+      "README.md#未実装",
+      "TonariNoHondana/Services/BookSearchService.swift"
+    ],
+    "priority_signal": {
+      "score": 8,
+      "reason": "explicit TODO with contained service boundary"
+    }
+  },
+  {
+    "opportunity_id": "OPP-003",
+    "problem": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+    "target_user": "unknown: target users are not explicitly identified in repository evidence",
+    "rationale": "README and ShelfService both identify a future random_key approach for scaling random shelf selection.",
+    "proposed_change": "Design a migration and service change for random_key-based public shelf retrieval.",
+    "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+    "scope_estimate": "medium",
+    "risks": [
+      "Migration and RLS behavior need careful validation"
+    ],
+    "dependencies": [
+      "supabase/schema.sql",
+      "ShelfService.fetchRandomShelf"
+    ],
+    "source_context": [
+      "README.md#今後の拡張予定",
+      "TonariNoHondana/Services/ShelfService.swift"
+    ],
+    "priority_signal": {
+      "score": 7,
+      "reason": "documented scalability path, but likely not urgent before volume grows"
+    }
+  },
+  {
+    "opportunity_id": "OPP-004",
+    "problem": "Admin report review screen is planned but not implemented",
+    "target_user": "unknown: target users are not explicitly identified in repository evidence",
+    "rationale": "The product can report shelves, but repository evidence only lists an admin review screen as future work.",
+    "proposed_change": "Define an operator review workflow for reported shelves before building moderation automation.",
+    "expected_user_value": "Reported content can be reviewed consistently by operators.",
+    "scope_estimate": "medium",
+    "risks": [
+      "Admin permissions and moderation policy are not yet specified in repository evidence"
+    ],
+    "dependencies": [
+      "ReportService",
+      "reports table"
+    ],
+    "source_context": [
+      "README.md#今後の拡張予定",
+      "supabase/schema.sql"
+    ],
+    "priority_signal": {
+      "score": 6,
+      "reason": "useful trust/safety workflow with unspecified admin requirements"
+    }
+  }
+]

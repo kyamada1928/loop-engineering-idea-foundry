@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/evolution-proposal.schema.json",
+  "title": "Evolution Proposal",
+  "description": "Rankable proposal contract for Existing Product Evolution candidates.",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "rank",
+    "title",
+    "problem_opportunity",
+    "target_user",
+    "rationale",
+    "proposed_change",
+    "expected_user_value",
+    "scope_estimate",
+    "risks",
+    "dependencies",
+    "evidence",
+    "priority_signal"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+    "rank": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "problem_opportunity": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "target_user": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "rationale": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "proposed_change": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "expected_user_value": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "scope_estimate": { "type": "string", "enum": ["small", "medium", "large"] },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "priority_signal": {
+      "type": "object",
+      "required": ["score", "reason", "signals"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "signals": {
+          "type": "object",
+          "required": [
+            "user_value",
+            "problem_importance",
+            "implementation_scope",
+            "dependency_risk",
+            "evidence_strength"
+          ],
+          "properties": {
+            "user_value": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "problem_importance": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "implementation_scope": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "dependency_risk": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "evidence_strength": { "type": "integer", "minimum": 1, "maximum": 10 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

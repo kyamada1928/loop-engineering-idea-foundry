@@ -1,0 +1,17 @@
+{
+  "artifact_id": "PRODUCTION-V1-RUN-002-AGENT-READY-GATE-PROMPT",
+  "external_mutations": [
+    "telegram_message_sent"
+  ],
+  "observed_at": "2026-08-24T12:50:00Z",
+  "prompt_text": "Production V1 Controlled Run #002\nRun ID: production-v1-20260824-001\nNext gate: WAITING_AGENT_READY_CONFIRMATION\nTarget repository: kyamada1928/BookShelf\nWork item: PV1-002-BOOKSHELF-EVO-006 / PV1-EVO-006\nPrepared artifacts:\n- docs/production-v1-run-002-common-handoff.json\n- docs/production-v1-run-002-issue-draft.json\n- docs/production-v1-run-002-issue-preview.md\nRequired human action: review the prepared Issue draft, create/confirm the GitHub Issue only if acceptable, then add agent:ready manually.\nConsequence: adding agent:ready is the formal implementation handoff to koki-agent-kit for this existing-project work item.\nThis is NOT koki-agent-kit implementation write approval, does NOT mutate Fleet, does NOT start Codex by itself, does NOT approve PR merge, and does NOT change sandbox/verification/Quality Gate policy.\nNo Telegram button is used for this gate because the implemented M8.1 button adapter is scoped to Product Decision callbacks only.",
+  "required_human_action": "Review the prepared Issue draft, create or confirm the GitHub Issue only if acceptable, then add agent:ready manually.",
+  "run_id": "production-v1-20260824-001",
+  "schema_version": 1,
+  "state": "WAITING_AGENT_READY_CONFIRMATION",
+  "telegram_button_used": false,
+  "telegram_message_reference": {
+    "messageId": "515",
+    "provider": "telegram"
+  }
+}

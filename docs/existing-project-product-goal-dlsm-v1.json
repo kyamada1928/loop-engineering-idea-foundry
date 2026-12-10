@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "existing-project-product-goal",
+  "goal_id": "DLSM-V1",
+  "title": "Development Loop Self-Maintenance V1",
+  "ingress_status": "INGRESS_READY",
+  "product": {
+    "product_id": "DLSM-V1",
+    "product_name": "Development Loop Self-Maintenance V1",
+    "repository": "kyamada1928/loop-engineering-product"
+  },
+  "objective": "Repair the autonomous Development Loop itself before HABIT Operations Loop V1 proceeds to S6 Publish. Fix bounded machine identity, make a fresh S6 Human Decision possible, then persist Discord Human Gate evidence, require two-step confirmation, retire Telegram from Development Loop human-facing communication, and move remaining mutable Production V1 runtime state out of git-managed docs.",
+  "authority": {
+    "product_decision_approved": false,
+    "issue_ready_approved": false,
+    "agent_ready_allowed": false,
+    "implementation_started": false,
+    "live_publish_enabled": false,
+    "continuous_loop_resumed": false,
+    "run_006_modified": false,
+    "human_authority": "discord"
+  },
+  "ordering": [
+    "DLSM-V1-M1",
+    "DLSM-V1-M2",
+    "DLSM-V1-M3",
+    "maintenance_complete",
+    "fresh_habit_s6_product_decision"
+  ],
+  "must_not_resume_automatically": [
+    "HABIT Operations Loop V1 S6 Publish",
+    "DEC-CFB-IDEA-2026-002-15-HABIT-OPS-V1-S6",
+    "BookShelf continuous loop"
+  ],
+  "invalidated_historical_decision": {
+    "decision_id": "DEC-CFB-IDEA-2026-002-15-HABIT-OPS-V1-S6",
+    "reason": "human-disputed-unconsumed-selection",
+    "consumed": false,
+    "product_authority_granted": false,
+    "fresh_decision_required_after_maintenance": true
+  },
+  "out_of_scope": [
+    "HABIT Operations Loop V1 S6 Publish implementation",
+    "channel posting or habit replies",
+    "HABIT Operations Loop V1 S7 and S8",
+    "Resuming the BookShelf continuous loop",
+    "BookShelf Issue 14",
+    "Changing HABIT Operations Loop V1 S1-S5 history",
+    "Using the invalidated S6 selection as product authority"
+  ],
+  "risks": [
+    "A bounded machine identifier could collide with a recorded legacy identifier.",
+    "The invalidated S6 selection could be mistaken for product authority.",
+    "M2 actor evidence for kit Write and Merge decisions lives in koki-agent-kit. This loop issues one repository per slice. If that evidence cannot land in loop-engineering-product, M2 must record a follow-on existing-project slice for the kit repository through the same Development Loop.",
+    "Telegram could remain a silent fallback when Discord is unavailable.",
+    "Disabling the OpenClaw Telegram connection could break a non-Development-Loop workflow that still depends on it."
+  ],
+  "dependencies": [
+    "M1 is implemented in kyamada1928/loop-engineering-product",
+    "M1 completes before M2",
+    "M2 completes before M3",
+    "Maintenance completion does not consume DEC-CFB-IDEA-2026-002-15-HABIT-OPS-V1-S6",
+    "A fresh S6 Product Decision is a separate later Human Decision"
+  ],
+  "implementation_slices": [
+    {
+      "slice_id": "DLSM-V1-M1",
+      "order": 1,
+      "name": "Bounded Identity & S6 Recovery",
+      "issue_scope": true,
+      "summary": "Fix generic machine ID generation so lineage-derived IDs stay deterministic, ASCII-safe, collision-resistant, and inside downstream schema limits. Do not hard-code HABIT. Leave recorded legacy IDs unchanged. A read-only S6 preview must succeed without creating an Issue, and a disputed unconsumed Product Decision must be supersedable so a fresh Human Decision can be issued."
+    },
+    {
+      "slice_id": "DLSM-V1-M2",
+      "order": 2,
+      "name": "Discord Human Gate Evidence, Confirmation & Telegram Retirement",
+      "issue_scope": false,
+      "summary": "Persist immutable Discord interaction evidence for Human Gates: interaction ID, actor user ID, guild ID, channel ID, message ID, decision ID, resolved callback, raw component/custom ID when available, received_at, gateway boot/session identity, append result, and consume result. Fix missing actor evidence on kit Write Approval and Merge Approval. Require two explicit confirmation steps from the same actor before Issue Ready, Write Approval, Merge Approval, or Publish Approval; the first click must not perform the canonical mutation; duplicate confirmation is exactly-once; expired confirmation must not mutate external state. Discord is the sole human-facing operational interface. Route all Development Loop human-facing messages to Discord: Product Decision, Issue Ready, Write Approval, Merge Approval, Recovery, blocked notifications, verification failure, implementation failure, completion, warnings requiring operator attention, lifecycle status intended for humans, and future HABIT Publish Approval. Retire Telegram from Development Loop human-facing communication for Human Decisions, blocked notifications, errors, recovery notices, completion notices, and operational warnings. Send zero human-facing Telegram messages. Do not fallback to Telegram when Discord is unavailable; fail closed and preserve pending Human Decision and operator notification state. Investigate whether Telegram is used outside the Development Loop; if no required non-Development-Loop dependency remains, M2 may disable or remove the Telegram channel connection from live OpenClaw configuration without exposing credentials; if another supported workflow still depends on Telegram, keep that connection, ensure Development Loop sends zero Telegram messages, and report the remaining unrelated dependency. Tests make no real Discord or Telegram sends. Issue Ready human-facing presentation must show the program title and slice title (for this program: Development Loop Self-Maintenance V1 / M1 — Bounded Identity & S6 Recovery, and the equivalent canonical names for later slices) instead of Program=unspecified or a raw slice dictionary string, without changing canonical underlying data. If kit actor evidence cannot be changed from loop-engineering-product, open a follow-on existing-project slice for that repository through this same loop.",
+      "acceptance_criteria": [
+        "Development Loop sends zero human-facing Telegram messages.",
+        "Human Decision authority remains Discord.",
+        "blocked notification is delivered to Discord.",
+        "Discord unavailable does not cause Telegram fallback; the Loop fails closed and preserves pending Human Decision and operator notification state.",
+        "Write Approval and Merge Approval actor evidence is persisted.",
+        "Discord interaction ID is persisted where Discord supplies it, together with actor user ID, guild ID, channel ID, message ID, decision ID, resolved callback, raw component/custom ID when available, received_at, gateway boot/session identity, append result, and consume result.",
+        "High-impact actions Issue Ready, Write Approval, Merge Approval, and Publish Approval require two explicit human steps.",
+        "The same actor is required for confirmation.",
+        "Duplicate confirmation is exactly-once.",
+        "Expired confirmation does not mutate external state.",
+        "Tests make no real Discord or Telegram sends.",
+        "Issue Ready presentation shows canonical program and slice titles without changing underlying data.",
+        "Telegram channel connection is disabled or removed from live OpenClaw configuration only when no required non-Development-Loop dependency remains; otherwise Development Loop sends zero Telegram messages and reports the remaining dependency.",
+        "No credentials, API keys, bot tokens, or resolved SecretRef values are printed or committed."
+      ]
+    },
+    {
+      "slice_id": "DLSM-V1-M3",
+      "order": 3,
+      "name": "Remaining Runtime State Cleanup",
+      "issue_scope": false,
+      "summary": "Move remaining mutable Production V1 runtime state, especially docs/m9-*.json writes, into the canonical atomic state store under the production-v1 state root. Inspect stale M8 runtime copies, the stale Issue Ready pointer, hard-coded reissued -S1 naming, and obsolete simulation worktree residue. Split unrelated cleanup into separate maintenance slices instead of one giant Issue."
+    }
+  ],
+  "issue_scope": {
+    "slice_id": "DLSM-V1-M1",
+    "name": "Bounded Identity & S6 Recovery",
+    "later_slices_excluded": [
+      "DLSM-V1-M2",
+      "DLSM-V1-M3"
+    ]
+  },
+  "human_facing_transport": {
+    "authority": "discord",
+    "human_facing_operational_interface": "discord",
+    "telegram_human_facing": "retired",
+    "discord_unavailable": "fail_closed",
+    "telegram_fallback_forbidden": true,
+    "connection_retirement": "disable_or_remove_openclaw_telegram_channel_only_if_no_required_non_development_loop_dependency_remains"
+  }
+}

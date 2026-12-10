@@ -1,0 +1,13 @@
+{
+  "product_id": "IDEA-2026-007",
+  "source_run": "2026-07-28-borrowed-silence",
+  "target_repository": "example/borrowed-silence",
+  "implementation_phase": "mvp-01",
+  "objective": "Build a local prototype.",
+  "user_flows": ["Sender creates a token"],
+  "implementation_scope": ["Token creation form"],
+  "out_of_scope": ["Public feed"],
+  "acceptance_criteria": ["A user can create a token."],
+  "technical_constraints": ["No OpenAI API usage"],
+  "protected_paths": []
+}

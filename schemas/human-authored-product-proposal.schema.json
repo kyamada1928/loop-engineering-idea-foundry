@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/human-authored-product-proposal.schema.json",
+  "title": "Human-authored Product Proposal",
+  "description": "Ingress input for a human-authored New Product proposal. JSON is the machine contract; Markdown is source evidence only.",
+  "type": "object",
+  "required": [
+    "source_type",
+    "title",
+    "source_document",
+    "submitted_by",
+    "submitted_at",
+    "summary"
+  ],
+  "properties": {
+    "source_type": { "type": "string", "const": "human-authored-product-proposal" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "source_document": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "submitted_by": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "submitted_at": { "type": "string", "minLength": 1, "format": "date-time" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 }
+  },
+  "additionalProperties": false
+}

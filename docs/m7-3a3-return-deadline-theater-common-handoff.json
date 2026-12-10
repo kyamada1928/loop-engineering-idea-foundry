@@ -1,0 +1,53 @@
+{
+  "acceptance_criteria": [
+    "A user can add a return candidate with product name, store / source, purchase date, and return deadline or return-window information.",
+    "The application displays the effective return deadline.",
+    "The application displays the number of days remaining until the deadline.",
+    "A return candidate has a small checklist / task flow representing the practical steps required before return completion.",
+    "Active return candidates can be ordered by urgency / nearest deadline.",
+    "A user can mark an item as Returned or Kept.",
+    "Returned / Kept items no longer appear in the active return list and remain inspectable as history.",
+    "Application state survives a normal browser reload using an appropriate simple persistence mechanism for the first implementation.",
+    "Core domain logic is covered by tests for deadline / remaining-time calculation, urgency ordering or classification, and terminal Returned / Kept state behavior."
+  ],
+  "dependencies": [],
+  "implementation_phase": "controlled bootstrap MVP",
+  "objective": "Create a minimal web application where a user can register a return candidate, see its return deadline and remaining time, manage a simple return-task flow, and mark the item as Returned or Kept.",
+  "out_of_scope": [
+    "Amazon API integration",
+    "automatic EC-site integration",
+    "email purchase extraction",
+    "receipt OCR",
+    "native mobile application",
+    "push notifications",
+    "user accounts",
+    "cloud synchronization",
+    "payment functionality",
+    "AI return recommendations",
+    "multi-user collaboration"
+  ],
+  "product_id": "IDEA-2026-003",
+  "repository_intent": "kyamada1928/return-deadline-theater",
+  "request_type": "new-project",
+  "risks": [
+    "The trial validates the M7 bootstrap path, not commercial viability.",
+    "Deadline calculations and terminal item states need precise tests to avoid misleading urgency displays."
+  ],
+  "selected_idea_id": "IDEA-2026-003",
+  "source_run": "m3-final-2026-08-13-001",
+  "source_system": "idea-foundry",
+  "title": "Recombined: Return Deadline Theater",
+  "traceability": {
+    "product_id": "IDEA-2026-003",
+    "request_type": "new-project",
+    "source_artifacts": [
+      "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+      "docs/m7-3a3-return-deadline-theater-product-definition.json"
+    ],
+    "source_candidate_id": "IDEA-2026-003",
+    "source_run": "m3-final-2026-08-13-001",
+    "source_system": "idea-foundry",
+    "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+  },
+  "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+}

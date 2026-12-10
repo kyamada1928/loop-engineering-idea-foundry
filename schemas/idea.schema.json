@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/idea.schema.json",
+  "title": "Idea",
+  "description": "Raw or mutated idea contract. JSON is the source of truth; Markdown is only a human-readable derivative.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "one_line",
+    "source_agent",
+    "core_experience",
+    "target_user",
+    "target_moment",
+    "novel_element",
+    "required_capabilities",
+    "risks",
+    "final_candidate_allowed"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^(H|C|B|D|M)-[0-9]{2,3}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "one_line": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "source_agent": {
+      "type": "string",
+      "enum": ["heretic", "cross-domain", "human-behavior", "device-capability", "mutation"]
+    },
+    "core_experience": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "target_user": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "target_moment": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "novel_element": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "required_capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "final_candidate_allowed": { "type": "boolean" },
+    "generation_index": { "type": "integer", "minimum": 1 },
+    "origin_idea_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(H|C|B|D|M)-[0-9]{2,3}$" },
+      "uniqueItems": true
+    },
+    "emotional_change": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "shareable_output": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "permission_risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "reusable_parts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "source_domain": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "source_structure": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "target_domain": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "transferred_mechanism": { "type": "string", "minLength": 1, "maxLength": 500 }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/common-handoff.schema.json",
+  "title": "Common Handoff",
+  "description": "Normalized implementation handoff contract for New Product Discovery and Existing Product Evolution.",
+  "type": "object",
+  "required": [
+    "request_type",
+    "source_system",
+    "work_item_id",
+    "source_run",
+    "title",
+    "objective",
+    "acceptance_criteria",
+    "out_of_scope",
+    "risks",
+    "dependencies",
+    "traceability"
+  ],
+  "properties": {
+    "request_type": { "type": "string", "enum": ["new-project", "existing-project"] },
+    "source_system": { "type": "string", "const": "idea-foundry" },
+    "work_item_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "source_run": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "traceability": {
+      "type": "object",
+      "required": ["source_system", "source_run", "work_item_id", "request_type"],
+      "properties": {
+        "source_system": { "type": "string", "const": "idea-foundry" },
+        "source_run": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "work_item_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "request_type": { "type": "string", "enum": ["new-project", "existing-project"] },
+        "source_candidate_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "product_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "proposal_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "proposal_rank": { "type": ["integer", "null"], "minimum": 1 },
+        "source_work_item_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+        },
+        "source_artifacts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "product_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "proposal_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "selected_idea_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "repository_intent": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "implementation_phase": { "type": "string", "minLength": 1, "maxLength": 160 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "request_type": { "const": "existing-project" } }, "required": ["request_type"] },
+      "then": {
+        "required": ["product_id", "repository", "proposal_id"],
+        "properties": {
+          "traceability": { "required": ["proposal_id", "repository"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "request_type": { "const": "new-project" } }, "required": ["request_type"] },
+      "then": {
+        "required": ["product_id", "selected_idea_id", "implementation_phase"],
+        "properties": {
+          "traceability": { "required": ["source_candidate_id", "product_id"] }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/human-authored-new-product-candidate.schema.json",
+  "title": "Human-authored New Product Candidate",
+  "description": "Canonical New Product Candidate identity after human-authored proposal ingress only. Not used for M3 discovery candidates. Does not grant product approval, repository creation, bootstrap eligibility, or agent:ready.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "candidate_id",
+    "source_type",
+    "source_system",
+    "source_track",
+    "source_run",
+    "title",
+    "summary",
+    "provenance",
+    "bootstrap_eligible",
+    "eligibility_reason",
+    "product_selection_status",
+    "repository_creation_approved",
+    "agent_ready_allowed",
+    "repository_approval_implied",
+    "idea_id",
+    "product_concept",
+    "target_user",
+    "problem_opportunity",
+    "proposed_product",
+    "implementation_scope",
+    "unresolved_risks"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "artifact_id": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "candidate_id": { "type": "string", "pattern": "^IDEA-[0-9]{4}-[0-9]{3,4}$" },
+    "source_type": { "type": "string", "const": "human-authored-product-proposal" },
+    "source_system": { "type": "string", "const": "idea-foundry" },
+    "source_track": { "type": "string", "const": "human-authored-product-proposal" },
+    "source_run": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "provenance": {
+      "type": "object",
+      "required": ["source_document", "submitted_by", "submitted_at"],
+      "properties": {
+        "source_document": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "submitted_by": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "submitted_at": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "bootstrap_eligible": { "type": "boolean", "const": false },
+    "eligibility_reason": { "type": "string", "minLength": 1 },
+    "product_selection_status": { "type": "string", "const": "pending" },
+    "repository_creation_approved": { "type": "boolean", "const": false },
+    "agent_ready_allowed": { "type": "boolean", "const": false },
+    "repository_approval_implied": { "type": "boolean", "const": false },
+    "idea_id": { "type": "string", "minLength": 1 },
+    "product_concept": { "type": "string", "minLength": 1 },
+    "target_user": { "type": "string", "minLength": 1 },
+    "problem_opportunity": { "type": "string", "minLength": 1 },
+    "proposed_product": { "type": "string", "minLength": 1 },
+    "implementation_scope": { "type": "string", "minLength": 1 },
+    "unresolved_risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

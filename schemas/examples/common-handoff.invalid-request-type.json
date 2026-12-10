@@ -1,0 +1,18 @@
+{
+  "request_type": "maintenance",
+  "source_system": "idea-foundry",
+  "work_item_id": "WORK-060",
+  "source_run": "m4-handoff",
+  "title": "Improve MapAlbum",
+  "objective": "Improve the flow.",
+  "acceptance_criteria": ["The flow works."],
+  "out_of_scope": ["Automatic GitHub Issue creation"],
+  "risks": ["workflow may be too narrow"],
+  "dependencies": [],
+  "traceability": {
+    "source_system": "idea-foundry",
+    "source_run": "m4-handoff",
+    "work_item_id": "WORK-060",
+    "request_type": "existing-project"
+  }
+}

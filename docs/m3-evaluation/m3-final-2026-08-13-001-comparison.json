@@ -1,0 +1,329 @@
+{
+  "run_id": "m3-final-2026-08-13-001",
+  "evaluation_stage": "final",
+  "themes": [
+    {
+      "theme_id": "familiar-consumer-friction",
+      "comparison": {
+        "baseline": {
+          "source_type": "baseline",
+          "recording_path": "runs/m3-final-2026-08-13-001/familiar-consumer-friction/BASELINE_OUTPUT.json",
+          "idea_count": 5
+        },
+        "multi_agent": {
+          "source_type": "multi_agent",
+          "recording_path": "runs/m3-final-2026-08-13-001/familiar-consumer-friction/12_FINAL_REPORT.json",
+          "idea_count": 10
+        }
+      },
+      "scores": {
+        "novelty": {
+          "baseline": 7,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for familiar-consumer-friction novelty on m3-final-2026-08-13-001."
+          ]
+        },
+        "surprise": {
+          "baseline": 6,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for familiar-consumer-friction surprise on m3-final-2026-08-13-001."
+          ]
+        },
+        "build_interest": {
+          "baseline": 7,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for familiar-consumer-friction build_interest on m3-final-2026-08-13-001."
+          ]
+        },
+        "usefulness": {
+          "baseline": 8,
+          "multi_agent": 7,
+          "evidence": [
+            "Human quality review recorded for familiar-consumer-friction usefulness on m3-final-2026-08-13-001."
+          ]
+        },
+        "agent_diversity": {
+          "baseline": 7,
+          "multi_agent": 7,
+          "evidence": [
+            "Human quality review recorded for familiar-consumer-friction agent_diversity on m3-final-2026-08-13-001."
+          ]
+        },
+        "duplication_cliche_rate": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "schema_validity": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "execution_stability": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "codex_usage": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "human_intervention_count": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        }
+      },
+      "winner": "multi_agent",
+      "prototype_candidate_ids": [
+        "IDEA-2026-003"
+      ],
+      "human_judgment_notes": [
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Recombined: Return Deadline Theater (IDEA-2026-003)."
+      ],
+      "automated_measure_notes": [
+        "All three fixed themes were executed in fixture order.",
+        "The normal-prompt baseline and live multi-agent pipeline were recorded separately.",
+        "Theme familiar-consumer-friction multi-agent status was passed."
+      ]
+    },
+    {
+      "theme_id": "physical-device-capability",
+      "comparison": {
+        "baseline": {
+          "source_type": "baseline",
+          "recording_path": "runs/m3-final-2026-08-13-001/physical-device-capability/BASELINE_OUTPUT.json",
+          "idea_count": 6
+        },
+        "multi_agent": {
+          "source_type": "multi_agent",
+          "recording_path": "runs/m3-final-2026-08-13-001/physical-device-capability/12_FINAL_REPORT.json",
+          "idea_count": 10
+        }
+      },
+      "scores": {
+        "novelty": {
+          "baseline": 7,
+          "multi_agent": 9,
+          "evidence": [
+            "Human quality review recorded for physical-device-capability novelty on m3-final-2026-08-13-001."
+          ]
+        },
+        "surprise": {
+          "baseline": 6,
+          "multi_agent": 9,
+          "evidence": [
+            "Human quality review recorded for physical-device-capability surprise on m3-final-2026-08-13-001."
+          ]
+        },
+        "build_interest": {
+          "baseline": 7,
+          "multi_agent": 9,
+          "evidence": [
+            "Human quality review recorded for physical-device-capability build_interest on m3-final-2026-08-13-001."
+          ]
+        },
+        "usefulness": {
+          "baseline": 8,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for physical-device-capability usefulness on m3-final-2026-08-13-001."
+          ]
+        },
+        "agent_diversity": {
+          "baseline": 6,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for physical-device-capability agent_diversity on m3-final-2026-08-13-001."
+          ]
+        },
+        "duplication_cliche_rate": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "schema_validity": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "execution_stability": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "codex_usage": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "human_intervention_count": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        }
+      },
+      "winner": "multi_agent",
+      "prototype_candidate_ids": [
+        "IDEA-2026-004"
+      ],
+      "human_judgment_notes": [
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Stranger: Queue Shape Sense (IDEA-2026-004)."
+      ],
+      "automated_measure_notes": [
+        "All three fixed themes were executed in fixture order.",
+        "The normal-prompt baseline and live multi-agent pipeline were recorded separately.",
+        "Theme physical-device-capability multi-agent status was passed."
+      ]
+    },
+    {
+      "theme_id": "awkward-social-behavior",
+      "comparison": {
+        "baseline": {
+          "source_type": "baseline",
+          "recording_path": "runs/m3-final-2026-08-13-001/awkward-social-behavior/BASELINE_OUTPUT.json",
+          "idea_count": 8
+        },
+        "multi_agent": {
+          "source_type": "multi_agent",
+          "recording_path": "runs/m3-final-2026-08-13-001/awkward-social-behavior/12_FINAL_REPORT.json",
+          "idea_count": 10
+        }
+      },
+      "scores": {
+        "novelty": {
+          "baseline": 7,
+          "multi_agent": 9,
+          "evidence": [
+            "Human quality review recorded for awkward-social-behavior novelty on m3-final-2026-08-13-001."
+          ]
+        },
+        "surprise": {
+          "baseline": 7,
+          "multi_agent": 9,
+          "evidence": [
+            "Human quality review recorded for awkward-social-behavior surprise on m3-final-2026-08-13-001."
+          ]
+        },
+        "build_interest": {
+          "baseline": 7,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for awkward-social-behavior build_interest on m3-final-2026-08-13-001."
+          ]
+        },
+        "usefulness": {
+          "baseline": 8,
+          "multi_agent": 7,
+          "evidence": [
+            "Human quality review recorded for awkward-social-behavior usefulness on m3-final-2026-08-13-001."
+          ]
+        },
+        "agent_diversity": {
+          "baseline": 7,
+          "multi_agent": 8,
+          "evidence": [
+            "Human quality review recorded for awkward-social-behavior agent_diversity on m3-final-2026-08-13-001."
+          ]
+        },
+        "duplication_cliche_rate": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "schema_validity": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "execution_stability": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "codex_usage": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        },
+        "human_intervention_count": {
+          "baseline": 1,
+          "multi_agent": 1,
+          "evidence": [
+            "Execution evidence was recorded by the host-side M3 three-theme evaluation runner. Human quality scores were not fabricated."
+          ]
+        }
+      },
+      "winner": "multi_agent",
+      "prototype_candidate_ids": [
+        "IDEA-2026-004"
+      ],
+      "human_judgment_notes": [
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Stranger: Tiny Repair Signals (IDEA-2026-004)."
+      ],
+      "automated_measure_notes": [
+        "All three fixed themes were executed in fixture order.",
+        "The normal-prompt baseline and live multi-agent pipeline were recorded separately.",
+        "Theme awkward-social-behavior multi-agent status was passed."
+      ]
+    }
+  ],
+  "go_no_go": {
+    "multi_agent_theme_wins": 3,
+    "prototype_candidate_count": 2,
+    "cost_acceptable": true,
+    "stability_acceptable": true,
+    "decision": "GO",
+    "reason": "Quality criterion passed: multi_agent_theme_wins=3 and prototype_candidate_count=2. Stability criterion passed. Recovered usage was 252466 total tokens against the adopted threshold of 300000. Cost policy was adopted after run m3-final-2026-08-13-001. Usage-based OpenAI API billing was not used. Final decision is GO."
+  },
+  "cost_record": {
+    "total_tokens": 252466,
+    "input_tokens": 213494,
+    "cached_input_tokens": 158336,
+    "output_tokens": 38972,
+    "reasoning_output_tokens": 349,
+    "live_invocation_count": 15,
+    "threshold_total_tokens": 300000,
+    "usage_based_api_billing": false,
+    "provenance": "recovered post-run from all 15 Codex session completion records",
+    "policy_adopted_after_run": true
+  }
+}

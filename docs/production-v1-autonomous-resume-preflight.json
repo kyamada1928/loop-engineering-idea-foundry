@@ -1,0 +1,101 @@
+{
+  "artifact_id": "PRODUCTION-V1-AUTONOMOUS-RESUME-PHASE-1-PREFLIGHT",
+  "schema_version": 1,
+  "status": "READY_FOR_LIVE_RUN",
+  "supervisor_design": {
+    "entrypoint": "scripts/production_v1_supervisor.py",
+    "role": "bounded persistent continuation supervisor around scripts/production_v1_runner.py",
+    "loop": "polling loop with configurable interval, pid file, SIGTERM/SIGINT shutdown, active-run discovery, injected observation loading, and atomic state saves",
+    "does_not_reimplement": [
+      "Product Intelligence",
+      "M8/M8.1 decision validation",
+      "koki-agent-kit",
+      "Quality Gate",
+      "M9 feedback derivation"
+    ]
+  },
+  "observation_sources": {
+    "product_decision": "Exact pending decision_id/run_id from persisted context and M8/M8.1 callback evidence only.",
+    "github_issue_agent_ready": "Read-only Issue observations bound by exact work_item_id evidence; ambiguous matches fail closed.",
+    "koki_agent_kit": "Injected lifecycle observations for implementation_running and write_approval; write approval is observed, never granted.",
+    "pull_request_merge": "PR identity/state/merge_sha observations plus merge approval evidence; contradictory PR identities fail closed.",
+    "agent_done": "Terminal agent_done observation.",
+    "m9_feedback": "Terminal feedback remains owned by production_v1_runner advance_run feedback ingestion."
+  },
+  "authority_boundary": {
+    "continuation_authority_only": true,
+    "human_gates_unchanged": [
+      "product / improvement selection",
+      "Issue confirmation + agent:ready",
+      "koki-agent-kit implementation write approval",
+      "final merge approval"
+    ],
+    "forbidden": [
+      "choose product",
+      "create agent:ready",
+      "approve writes",
+      "approve merge",
+      "self-authorize Fleet",
+      "weaken sandbox",
+      "weaken verification",
+      "change Quality Gate policy",
+      "mutate target product repository",
+      "touch secrets or protected paths"
+    ]
+  },
+  "ordering_invariant": {
+    "required_order": [
+      "persist trusted run state",
+      "persist pending decision context",
+      "send Telegram prompt"
+    ],
+    "implemented_by": "build_product_prompt_transaction",
+    "tested_by": "tests/test_production_v1_supervisor.py::test_run_persisted_before_telegram_prompt"
+  },
+  "replay_results": {
+    "run_001": {
+      "status": "COMPLETE",
+      "manual_codex_resume_or_reconcile_required_with_supervisor": false,
+      "external_mutations": []
+    },
+    "run_002": {
+      "status": "COMPLETE",
+      "manual_codex_resume_or_reconcile_required_with_supervisor": false,
+      "external_mutations": []
+    }
+  },
+  "tests": {
+    "focused_test_file": "tests/test_production_v1_supervisor.py",
+    "coverage": [
+      "no active run",
+      "completed Run #001/#002 ignored",
+      "active persisted run discovery",
+      "multiple active run fail-closed behavior",
+      "exact pending decision binding",
+      "product approval/rejection auto-resume",
+      "unrelated callback ignored",
+      "Issue work_item binding and ambiguity",
+      "agent:ready observation",
+      "write approval observation without authority expansion",
+      "implementation reconciliation",
+      "PR identity binding",
+      "merged PR completion reconciliation",
+      "agent:done and M9 completion",
+      "idempotent repeated polling",
+      "restart/resume from persisted state",
+      "external state ahead of local state",
+      "contradictory state fail-closed behavior",
+      "no target repo mutation or secret authority"
+    ]
+  },
+  "verification": {
+    "latest_local_verify_observed": "./verify.sh PASS: 392 passed, 102 warnings",
+    "diff_check": "pending final run in task report"
+  },
+  "known_limitations": [
+    "Phase 1 observation adapters are intentionally thin and injectable; hosted SaaS dependencies are not introduced.",
+    "The checked-in LaunchAgent is a template only and is not installed or enabled.",
+    "Status messages reuse the existing Telegram transport conceptually; this implementation does not embed secrets or create a new send authority.",
+    "PASS must wait for a new real Production V1 run that completes with the supervisor operating and without manual Codex resume/reconcile instructions."
+  ]
+}

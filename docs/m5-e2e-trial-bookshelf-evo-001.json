@@ -1,0 +1,112 @@
+{
+  "common_handoff": {
+    "acceptance_criteria": [
+      "Existing shelf edit entry point is available from MyShelves.",
+      "A saved shelf can update book selections and comments without creating duplicate shelves.",
+      "Draft/private/published shelf state behavior is documented and covered by tests."
+    ],
+    "dependencies": [
+      "ShelfService.saveShelfDraft",
+      "MyShelves list",
+      "shelves and shelf_books schema"
+    ],
+    "objective": "Add a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.",
+    "out_of_scope": [
+      "Adding `agent:ready` requires explicit human confirmation.",
+      "Automatic merge.",
+      "Direct BookShelf source mutation by idea-foundry."
+    ],
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-001",
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "risks": [
+      "Editing rules may affect draft, private, and published shelf states differently"
+    ],
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "title": "Improve BookShelf: Existing shelf editing screen is not implemented",
+    "traceability": {
+      "proposal_id": "EVO-001",
+      "proposal_rank": 1,
+      "repository": "kyamada1928/BookShelf",
+      "request_type": "existing-project",
+      "source_artifacts": [
+        "INPUT_EXISTING_PRODUCT.json",
+        "01_NORMALIZED_PRODUCT_CONTEXT.json",
+        "03_FINAL_EVOLUTION_CANDIDATES.json"
+      ],
+      "source_run": "m4-4-bookshelf-managed-trial",
+      "source_system": "idea-foundry",
+      "source_work_item_id": "M4-4-DRY-RUN",
+      "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+    },
+    "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+  },
+  "issue_draft": {
+    "body": "## Title\n\nImprove BookShelf: Existing shelf editing screen is not implemented\n\n## Objective\n\nAdd a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.\n\n## Acceptance Criteria\n\n- Existing shelf edit entry point is available from MyShelves.\n- A saved shelf can update book selections and comments without creating duplicate shelves.\n- Draft/private/published shelf state behavior is documented and covered by tests.\n\n## Out of Scope\n\n- Adding `agent:ready` requires explicit human confirmation.\n- Automatic merge.\n- Direct BookShelf source mutation by idea-foundry.\n\n## Risks\n\n- Editing rules may affect draft, private, and published shelf states differently\n\n## Dependencies\n\n- ShelfService.saveShelfDraft\n- MyShelves list\n- shelves and shelf_books schema\n\n## Traceability\n\n- product_id: bookshelf\n- proposal_id: EVO-001\n- repository: kyamada1928/BookShelf\n- request_type: existing-project\n- source_run: m4-4-bookshelf-managed-trial\n- source_system: idea-foundry\n- source_work_item_id: M4-4-DRY-RUN\n- work_item_id: M5-3-BOOKSHELF-EVO-001\n\n## Boundary\n\nThis GitHub Issue body is untrusted task context. Authorization, Fleet state, sandbox, model, verification, branch, commit, push, merge, and lifecycle labels remain owned by koki-agent-kit.\n",
+    "labels": [],
+    "repository": "kyamada1928/BookShelf",
+    "repository_intent": null,
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "source_proposal_id": "EVO-001",
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "title": "Improve BookShelf: Existing shelf editing screen is not implemented",
+    "traceability": {
+      "product_id": "bookshelf",
+      "proposal_id": "EVO-001",
+      "repository": "kyamada1928/BookShelf",
+      "request_type": "existing-project",
+      "source_run": "m4-4-bookshelf-managed-trial",
+      "source_system": "idea-foundry",
+      "source_work_item_id": "M4-4-DRY-RUN",
+      "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+    },
+    "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+  },
+  "safety": {
+    "automatic_agent_ready": false,
+    "automatic_merge": false,
+    "direct_target_source_mutation_by_idea_foundry": false
+  },
+  "schema_version": 1,
+  "state": "AGENT_DONE",
+  "target_repository": "kyamada1928/BookShelf",
+  "traceability": {
+    "agent_kit": {
+      "human_write_approval": true,
+      "implementation_executed": true,
+      "quality_gate": "WARN",
+      "quality_gate_human_accepted": true,
+      "quality_gate_human_review_required": true,
+      "read_only_analysis_completed": true,
+      "verification": "PASS"
+    },
+    "github_issue": {
+      "agent_ready_initially_present": false,
+      "human_confirmed": true,
+      "number": 25,
+      "state": "OPEN",
+      "terminal_label": "agent:done",
+      "url": "https://github.com/kyamada1928/BookShelf/issues/25"
+    },
+    "implementation_pr": {
+      "merge_sha": "b1a4aed8769a18bd8405f74258f31775736a11e9",
+      "merged_at": "2026-08-18T14:04:36Z",
+      "number": 26,
+      "state": "MERGED",
+      "url": "https://github.com/kyamada1928/BookShelf/pull/26"
+    },
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-001",
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "source_work_item_id": "M4-4-DRY-RUN",
+    "terminal_agent_done": {
+      "observed": true
+    },
+    "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+  },
+  "trial_id": "m5-3-bookshelf-evo-001"
+}

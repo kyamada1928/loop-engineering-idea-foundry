@@ -1,0 +1,44 @@
+schemaVersion: 1
+agentKitVersion: 0.2.1
+project:
+  type: python
+  packageManager: none
+  buildSystem: none
+  dependencyManager: none
+  supportedExecutionOS:
+    - macos
+commands: {}
+verificationCommands:
+  - id: verify
+    argv:
+      - ./verify.sh
+verificationEnvironment:
+  python:
+    type: venv
+    requirements: requirements-dev.txt
+permissions:
+  writablePaths:
+    - agents/**
+    - docs/**
+    - knowledge/**
+    - schemas/**
+    - scripts/**
+    - templates/**
+    - tests/**
+    - README.md
+    - requirements-dev.txt
+    - verify.sh
+  protectedPaths:
+    - .env*
+    - .venv/**
+    - .pytest_cache/**
+    - runs/**
+    - state/**
+    - "**/*.pem"
+    - "**/*.key"
+limits:
+  maxRepairAttempts: 3
+  maxReviewAttempts: 2
+  maxChangedFiles: 20
+  maxChangedLines: 1000
+  timeoutMinutes: 30

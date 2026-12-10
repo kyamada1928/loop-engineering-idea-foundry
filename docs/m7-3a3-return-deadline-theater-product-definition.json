@@ -1,0 +1,64 @@
+{
+  "artifact_id": "docs/m7-3a3-return-deadline-theater-product-definition.json",
+  "historical_source_evidence": {
+    "candidate_id": "IDEA-2026-003",
+    "historical_evidence_conclusion": "prototype-worthy only",
+    "historical_title": "Recombined: Return Deadline Theater",
+    "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+    "source_run": "m3-final-2026-08-13-001",
+    "source_system": "idea-foundry",
+    "source_track": "new-product-discovery"
+  },
+  "human_product_definition": {
+    "acceptance_criteria": [
+      "A user can add a return candidate with product name, store / source, purchase date, and return deadline or return-window information.",
+      "The application displays the effective return deadline.",
+      "The application displays the number of days remaining until the deadline.",
+      "A return candidate has a small checklist / task flow representing the practical steps required before return completion.",
+      "Active return candidates can be ordered by urgency / nearest deadline.",
+      "A user can mark an item as Returned or Kept.",
+      "Returned / Kept items no longer appear in the active return list and remain inspectable as history.",
+      "Application state survives a normal browser reload using an appropriate simple persistence mechanism for the first implementation.",
+      "Core domain logic is covered by tests for deadline / remaining-time calculation, urgency ordering or classification, and terminal Returned / Kept state behavior."
+    ],
+    "candidate_id": "IDEA-2026-003",
+    "out_of_scope": [
+      "Amazon API integration",
+      "automatic EC-site integration",
+      "email purchase extraction",
+      "receipt OCR",
+      "native mobile application",
+      "push notifications",
+      "user accounts",
+      "cloud synchronization",
+      "payment functionality",
+      "AI return recommendations",
+      "multi-user collaboration"
+    ],
+    "problem": "A return deadline may be known, but completing a return often requires multiple practical actions that are not managed as a small deadline-driven workflow.",
+    "product_concept": "A small web application that helps a user manage product return deadlines and the practical tasks required before a return can actually be completed. The key idea is not only displaying a deadline date, but representing the remaining real-world return actions before the deadline expires.",
+    "product_purpose": "This product is primarily selected as the controlled live test vehicle for the M7 Project Bootstrapper E2E. Product quality / commercial viability is not being claimed by this trial.",
+    "provenance": "human-authored",
+    "risks": [
+      "The trial validates the M7 bootstrap path, not commercial viability.",
+      "Deadline calculations and terminal item states need precise tests to avoid misleading urgency displays."
+    ],
+    "target_user": "A consumer who buys products online and sometimes needs to return them, but may delay or forget practical return steps until the deadline becomes difficult to meet.",
+    "v1_objective": "Create a minimal web application where a user can register a return candidate, see its return deadline and remaining time, manage a simple return-task flow, and mark the item as Returned or Kept."
+  },
+  "human_selection": {
+    "candidate_id": "IDEA-2026-003",
+    "historical_title": "Recombined: Return Deadline Theater",
+    "observed": true,
+    "purpose": "controlled M7 Project Bootstrapper live-trial product",
+    "repository_approval_implied": false
+  },
+  "repository_intent": {
+    "creation_approval": "pending",
+    "full_name": "kyamada1928/return-deadline-theater",
+    "local_path": "/Users/example/workplaces/return-deadline-theater",
+    "owner": "kyamada1928",
+    "repository": "return-deadline-theater"
+  },
+  "schema_version": 1
+}

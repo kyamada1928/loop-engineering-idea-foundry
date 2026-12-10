@@ -1,0 +1,14 @@
+{
+  "idea_id": "M-101",
+  "originality": 8,
+  "experience_novelty": 8,
+  "iphone_necessity": 7,
+  "shareability": 6,
+  "retention_potential": 7,
+  "implementation_risk": 4,
+  "cliche_risk": 3,
+  "decision": "PASS",
+  "reason": "The core experience is meaningfully different from adding AI or HABIT to an existing category, while still having a plausible repeated use moment.",
+  "strengths": ["Distinct social gesture", "Low MVP surface area"],
+  "weaknesses": ["Permission model needs care"]
+}

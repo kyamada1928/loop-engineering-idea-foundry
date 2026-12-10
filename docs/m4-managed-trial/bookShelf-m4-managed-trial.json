@@ -1,0 +1,259 @@
+{
+  "trial_id": "m4-4-bookshelf-managed-trial",
+  "trial_target": {
+    "repository": "kyamada1928/BookShelf",
+    "fleet_status": "ACTIVE",
+    "local_path": "/Users/example/workplaces/BookShelf"
+  },
+  "classification": "M4_MANAGED_TRIAL_PASS",
+  "preflight": {
+    "idea_foundry_git_status": "not_run: git commands prohibited in isolated issue execution",
+    "target_repository_exists": true,
+    "target_repository_readable": true,
+    "target_repository_mutation_before": "not_detected_by_file_fingerprint",
+    "required_m4_boundaries_present": true
+  },
+  "product_input": {
+    "product_id": "bookshelf",
+    "product_name": "BookShelf",
+    "short_description": "iOS app where users create small three-book shelves from operator-provided themes and encounter other public shelves randomly.",
+    "target_users": [
+      "unknown: target users are not explicitly identified in repository evidence"
+    ],
+    "current_capabilities": [
+      "Onboarding",
+      "Random display of public published shelves",
+      "Shelf creation with draft and published states",
+      "Google Books API search",
+      "Manual book entry",
+      "Save and unsave books",
+      "Save and unsave shelves",
+      "View history for viewed/skipped/saved events",
+      "Hide and report shelves",
+      "Saved screen and MyShelves list",
+      "Local fallback when Supabase is not configured"
+    ],
+    "known_limitations": [
+      "5-book shelf UI is not fully supported",
+      "Sign in with Apple is interface-only and not complete",
+      "openBD ISBN enrichment is not implemented",
+      "Existing shelf editing screen is not implemented",
+      "Random shelf retrieval uses an MVP client-side shuffle and should move to random_key as volume grows",
+      "Admin report review screen is planned but not implemented"
+    ],
+    "user_feedback": [
+      "unknown: repository evidence does not contain direct user feedback"
+    ],
+    "constraints": [
+      "BookShelf must remain read-only product context during idea-foundry trials.",
+      "MVP centers random discovery instead of search or rankings.",
+      "iOS 17+, SwiftUI, Swift Package Manager, Supabase, and Google Books API are declared stack constraints.",
+      "No fabricated user feedback; repository evidence does not include direct user feedback."
+    ]
+  },
+  "evidence_sources": [
+    "README.md",
+    "implementation_summary.md",
+    "Package.swift",
+    "supabase/schema.sql",
+    "TonariNoHondana/Services/ShelfService.swift",
+    "TonariNoHondana/Services/BookSearchService.swift"
+  ],
+  "evolution_result": {
+    "opportunity_count": 4,
+    "proposal_count": 4,
+    "ranked_candidate_count": 4,
+    "top_candidates": [
+      "EVO-001",
+      "EVO-002",
+      "EVO-003"
+    ]
+  },
+  "quality_review_packet": [
+    {
+      "proposal_id": "EVO-001",
+      "title": "Improve BookShelf: Existing shelf editing screen is not implemented",
+      "problem_opportunity": "Existing shelf editing screen is not implemented",
+      "target_user": "unknown: target users are not explicitly identified in repository evidence",
+      "proposed_change": "Add a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.",
+      "rationale": "A published or draft shelf cannot be revised through an explicit editing workflow.",
+      "expected_user_value": "Users can correct or improve a shelf after initial creation instead of recreating it.",
+      "implementation_scope": "medium",
+      "risks": [
+        "Editing rules may affect draft, private, and published shelf states differently"
+      ],
+      "dependencies": [
+        "ShelfService.saveShelfDraft",
+        "MyShelves list",
+        "shelves and shelf_books schema"
+      ],
+      "source_evidence": [
+        "README.md#未実装",
+        "implementation_summary.md#残課題"
+      ],
+      "prioritization_signals": {
+        "score": 9,
+        "reason": "explicit product gap on a core shelf-management workflow",
+        "signals": {
+          "user_value": 9,
+          "problem_importance": 9,
+          "implementation_scope": 8,
+          "dependency_risk": 7,
+          "evidence_strength": 9
+        }
+      }
+    },
+    {
+      "proposal_id": "EVO-002",
+      "title": "Improve BookShelf: openBD ISBN enrichment is not implemented",
+      "problem_opportunity": "openBD ISBN enrichment is not implemented",
+      "target_user": "unknown: target users are not explicitly identified in repository evidence",
+      "proposed_change": "Add openBD lookup behind the existing BookSearchService extension point when an ISBN is available.",
+      "rationale": "BookSearchService keeps openBD as a service-layer TODO for better metadata and cover enrichment.",
+      "expected_user_value": "Book entries become more complete with less manual correction.",
+      "implementation_scope": "small",
+      "risks": [
+        "External metadata may be incomplete or inconsistent with Google Books results"
+      ],
+      "dependencies": [
+        "BookSearchService",
+        "Google Books result identifiers"
+      ],
+      "source_evidence": [
+        "README.md#未実装",
+        "TonariNoHondana/Services/BookSearchService.swift"
+      ],
+      "prioritization_signals": {
+        "score": 8,
+        "reason": "explicit TODO with contained service boundary",
+        "signals": {
+          "user_value": 8,
+          "problem_importance": 8,
+          "implementation_scope": 8,
+          "dependency_risk": 7,
+          "evidence_strength": 8
+        }
+      }
+    },
+    {
+      "proposal_id": "EVO-003",
+      "title": "Improve BookShelf: Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+      "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+      "target_user": "unknown: target users are not explicitly identified in repository evidence",
+      "proposed_change": "Design a migration and service change for random_key-based public shelf retrieval.",
+      "rationale": "README and ShelfService both identify a future random_key approach for scaling random shelf selection.",
+      "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+      "implementation_scope": "medium",
+      "risks": [
+        "Migration and RLS behavior need careful validation"
+      ],
+      "dependencies": [
+        "supabase/schema.sql",
+        "ShelfService.fetchRandomShelf"
+      ],
+      "source_evidence": [
+        "README.md#今後の拡張予定",
+        "TonariNoHondana/Services/ShelfService.swift"
+      ],
+      "prioritization_signals": {
+        "score": 7,
+        "reason": "documented scalability path, but likely not urgent before volume grows",
+        "signals": {
+          "user_value": 7,
+          "problem_importance": 7,
+          "implementation_scope": 6,
+          "dependency_risk": 6,
+          "evidence_strength": 7
+        }
+      }
+    },
+    {
+      "proposal_id": "EVO-004",
+      "title": "Improve BookShelf: Admin report review screen is planned but not implemented",
+      "problem_opportunity": "Admin report review screen is planned but not implemented",
+      "target_user": "unknown: target users are not explicitly identified in repository evidence",
+      "proposed_change": "Define an operator review workflow for reported shelves before building moderation automation.",
+      "rationale": "The product can report shelves, but repository evidence only lists an admin review screen as future work.",
+      "expected_user_value": "Reported content can be reviewed consistently by operators.",
+      "implementation_scope": "medium",
+      "risks": [
+        "Admin permissions and moderation policy are not yet specified in repository evidence"
+      ],
+      "dependencies": [
+        "ReportService",
+        "reports table"
+      ],
+      "source_evidence": [
+        "README.md#今後の拡張予定",
+        "supabase/schema.sql"
+      ],
+      "prioritization_signals": {
+        "score": 6,
+        "reason": "useful trust/safety workflow with unspecified admin requirements",
+        "signals": {
+          "user_value": 6,
+          "problem_importance": 6,
+          "implementation_scope": 6,
+          "dependency_risk": 6,
+          "evidence_strength": 6
+        }
+      }
+    }
+  ],
+  "handoff_dry_run": {
+    "selected_proposal": "EVO-001",
+    "handoff_request": {
+      "request_type": "existing-project",
+      "source_system": "idea-foundry",
+      "work_item_id": "M4-4-DRY-RUN",
+      "product_id": "bookshelf",
+      "repository": "kyamada1928/BookShelf",
+      "source_run": "m4-4-bookshelf-managed-trial",
+      "proposal_id": "EVO-001",
+      "title": "Improve BookShelf: Existing shelf editing screen is not implemented",
+      "objective": "Add a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.",
+      "acceptance_criteria": [
+        "Existing shelf edit entry point is available from MyShelves.",
+        "A saved shelf can update book selections and comments without creating duplicate shelves.",
+        "Draft/private/published shelf state behavior is documented and covered by tests."
+      ],
+      "out_of_scope": [
+        "Creating a GitHub Issue",
+        "Adding agent:ready",
+        "Invoking koki-agent-kit",
+        "Modifying BookShelf during this trial"
+      ],
+      "risks": [
+        "Editing rules may affect draft, private, and published shelf states differently"
+      ],
+      "dependencies": [
+        "ShelfService.saveShelfDraft",
+        "MyShelves list",
+        "shelves and shelf_books schema"
+      ],
+      "implementation_notes": "Dry-run handoff only. Human selection is still required before implementation.",
+      "traceability": {
+        "source_system": "idea-foundry",
+        "source_run": "m4-4-bookshelf-managed-trial",
+        "proposal_id": "EVO-001",
+        "proposal_rank": 1,
+        "source_artifacts": [
+          "INPUT_EXISTING_PRODUCT.json",
+          "01_NORMALIZED_PRODUCT_CONTEXT.json",
+          "03_FINAL_EVOLUTION_CANDIDATES.json"
+        ]
+      }
+    },
+    "validation_result": {
+      "status": "valid",
+      "schema": "existing-product-handoff.schema.json"
+    }
+  },
+  "postflight": {
+    "target_repository_mutation_after": "not_detected_by_file_fingerprint",
+    "github_issue_created": false,
+    "agent_ready_added": false,
+    "target_repository_modified": false
+  },
+  "blocker": ""
+}

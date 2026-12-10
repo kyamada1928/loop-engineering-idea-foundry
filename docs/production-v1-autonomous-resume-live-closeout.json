@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "artifact_type": "production_v1_autonomous_resume_live_closeout",
+  "immutable": true,
+  "created_at": "2026-08-25T00:00:00+09:00",
+  "status": {
+    "production_v1": "PASS",
+    "autonomous_resume_phase_1": "PASS",
+    "run_003": "COMPLETE"
+  },
+  "live_run": {
+    "run_id": "production-v1-20260824-003",
+    "repository": "kyamada1928/BookShelf",
+    "work_item_id": "PV1-003-BOOKSHELF-EVO-007",
+    "proposal_id": "PV1-EVO-007",
+    "github_issue_number": 31,
+    "pull_request_number": 32,
+    "merge_sha": "91c3b0cdf24318cb4376f8cac06019e809a95c80",
+    "issue_terminal_state": "agent:done",
+    "production_v1_final_state": "COMPLETE",
+    "supervisor_runtime": "LaunchAgent",
+    "local_verification_observed": {
+      "verify_sh": {
+        "passed": 421,
+        "warnings": 102
+      },
+      "git_diff_check": "PASS"
+    }
+  },
+  "autonomous_resume_validation": {
+    "phase": "Phase 1",
+    "result": "PASS",
+    "manual_codex_resume_continue_reconcile_actions_required_after_initial_start": 0,
+    "validated_scope": "Run #003 completed with the supervisor continuing and reconciling across existing human gates without manual Codex resume, continue, or reconcile actions after initial start."
+  },
+  "authority": {
+    "human_authority_gates_unchanged": true,
+    "authority_reduction_introduced": false,
+    "existing_human_authority_gates": [
+      "product selection",
+      "repository creation approval",
+      "first agent:ready",
+      "koki-agent-kit write approval",
+      "final merge approval"
+    ],
+    "four_existing_human_authority_gates_remain_unchanged": true,
+    "note": "The existing human authority gates remain unchanged. For existing-product Run #003, repository creation approval was not applicable, leaving four exercised human authority gates unchanged."
+  },
+  "live_defects_discovered_and_repaired": [
+    "Telegram m8 callback was not bridged into idea-foundry",
+    "live Fleet observation was missing",
+    "Issue review artifacts were not generated before agent_ready gate",
+    "live GitHub Issue / label observation was missing",
+    "transient agent:ready could be consumed before local state observed it",
+    "forward reconciliation from durable koki-agent-kit evidence was missing",
+    "LaunchAgent used the wrong Python interpreter / PATH"
+  ],
+  "remaining_operational_limitation": "The current LaunchAgent/live supervisor configuration was validated using the Run #003 context. Continuous multi-run operation / automatic next-run creation is not yet claimed.",
+  "non_goals": [
+    "M10 was not invented.",
+    "Continuous Loop Phase 2 was not started."
+  ],
+  "evidence_files": [
+    "docs/production-v1-run-003-state.json",
+    "docs/production-v1-run-003-product-decision-prompt.json",
+    "docs/production-v1-run-003-product-decision-callback.json",
+    "docs/production-v1-run-003-common-handoff.json",
+    "docs/production-v1-run-003-issue-draft.json",
+    "docs/production-v1-run-003-issue-preview.md",
+    "docs/m8-telegram-product-decisions-log.json",
+    "ops/launchagents/com.koki.idea-foundry.production-v1-supervisor.plist"
+  ]
+}

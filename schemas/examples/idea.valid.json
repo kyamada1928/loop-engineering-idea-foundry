@@ -1,0 +1,15 @@
+{
+  "id": "H-01",
+  "title": "Borrowed Silence",
+  "one_line": "Friends exchange short periods of intentional phone silence as a visible social gift.",
+  "source_agent": "heretic",
+  "core_experience": "The app turns not using the phone into a concrete, shareable gesture between specific people.",
+  "target_user": "People who want closeness without more chat threads.",
+  "target_moment": "After a conversation where both people want to stay connected without continuing to message.",
+  "novel_element": "The primary action is absence, not posting or logging.",
+  "required_capabilities": ["notifications", "device state"],
+  "risks": ["Could become guilt-inducing if framed as obligation."],
+  "final_candidate_allowed": true,
+  "generation_index": 12,
+  "assumptions": ["Device state access may need approximation."]
+}

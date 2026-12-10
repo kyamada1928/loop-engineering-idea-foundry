@@ -1,0 +1,103 @@
+{
+  "append_status": "appended",
+  "decision": {
+    "authorities": {
+      "agent_ready_allowed": false,
+      "candidate_selected": false,
+      "existing_improvement_selected": false,
+      "handoff_confirmed": true,
+      "implementation_write_approved": false,
+      "repository_creation_approved": false
+    },
+    "candidate": null,
+    "content_hash": "8203736d6f0dcf7fe13a0d2517c26b51f02b41bdb15215d414b8587d883810d4",
+    "decision_id": "DEC-M8-LIVE-001",
+    "decision_type": "handoff_confirmation",
+    "effective": true,
+    "human_actor": {
+      "id": "operator-confirmed",
+      "kind": "telegram_user"
+    },
+    "observed_at": "2026-08-23T07:56:02Z",
+    "product": null,
+    "proposal": null,
+    "provenance": {
+      "external_mutations": [
+        "telegram_message_send"
+      ],
+      "implementation_authority_granted": false,
+      "prompt_message": {
+        "messageId": "486",
+        "provider": "telegram"
+      },
+      "raw_response_classification": "operator_supplied_exact_text",
+      "response_message": null,
+      "transport": "telegram",
+      "trial_id": "m8-live-telegram-20260823-001"
+    },
+    "repository": null,
+    "result": "approved",
+    "schema_version": 1,
+    "source_run": "m8-live-telegram-20260823-001",
+    "target": {
+      "request_type": "new-project",
+      "track": "handoff",
+      "work_item_id": "WORK-M8-LIVE-001"
+    },
+    "work_item_id": "WORK-M8-LIVE-001"
+  },
+  "decision_log": [
+    {
+      "authorities": {
+        "agent_ready_allowed": false,
+        "candidate_selected": false,
+        "existing_improvement_selected": false,
+        "handoff_confirmed": true,
+        "implementation_write_approved": false,
+        "repository_creation_approved": false
+      },
+      "candidate": null,
+      "content_hash": "8203736d6f0dcf7fe13a0d2517c26b51f02b41bdb15215d414b8587d883810d4",
+      "decision_id": "DEC-M8-LIVE-001",
+      "decision_type": "handoff_confirmation",
+      "effective": true,
+      "human_actor": {
+        "id": "operator-confirmed",
+        "kind": "telegram_user"
+      },
+      "observed_at": "2026-08-23T07:56:02Z",
+      "product": null,
+      "proposal": null,
+      "provenance": {
+        "external_mutations": [
+          "telegram_message_send"
+        ],
+        "implementation_authority_granted": false,
+        "prompt_message": {
+          "messageId": "486",
+          "provider": "telegram"
+        },
+        "raw_response_classification": "operator_supplied_exact_text",
+        "response_message": null,
+        "transport": "telegram",
+        "trial_id": "m8-live-telegram-20260823-001"
+      },
+      "repository": null,
+      "result": "approved",
+      "schema_version": 1,
+      "source_run": "m8-live-telegram-20260823-001",
+      "target": {
+        "request_type": "new-project",
+        "track": "handoff",
+        "work_item_id": "WORK-M8-LIVE-001"
+      },
+      "work_item_id": "WORK-M8-LIVE-001"
+    }
+  ],
+  "prompt_message": {
+    "messageId": "486",
+    "provider": "telegram"
+  },
+  "response_message": null,
+  "trial_id": "m8-live-telegram-20260823-001"
+}

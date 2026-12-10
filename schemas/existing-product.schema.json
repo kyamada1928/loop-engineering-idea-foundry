@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/existing-product.schema.json",
+  "title": "Existing Product",
+  "description": "Minimum input contract for Existing Product Evolution.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "product_name",
+    "short_description",
+    "target_users",
+    "current_capabilities",
+    "known_limitations"
+  ],
+  "properties": {
+    "product_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "product_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "short_description": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "target_users": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "current_capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "user_feedback": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/m4-evaluation.schema.json",
+  "title": "M4 Existing Product Evolution Evaluation",
+  "description": "Human-review packet and Go/No-Go contract for M4 Existing Product Evolution PoC evaluation.",
+  "type": "object",
+  "required": [
+    "evaluation_id",
+    "status",
+    "source_trial",
+    "evaluation_contract",
+    "go_no_go_rule",
+    "review_packet",
+    "handoff_quality_review",
+    "human_review",
+    "automated_evidence"
+  ],
+  "properties": {
+    "evaluation_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "status": { "type": "string", "const": "M4_EVALUATION_READY_FOR_HUMAN_REVIEW" },
+    "source_trial": {
+      "type": "object",
+      "required": ["trial_id", "target_repository", "artifact"],
+      "properties": {
+        "trial_id": { "type": "string", "minLength": 1 },
+        "target_repository": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "artifact": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "evaluation_contract": {
+      "type": "object",
+      "required": ["questions", "axes", "scoring_model"],
+      "properties": {
+        "questions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 6
+        },
+        "axes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["axis", "question"],
+            "properties": {
+              "axis": {
+                "type": "string",
+                "enum": [
+                  "problem_relevance",
+                  "user_value",
+                  "specificity",
+                  "evidence_grounding",
+                  "implementation_readiness",
+                  "prioritization_quality"
+                ]
+              },
+              "question": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 6,
+          "uniqueItems": true
+        },
+        "scoring_model": {
+          "type": "object",
+          "required": ["type", "scale", "pending_value", "score_meaning"],
+          "properties": {
+            "type": { "type": "string", "const": "integer_1_to_5_or_null_pending" },
+            "scale": {
+              "type": "object",
+              "required": ["min", "max"],
+              "properties": {
+                "min": { "type": "integer", "const": 1 },
+                "max": { "type": "integer", "const": 5 }
+              },
+              "additionalProperties": false
+            },
+            "pending_value": { "type": "null" },
+            "score_meaning": {
+              "type": "object",
+              "required": ["1", "3", "5"],
+              "properties": {
+                "1": { "type": "string", "minLength": 1 },
+                "3": { "type": "string", "minLength": 1 },
+                "5": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "go_no_go_rule": {
+      "type": "object",
+      "required": ["recorded_before_human_scoring", "requirements"],
+      "properties": {
+        "recorded_before_human_scoring": { "type": "boolean", "const": true },
+        "requirements": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 6
+        }
+      },
+      "additionalProperties": false
+    },
+    "review_packet": {
+      "type": "object",
+      "required": ["proposals", "artifact_notes"],
+      "properties": {
+        "proposals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/proposal_review" },
+          "minItems": 1
+        },
+        "artifact_notes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "handoff_quality_review": {
+      "type": "object",
+      "required": ["artifact", "review_questions", "human_readiness"],
+      "properties": {
+        "artifact": {
+          "type": "object",
+          "required": ["proposal_id", "schema", "validation_status", "source_artifact"],
+          "properties": {
+            "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+            "schema": { "type": "string", "const": "existing-product-handoff.schema.json" },
+            "validation_status": { "type": "string", "const": "valid" },
+            "source_artifact": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "review_questions": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 6
+        },
+        "human_readiness": { "$ref": "#/$defs/pending_handoff_readiness" }
+      },
+      "additionalProperties": false
+    },
+    "human_review": {
+      "type": "object",
+      "required": [
+        "selected_candidate_ids",
+        "proposal_scores",
+        "handoff_readiness",
+        "overall_go_no_go",
+        "human_notes"
+      ],
+      "properties": {
+        "selected_candidate_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "proposal_scores": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/proposal_score_item" },
+          "minItems": 1
+        },
+        "handoff_readiness": { "$ref": "#/$defs/pending_handoff_readiness" },
+        "overall_go_no_go": {
+          "type": "object",
+          "required": ["decision", "reason"],
+          "properties": {
+            "decision": { "type": "string", "enum": ["PENDING_HUMAN_REVIEW", "GO", "NO_GO"] },
+            "reason": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "human_notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "automated_evidence": {
+      "type": "object",
+      "required": [
+        "trial_classification",
+        "proposal_count",
+        "schema_validation",
+        "handoff_validation",
+        "target_repository_mutation_status",
+        "failures",
+        "uncontrolled_exceptions"
+      ],
+      "properties": {
+        "trial_classification": { "type": "string", "const": "M4_MANAGED_TRIAL_PASS" },
+        "proposal_count": { "type": "integer", "minimum": 1 },
+        "schema_validation": { "type": "string", "enum": ["valid", "not_recorded"] },
+        "handoff_validation": { "type": "string", "const": "valid" },
+        "target_repository_mutation_status": { "type": "string", "const": "not_modified" },
+        "failures": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "uncontrolled_exceptions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "human_review": {
+            "properties": {
+              "overall_go_no_go": {
+                "properties": { "decision": { "const": "GO" } },
+                "required": ["decision"]
+              }
+            },
+            "required": ["overall_go_no_go"]
+          }
+        },
+        "required": ["human_review"]
+      },
+      "then": {
+        "properties": {
+          "human_review": {
+            "properties": {
+              "proposal_scores": {
+                "items": { "$ref": "#/$defs/proposal_score_completed" }
+              },
+              "handoff_readiness": { "$ref": "#/$defs/completed_handoff_readiness" },
+              "overall_go_no_go": {
+                "properties": {
+                  "reason": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "score_value_pending": { "type": ["integer", "null"], "minimum": 1, "maximum": 5 },
+    "score_value_completed": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "score_object_pending": {
+      "type": "object",
+      "required": [
+        "problem_relevance",
+        "user_value",
+        "specificity",
+        "evidence_grounding",
+        "implementation_readiness",
+        "prioritization_quality"
+      ],
+      "properties": {
+        "problem_relevance": { "$ref": "#/$defs/score_value_pending" },
+        "user_value": { "$ref": "#/$defs/score_value_pending" },
+        "specificity": { "$ref": "#/$defs/score_value_pending" },
+        "evidence_grounding": { "$ref": "#/$defs/score_value_pending" },
+        "implementation_readiness": { "$ref": "#/$defs/score_value_pending" },
+        "prioritization_quality": { "$ref": "#/$defs/score_value_pending" }
+      },
+      "additionalProperties": false
+    },
+    "score_object_completed": {
+      "type": "object",
+      "required": [
+        "problem_relevance",
+        "user_value",
+        "specificity",
+        "evidence_grounding",
+        "implementation_readiness",
+        "prioritization_quality"
+      ],
+      "properties": {
+        "problem_relevance": { "$ref": "#/$defs/score_value_completed" },
+        "user_value": { "$ref": "#/$defs/score_value_completed" },
+        "specificity": { "$ref": "#/$defs/score_value_completed" },
+        "evidence_grounding": { "$ref": "#/$defs/score_value_completed" },
+        "implementation_readiness": { "$ref": "#/$defs/score_value_completed" },
+        "prioritization_quality": { "$ref": "#/$defs/score_value_completed" }
+      },
+      "additionalProperties": false
+    },
+    "score_object_all_null": {
+      "type": "object",
+      "required": [
+        "problem_relevance",
+        "user_value",
+        "specificity",
+        "evidence_grounding",
+        "implementation_readiness",
+        "prioritization_quality"
+      ],
+      "properties": {
+        "problem_relevance": { "type": "null" },
+        "user_value": { "type": "null" },
+        "specificity": { "type": "null" },
+        "evidence_grounding": { "type": "null" },
+        "implementation_readiness": { "type": "null" },
+        "prioritization_quality": { "type": "null" }
+      },
+      "additionalProperties": false
+    },
+    "proposal_score_item": {
+      "type": "object",
+      "required": ["proposal_id", "scoring_status", "scores", "notes"],
+      "properties": {
+        "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+        "scoring_status": {
+          "type": "string",
+          "enum": ["PENDING_HUMAN_REVIEW", "COMPLETED"]
+        },
+        "scores": { "$ref": "#/$defs/score_object_pending" },
+        "notes": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "scoring_status": { "const": "PENDING_HUMAN_REVIEW" } },
+            "required": ["scoring_status"]
+          },
+          "then": {
+            "properties": { "scores": { "$ref": "#/$defs/score_object_all_null" } }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "proposal_score_completed": {
+      "type": "object",
+      "required": ["proposal_id", "scoring_status", "scores", "notes"],
+      "properties": {
+        "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+        "scoring_status": { "type": "string", "const": "COMPLETED" },
+        "scores": { "$ref": "#/$defs/score_object_completed" },
+        "notes": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "pending_handoff_readiness": {
+      "type": "object",
+      "required": [
+        "objective_clear",
+        "acceptance_criteria_ready",
+        "out_of_scope_clear",
+        "risks_dependencies_adequate",
+        "traceability_sufficient",
+        "issue_conversion_ready",
+        "notes"
+      ],
+      "properties": {
+        "objective_clear": { "type": ["boolean", "null"] },
+        "acceptance_criteria_ready": { "type": ["boolean", "null"] },
+        "out_of_scope_clear": { "type": ["boolean", "null"] },
+        "risks_dependencies_adequate": { "type": ["boolean", "null"] },
+        "traceability_sufficient": { "type": ["boolean", "null"] },
+        "issue_conversion_ready": { "type": ["boolean", "null"] },
+        "notes": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "completed_handoff_readiness": {
+      "type": "object",
+      "required": [
+        "objective_clear",
+        "acceptance_criteria_ready",
+        "out_of_scope_clear",
+        "risks_dependencies_adequate",
+        "traceability_sufficient",
+        "issue_conversion_ready",
+        "notes"
+      ],
+      "properties": {
+        "objective_clear": { "type": "boolean" },
+        "acceptance_criteria_ready": { "type": "boolean" },
+        "out_of_scope_clear": { "type": "boolean" },
+        "risks_dependencies_adequate": { "type": "boolean" },
+        "traceability_sufficient": { "type": "boolean" },
+        "issue_conversion_ready": { "type": "boolean" },
+        "notes": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "proposal_review": {
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "rank",
+        "title",
+        "problem_opportunity",
+        "target_user",
+        "proposed_change",
+        "rationale",
+        "expected_user_value",
+        "implementation_scope",
+        "risks",
+        "dependencies",
+        "evidence",
+        "ranking_priority_signals"
+      ],
+      "properties": {
+        "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+        "rank": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "problem_opportunity": { "type": "string", "minLength": 1 },
+        "target_user": { "type": "string", "minLength": 1 },
+        "proposed_change": { "type": "string", "minLength": 1 },
+        "rationale": { "type": "string", "minLength": 1 },
+        "expected_user_value": { "type": "string", "minLength": 1 },
+        "implementation_scope": { "type": "string", "enum": ["small", "medium", "large"] },
+        "risks": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "ranking_priority_signals": {
+          "type": "object",
+          "required": ["score", "reason", "signals"],
+          "properties": {
+            "score": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "reason": { "type": "string", "minLength": 1 },
+            "signals": { "type": "object" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

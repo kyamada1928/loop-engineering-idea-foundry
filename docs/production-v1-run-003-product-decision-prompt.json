@@ -1,0 +1,108 @@
+{
+  "artifact_id": "PRODUCTION-V1-RUN-003-PRODUCT-DECISION-PROMPT",
+  "callback_contract": {
+    "approve": "m8:v1:approve:DEC-PV1-003-PRODUCT-001",
+    "callback_cannot_override": [
+      "target",
+      "repository",
+      "work_item_id",
+      "decision_type",
+      "source_run",
+      "Fleet authorization",
+      "agent:ready",
+      "implementation write approval",
+      "sandbox",
+      "verification",
+      "branch policy",
+      "merge policy",
+      "Quality Gate"
+    ],
+    "reject": "m8:v1:reject:DEC-PV1-003-PRODUCT-001",
+    "trusted_context_source": "docs/production-v1-run-003-pending-decision-context.json"
+  },
+  "decision_context": {
+    "decision_id": "DEC-PV1-003-PRODUCT-001",
+    "decision_type": "existing_product_improvement_selection",
+    "m9_context": {
+      "human_gates_preserved": [
+        "product / improvement selection",
+        "Issue confirmation + agent:ready",
+        "koki-agent-kit implementation write approval",
+        "final merge approval"
+      ],
+      "implemented_proposals": [
+        "EVO-001",
+        "PV1-EVO-006"
+      ],
+      "selected_unimplemented_source": "EVO-003",
+      "source_evo_002_status": "implemented_as_PV1-EVO-006_in_Run_002"
+    },
+    "observed_at": "2026-08-24T00:00:00Z",
+    "product": {
+      "name": "BookShelf",
+      "product_id": "bookshelf"
+    },
+    "proposal": {
+      "dependencies": [
+        "supabase/schema.sql",
+        "ShelfService.fetchRandomShelf"
+      ],
+      "evidence": [
+        "README.md#今後の拡張予定",
+        "TonariNoHondana/Services/ShelfService.swift"
+      ],
+      "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+      "objective": "Design a migration and service change for random_key-based public shelf retrieval.",
+      "priority_signal": {
+        "reason": "documented scalability path, but likely not urgent before volume grows",
+        "score": 7,
+        "signals": {
+          "dependency_risk": 6,
+          "evidence_strength": 7,
+          "implementation_scope": 6,
+          "problem_importance": 7,
+          "user_value": 7
+        }
+      },
+      "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+      "proposal_id": "PV1-EVO-007",
+      "risks": [
+        "Migration and RLS behavior need careful validation"
+      ],
+      "scope_estimate": "medium",
+      "source_proposal_id": "EVO-003",
+      "title": "Improve BookShelf: random_key-based public shelf retrieval"
+    },
+    "repository": {
+      "full_name": "kyamada1928/BookShelf"
+    },
+    "run_id": "production-v1-20260824-003",
+    "source_run": "production-v1-20260824-003",
+    "target": {
+      "product_id": "bookshelf",
+      "proposal_id": "PV1-EVO-007",
+      "repository": "kyamada1928/BookShelf",
+      "track": "existing-product"
+    },
+    "trial_id": "production-v1-20260824-003",
+    "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+  },
+  "external_mutations": [
+    "telegram_message_sent"
+  ],
+  "forbidden_mutations_observed": [],
+  "prompt_text": "Production V1 Live Run #003\nRun ID: production-v1-20260824-003\nDecision: existing_product_improvement_selection\nDecision ID: DEC-PV1-003-PRODUCT-001\nTarget product/repository: BookShelf / kyamada1928/BookShelf\nCandidate improvement: PV1-EVO-007 - Improve BookShelf: random_key-based public shelf retrieval\nSource-backed origin: generated from M9-informed existing-project review; source EVO-003 from docs/production-v1-run-003-existing-improvements/03_FINAL_EVOLUTION_CANDIDATES.json.\nObjective: Design a migration and service change for random_key-based public shelf retrieval.\nExpected value: Random discovery remains responsive as the number of shelves grows.\nM9 context used: EVO-001 and PV1-EVO-006 are already implemented and were not reused. EVO-003 is the highest-ranked remaining unimplemented source-backed candidate.\nConsequence of approval: records Product Intelligence selection only and lets the Production V1 supervisor continue after this human decision.\nConsequence of rejection: records that this candidate is not selected for this Production V1 run.\nThis product selection is NOT koki-agent-kit implementation write approval, does NOT add agent:ready, does NOT mutate Fleet, does NOT create a GitHub Issue, does NOT start Codex, and does NOT approve merge.",
+  "run_id": "production-v1-20260824-003",
+  "schema_version": 1,
+  "telegram_button_used": true,
+  "telegram_message_reference": {
+    "messageId": "518",
+    "provider": "telegram"
+  },
+  "telegram_send_state": "sent_after_persistence",
+  "write_order": [
+    "run_state",
+    "pending_decision_context",
+    "telegram_prompt"
+  ]
+}

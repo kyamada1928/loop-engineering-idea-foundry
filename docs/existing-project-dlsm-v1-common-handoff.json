@@ -1,0 +1,54 @@
+{
+  "request_type": "existing-project",
+  "source_system": "idea-foundry",
+  "work_item_id": "GOAL-DLSM-V1-M1",
+  "source_run": "human-goal-DLSM-V1",
+  "title": "Development Loop Self-Maintenance V1: Bounded Identity and S6 Recovery",
+  "objective": "Fix generic machine ID generation so long lineage-derived IDs cannot exceed downstream schema limits, and make a fresh HABIT Ops S6 Human Decision possible without consuming the invalidated selection.",
+  "acceptance_criteria": [
+    "Lineage-derived machine IDs are deterministic, ASCII-safe, collision-resistant, and bounded to downstream schema limits, including common-handoff work_item_id and source_run maxLength 120.",
+    "ID generation uses canonical lineage and does not depend on the full human-readable text.",
+    "ID generation does not hard-code HABIT Operations.",
+    "Already recorded legacy IDs are unchanged.",
+    "A read-only HABIT Ops S6 preview succeeds without creating a GitHub Issue.",
+    "A disputed unconsumed Product Decision can be superseded so a fresh Human Decision can be issued.",
+    "DEC-CFB-IDEA-2026-002-15-HABIT-OPS-V1-S6 remains historical invalidated evidence and is not consumed.",
+    "The repository trusted verification command from koki-agent-kit configuration passes.",
+    "No credentials, API keys, or local-only secrets are introduced."
+  ],
+  "out_of_scope": [
+    "HABIT Operations Loop V1 S6 Publish implementation",
+    "channel posting or habit replies",
+    "HABIT Operations Loop V1 S7 and S8",
+    "Resuming the BookShelf continuous loop",
+    "BookShelf Issue 14",
+    "Changing HABIT Operations Loop V1 S1-S5 history",
+    "DLSM-V1-M2 Discord two-step confirmation",
+    "DLSM-V1-M3 runtime state cleanup",
+    "Using the invalidated S6 selection as product authority"
+  ],
+  "risks": [
+    "A bounded machine identifier could collide with a recorded legacy identifier.",
+    "The invalidated S6 selection could be mistaken for product authority."
+  ],
+  "dependencies": [
+    "M1 is implemented in kyamada1928/loop-engineering-product",
+    "M2 and M3 wait until M1 is complete",
+    "The historical decision DEC-CFB-IDEA-2026-002-15-HABIT-OPS-V1-S6 stays non-authoritative"
+  ],
+  "traceability": {
+    "source_system": "idea-foundry",
+    "source_run": "human-goal-DLSM-V1",
+    "work_item_id": "GOAL-DLSM-V1-M1",
+    "request_type": "existing-project",
+    "proposal_id": "DLSM-V1",
+    "repository": "kyamada1928/loop-engineering-product",
+    "product_id": "DLSM-V1",
+    "source_artifacts": [
+      "docs/existing-project-product-goal-dlsm-v1.json"
+    ]
+  },
+  "product_id": "DLSM-V1",
+  "repository": "kyamada1928/loop-engineering-product",
+  "proposal_id": "DLSM-V1"
+}

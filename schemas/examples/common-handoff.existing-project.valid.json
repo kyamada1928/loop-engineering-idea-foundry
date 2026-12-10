@@ -1,0 +1,29 @@
+{
+  "request_type": "existing-project",
+  "source_system": "idea-foundry",
+  "work_item_id": "WORK-060",
+  "source_run": "m4-handoff",
+  "title": "Improve MapAlbum: album editing is slow",
+  "objective": "Create a guided edit flow for the slowest album-cleanup step.",
+  "acceptance_criteria": ["Album cleanup can be completed in a guided flow."],
+  "out_of_scope": ["Automatic GitHub Issue creation"],
+  "risks": ["workflow may be too narrow"],
+  "dependencies": ["existing album timeline"],
+  "traceability": {
+    "source_system": "idea-foundry",
+    "source_run": "m4-handoff",
+    "work_item_id": "WORK-060",
+    "request_type": "existing-project",
+    "proposal_id": "EVO-001",
+    "repository": "kyamada1928/mapalbum",
+    "proposal_rank": 1,
+    "source_artifacts": [
+      "INPUT_EXISTING_PRODUCT.json",
+      "01_NORMALIZED_PRODUCT_CONTEXT.json",
+      "03_FINAL_EVOLUTION_CANDIDATES.json"
+    ]
+  },
+  "product_id": "PROD-001",
+  "repository": "kyamada1928/mapalbum",
+  "proposal_id": "EVO-001"
+}

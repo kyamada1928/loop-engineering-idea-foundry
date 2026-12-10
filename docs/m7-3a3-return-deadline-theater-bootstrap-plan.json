@@ -1,0 +1,66 @@
+{
+  "agent_kit_config": {
+    "branch_policy": "no_direct_main_push",
+    "direct_main_push": false,
+    "force_push": false,
+    "merge_policy": "human_review_required",
+    "policy_source": "trusted_bootstrapper_defaults",
+    "protected_paths": [
+      ".env*",
+      ".venv/**",
+      ".pytest_cache/**",
+      "runs/**",
+      "state/**",
+      "**/*.pem",
+      "**/*.key"
+    ],
+    "sandbox": "workspace-write",
+    "schema_version": 1,
+    "verification_command_ids": [
+      "verify"
+    ]
+  },
+  "bootstrap_state": "PENDING_HUMAN_REPOSITORY_APPROVAL",
+  "collision_checks": {
+    "github_repository_exists": false,
+    "local_path_exists": false,
+    "policy": "fail_closed_on_unexpected_collision",
+    "read_only": true
+  },
+  "deterministic": true,
+  "fleet_onboarding_plan": {
+    "active_authorization": false,
+    "authorization_source": "koki-agent-kit Fleet ACTIVE state only"
+  },
+  "human_approval_state": "PENDING_HUMAN_REPOSITORY_APPROVAL",
+  "implementation_phase": "controlled bootstrap MVP",
+  "initial_issue": {
+    "blocked_reason": "Fleet ACTIVE authorization is required before creating the initial implementation Issue.",
+    "eligible": false
+  },
+  "intended_local_path": "/Users/example/workplaces/return-deadline-theater",
+  "mutation_flags": {
+    "fleet_state_altered": false,
+    "github_repository_created": false,
+    "initial_issue_created": false,
+    "local_directory_created": false,
+    "scaffold_written": false
+  },
+  "normalized_repository_name": "return-deadline-theater",
+  "product_id": "IDEA-2026-003",
+  "product_title": "Recombined: Return Deadline Theater",
+  "repository_intent": "kyamada1928/return-deadline-theater",
+  "request_type": "new-project",
+  "scaffold_files": [
+    "README.md",
+    ".gitignore",
+    ".agent-kit.yml"
+  ],
+  "scaffold_source": "trusted_minimal_scaffold",
+  "schema_version": 1,
+  "source_candidate_id": "IDEA-2026-003",
+  "source_run": "m3-final-2026-08-13-001",
+  "source_system": "idea-foundry",
+  "trusted_project_root": "/Users/example/workplaces",
+  "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+}

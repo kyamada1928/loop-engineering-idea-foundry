@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/productized-idea.schema.json",
+  "title": "Productized Idea",
+  "description": "MVP-ready product idea contract.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "source_idea_id",
+    "title",
+    "one_line_concept",
+    "target_user",
+    "usage_moment",
+    "core_novelty",
+    "first_experience",
+    "retention_reason",
+    "shareable_output",
+    "mvp_scope",
+    "out_of_scope",
+    "technical_approach",
+    "validation_plan",
+    "success_criteria",
+    "kill_criteria",
+    "technical_risks",
+    "demand_risks"
+  ],
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^IDEA-[0-9]{4}-[0-9]{3,4}$" },
+    "source_idea_id": { "type": "string", "pattern": "^(H|C|B|D|M)-[0-9]{2,3}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "one_line_concept": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "target_user": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "usage_moment": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "core_novelty": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "first_experience": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "retention_reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "shareable_output": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "mvp_scope": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "out_of_scope": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "technical_approach": {
+      "type": "object",
+      "required": ["platform", "client", "backend", "storage", "required_capabilities", "required_permissions"],
+      "properties": {
+        "platform": { "type": "string", "minLength": 1 },
+        "client": { "type": "string", "minLength": 1 },
+        "backend": { "type": "string", "minLength": 1 },
+        "storage": { "type": "string", "minLength": 1 },
+        "required_capabilities": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+        "required_permissions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "validation_plan": {
+      "type": "object",
+      "required": ["hypothesis", "method", "target_participants", "timebox_days", "evidence_to_collect"],
+      "properties": {
+        "hypothesis": { "type": "string", "minLength": 1 },
+        "method": { "type": "string", "minLength": 1 },
+        "target_participants": { "type": "string", "minLength": 1 },
+        "timebox_days": { "type": "integer", "minimum": 1 },
+        "evidence_to_collect": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+        "timebox_exception_reason": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "success_criteria": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "kill_criteria": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "technical_risks": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "demand_risks": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,174 @@
+{
+  "approval_reduction_analysis": {
+    "agent_ready_confirmation": {
+      "classification": "SAFE_TO_CONSOLIDATE",
+      "evidence_needed_to_reduce": "A policy tying explicit product handoff confirmation to a reviewed Issue draft without auto-adding the label prematurely."
+    },
+    "candidate_or_improvement_selection": {
+      "classification": "MUST_REMAIN_HUMAN",
+      "evidence_needed_to_reduce": "A separate product policy that can safely rank business/user value without hiding the product decision."
+    },
+    "final_merge_approval": {
+      "classification": "MUST_REMAIN_HUMAN",
+      "evidence_needed_to_reduce": "Not targeted for removal in Production V1; merge remains the final protected-history approval."
+    },
+    "koki_agent_kit_write_approval": {
+      "classification": "NEEDS_MORE_EVIDENCE",
+      "evidence_needed_to_reduce": "Implementation-risk stratification and koki-agent-kit policy support for low-risk write approval consolidation."
+    },
+    "repository_creation_approval": {
+      "classification": "NEEDS_MORE_EVIDENCE",
+      "evidence_needed_to_reduce": "Repeated clean new-project runs with exact repository identity, collision checks, and rollback-free bootstrap evidence."
+    }
+  },
+  "artifact_id": "PRODUCTION-V1-CONTROLLED-OPERATION-PREFLIGHT",
+  "historical_replay_results": {
+    "bookshelf_evo_001": {
+      "feedback": {
+        "m9_feedback_connected": true,
+        "mode": "local_replay",
+        "normalized_outcome_count": 7,
+        "portfolio_product_count": 4
+      },
+      "issue": 25,
+      "pull_request": 26,
+      "state": "COMPLETE",
+      "touchpoint_metrics": {
+        "exceptional_interventions": 0,
+        "github_manual_actions": 2,
+        "manual_copy_paste_operations": 0,
+        "normal_path_approvals": 4,
+        "telegram_button_clicks": 1,
+        "terminal_commands_requiring_human_execution": 0,
+        "total_human_touchpoints": 4
+      }
+    },
+    "return_deadline_theater": {
+      "feedback": {
+        "m9_feedback_connected": true,
+        "mode": "local_replay",
+        "normalized_outcome_count": 7,
+        "portfolio_product_count": 4
+      },
+      "issue": 2,
+      "merge_sha": "cb57630",
+      "pull_request": 3,
+      "state": "COMPLETE",
+      "touchpoint_metrics": {
+        "exceptional_interventions": 0,
+        "github_manual_actions": 2,
+        "manual_copy_paste_operations": 0,
+        "normal_path_approvals": 5,
+        "telegram_button_clicks": 2,
+        "terminal_commands_requiring_human_execution": 0,
+        "total_human_touchpoints": 5
+      }
+    }
+  },
+  "human_touchpoint_model": {
+    "metrics": [
+      "total_human_touchpoints",
+      "telegram_button_clicks",
+      "github_manual_actions",
+      "terminal_commands_requiring_human_execution",
+      "manual_copy_paste_operations",
+      "exceptional_interventions",
+      "normal_path_approvals"
+    ],
+    "normal_path_existing_project_modelled_touchpoints": {
+      "exceptional_interventions": 0,
+      "github_manual_actions": 2,
+      "manual_copy_paste_operations": 0,
+      "normal_path_approvals": 4,
+      "telegram_button_clicks": 1,
+      "terminal_commands_requiring_human_execution": 0,
+      "total_human_touchpoints": 4
+    },
+    "normal_path_new_project_modelled_touchpoints": {
+      "exceptional_interventions": 0,
+      "github_manual_actions": 2,
+      "manual_copy_paste_operations": 0,
+      "normal_path_approvals": 5,
+      "telegram_button_clicks": 2,
+      "terminal_commands_requiring_human_execution": 0,
+      "total_human_touchpoints": 5
+    },
+    "records": [
+      "touchpoint_id",
+      "run_id",
+      "timestamp",
+      "state",
+      "gate",
+      "interface",
+      "required_action",
+      "decision",
+      "theoretically_automatable",
+      "why_human_approval_exists",
+      "authority_boundary_involved"
+    ]
+  },
+  "implemented_runner": "scripts/production_v1_runner.py",
+  "known_limitations": [
+    "No new live Production V1 lifecycle was started or completed in this task.",
+    "External GitHub, Fleet, PR, and agent:done observations are injected/read-only boundaries in the runner core.",
+    "OpenClaw Telegram sending remains owned by the existing M8/M8.1 bridge and is not duplicated here.",
+    "koki-agent-kit implementation write approval remains a separate human gate owned by koki-agent-kit."
+  ],
+  "not_m10": true,
+  "runner_capabilities": [
+    "resumable JSON state",
+    "safe automatic non-authority transitions",
+    "explicit human gates",
+    "read-only external observation injection",
+    "human touchpoint recording and metrics",
+    "historical replay for existing-project and new-project",
+    "M9 feedback terminal integration"
+  ],
+  "schema_version": 1,
+  "security_boundaries": {
+    "koki_agent_kit_remains_implementation_authority": true,
+    "no_agent_ready_auto_add": true,
+    "no_auto_merge": true,
+    "no_direct_main_push": true,
+    "no_fleet_self_authorization": true,
+    "no_force_push": true,
+    "no_openai_api": true,
+    "no_openai_api_key": true,
+    "no_target_repository_mutation_by_idea_foundry": true
+  },
+  "state_machine": [
+    "INITIALIZED",
+    "PRODUCT_WORK_READY",
+    "WAITING_PRODUCT_DECISION",
+    "PRODUCT_SELECTED",
+    "WAITING_PRODUCT_DEFINITION",
+    "HANDOFF_READY",
+    "WAITING_REPOSITORY_APPROVAL",
+    "BOOTSTRAP_READY",
+    "REPOSITORY_CREATED",
+    "WAITING_FLEET_ACTIVE",
+    "FLEET_ACTIVE",
+    "ISSUE_DRAFT_READY",
+    "WAITING_AGENT_READY_CONFIRMATION",
+    "AGENT_READY",
+    "IMPLEMENTATION_RUNNING",
+    "PR_READY",
+    "WAITING_FINAL_MERGE",
+    "MERGED",
+    "AGENT_DONE",
+    "FEEDBACK_INGESTED",
+    "COMPLETE",
+    "BLOCKED"
+  ],
+  "status": "READY_FOR_CONTROLLED_RUN",
+  "supported_run_types": [
+    "new-project",
+    "existing-project"
+  ],
+  "title": "Production V1 / Controlled Operation Preflight",
+  "verification": {
+    "focused_tests": ".venv/bin/python -m pytest -q tests/test_production_v1_runner.py: 22 passed in 0.02s",
+    "git_diff_check": "git diff --check: passed with no output",
+    "verify_sh": "./verify.sh: 376 passed, 102 warnings in 7.68s; verify passed: repository foundation and M1A data contract checks completed"
+  }
+}

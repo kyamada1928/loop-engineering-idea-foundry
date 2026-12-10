@@ -1,0 +1,33 @@
+{
+  "product_id": "IDEA-2026-007",
+  "source_idea_id": "M-101",
+  "title": "Borrowed Silence",
+  "one_line_concept": "A tiny iPhone app where people send each other a timed absence from their phone.",
+  "target_user": "Close friends or partners who want a lighter signal than constant messaging.",
+  "usage_moment": "After meeting, calling, or ending a meaningful message thread.",
+  "core_novelty": "The product makes restraint and absence the artifact.",
+  "first_experience": "A user chooses a person and sends a 20-minute silence token with a short note.",
+  "retention_reason": "The gesture can become a low-pressure ritual after shared moments.",
+  "shareable_output": "A simple receipt showing the gifted silence window.",
+  "mvp_scope": ["Create a silence token", "Receive a token", "Show active and completed tokens"],
+  "out_of_scope": ["Social feed", "Public profiles", "Automated behavior scoring"],
+  "technical_approach": {
+    "platform": "iPhone",
+    "client": "Native or lightweight prototype client",
+    "backend": "Minimal sync service or local-only prototype",
+    "storage": "Local storage for prototype state",
+    "required_capabilities": ["notifications", "device state approximation"],
+    "required_permissions": ["notifications"]
+  },
+  "validation_plan": {
+    "hypothesis": "People will understand and value a non-message social gesture.",
+    "method": "Concierge prototype with tappable mock and manual token delivery.",
+    "target_participants": "5 pairs of friends or partners",
+    "timebox_days": 14,
+    "evidence_to_collect": ["Repeat send rate", "Qualitative interpretation of the gesture"]
+  },
+  "success_criteria": ["At least 3 pairs send a second token within the test window."],
+  "kill_criteria": ["Participants interpret the gesture primarily as obligation or surveillance."],
+  "technical_risks": ["Accurate device silence detection may not be available without invasive permissions."],
+  "demand_risks": ["The gesture may be emotionally appealing but not repeated."]
+}

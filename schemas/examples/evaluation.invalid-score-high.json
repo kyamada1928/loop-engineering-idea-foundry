@@ -1,0 +1,12 @@
+{
+  "idea_id": "M-101",
+  "originality": 8,
+  "experience_novelty": 11,
+  "iphone_necessity": 7,
+  "shareability": 6,
+  "retention_potential": 7,
+  "implementation_risk": 4,
+  "cliche_risk": 3,
+  "decision": "PASS",
+  "reason": "Score is above the allowed range."
+}

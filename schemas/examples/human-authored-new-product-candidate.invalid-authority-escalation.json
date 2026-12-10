@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "agent_ready_allowed": true,
+  "artifact_id": "schemas/examples/human-authored-new-product-candidate.invalid-authority-escalation.json",
+  "bootstrap_eligible": true,
+  "candidate_id": "IDEA-2026-099",
+  "eligibility_reason": "invalid fixture attempting authority escalation",
+  "idea_id": "unknown",
+  "implementation_scope": "unknown",
+  "problem_opportunity": "unknown",
+  "product_concept": "unknown",
+  "product_selection_status": "pending",
+  "proposed_product": "unknown",
+  "provenance": {
+    "source_document": "docs/example-human-product-proposal.md",
+    "submitted_at": "2026-09-14T00:00:00Z",
+    "submitted_by": "human"
+  },
+  "repository_approval_implied": false,
+  "repository_creation_approved": false,
+  "source_run": "human-proposal-IDEA-2026-099",
+  "source_system": "idea-foundry",
+  "source_track": "human-authored-product-proposal",
+  "source_type": "human-authored-product-proposal",
+  "summary": "Invalid fixture that attempts to escalate bootstrap and agent:ready authority.",
+  "target_user": "unknown",
+  "title": "Example Human Product Escalation",
+  "unresolved_risks": [
+    "This fixture must fail schema validation."
+  ]
+}

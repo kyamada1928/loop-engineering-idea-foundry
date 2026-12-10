@@ -1,0 +1,10 @@
+{
+  "product_id": "PROD-001",
+  "product_name": "MapAlbum",
+  "short_description": "A mobile app for turning walks into location-based photo albums.",
+  "target_users": ["travelers", "parents documenting outings"],
+  "current_capabilities": ["GPS photo grouping", "album timeline", "manual captions"],
+  "known_limitations": ["album editing is slow", "sharing lacks context"],
+  "user_feedback": ["I want an easier way to tell the story of a walk."],
+  "constraints": ["keep data local first", "small-team MVP"]
+}

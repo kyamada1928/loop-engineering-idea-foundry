@@ -1,0 +1,424 @@
+[
+  {
+    "agent_done": {
+      "observed": true
+    },
+    "candidate_id": null,
+    "content_hash": "909484a7d0be6c73bb6b98fd0db44c03c899bf304f4dd3a89b83c14434ce6ec4",
+    "decision_refs": [],
+    "github_issue": {
+      "number": 25,
+      "state": "OPEN",
+      "terminal_label": "agent:done",
+      "url": "https://github.com/kyamada1928/BookShelf/issues/25"
+    },
+    "lifecycle_state": "agent_done",
+    "observed_at": "2026-08-18T14:04:36Z",
+    "outcome_id": "m9:existing-project:M5-3-BOOKSHELF-EVO-001",
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-001",
+    "provenance": {
+      "source_artifact": "docs/m5-e2e-trial-bookshelf-evo-001.json"
+    },
+    "pull_request": {
+      "merge_sha": "b1a4aed8769a18bd8405f74258f31775736a11e9",
+      "merged_at": "2026-08-18T14:04:36Z",
+      "number": 26,
+      "state": "MERGED",
+      "url": "https://github.com/kyamada1928/BookShelf/pull/26"
+    },
+    "quality_gate": "WARN",
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "signals": {
+      "implementation_terminal_agent_done": {
+        "meaning": "koki-agent-kit terminal agent:done was observed.",
+        "source_ref": "docs/m5-e2e-trial-bookshelf-evo-001.json",
+        "type": "implementation_terminal_agent_done",
+        "value": true
+      },
+      "improvement_selected": {
+        "meaning": "Human review selected this improvement for implementation handoff.",
+        "source_ref": "docs/m5-e2e-trial-bookshelf-evo-001.json",
+        "type": "improvement_selected",
+        "value": true
+      },
+      "pull_request_merged": {
+        "meaning": "Implementation PR merged; this is technical completion evidence, not business success.",
+        "source_ref": "docs/m5-e2e-trial-bookshelf-evo-001.json",
+        "type": "pull_request_merged",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m5-e2e-trial-bookshelf-evo-001.json"
+    ],
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "github_issue_number": 25,
+      "pull_request_number": 26,
+      "source_work_item_id": "M4-4-DRY-RUN",
+      "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+    },
+    "verification": "PASS",
+    "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+  },
+  {
+    "agent_done": {
+      "observed": true
+    },
+    "candidate_id": "IDEA-2026-003",
+    "content_hash": "21cdef8becc12f9aaa99db2d705a4fce3b513378869559163ec1dff5875d840e",
+    "decision_refs": [],
+    "github_issue": {
+      "number": 2,
+      "state": "OPEN",
+      "terminal_label": "agent:done",
+      "url": "https://github.com/kyamada1928/return-deadline-theater/issues/2"
+    },
+    "lifecycle_state": "agent_done",
+    "observed_at": null,
+    "outcome_id": "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+    "product_id": "IDEA-2026-003",
+    "proposal_id": null,
+    "provenance": {
+      "source_artifact": "docs/m7-final-closeout-return-deadline-theater.json"
+    },
+    "pull_request": {
+      "merge_sha": "cb57630",
+      "merged_at": null,
+      "number": 3,
+      "state": "MERGED",
+      "url": null
+    },
+    "quality_gate": "observed_through_koki_agent_kit",
+    "repository": "kyamada1928/return-deadline-theater",
+    "request_type": "new-project",
+    "schema_version": 1,
+    "signals": {
+      "implementation_terminal_agent_done": {
+        "meaning": "koki-agent-kit terminal agent:done was observed.",
+        "source_ref": "docs/m7-final-closeout-return-deadline-theater.json",
+        "type": "implementation_terminal_agent_done",
+        "value": true
+      },
+      "product_candidate_selected": {
+        "meaning": "Human selected this product candidate for the controlled new-project trial.",
+        "source_ref": "docs/m7-final-closeout-return-deadline-theater.json",
+        "type": "product_candidate_selected",
+        "value": true
+      },
+      "pull_request_merged": {
+        "meaning": "Implementation PR merged; this is technical completion evidence, not business success.",
+        "source_ref": "docs/m7-final-closeout-return-deadline-theater.json",
+        "type": "pull_request_merged",
+        "value": true
+      },
+      "repository_creation_approved": {
+        "meaning": "Human approved repository creation for the selected product.",
+        "source_ref": "docs/m7-final-closeout-return-deadline-theater.json",
+        "type": "repository_creation_approved",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m7-final-closeout-return-deadline-theater.json",
+      "docs/m7-3a3-return-deadline-theater-common-handoff.json",
+      "docs/m7-3a3-return-deadline-theater-product-definition.json"
+    ],
+    "source_run": "m3-final-2026-08-13-001",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "github_issue_number": 2,
+      "pull_request_number": 3,
+      "source_candidate_id": "IDEA-2026-003",
+      "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+    },
+    "verification": "PASS",
+    "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+  },
+  {
+    "agent_done": {
+      "observed": false
+    },
+    "candidate_id": null,
+    "content_hash": "859b56f9750ee8ccf8d9e17ec2a27f083dcfb1a1f405444c2051e1caf48694b1",
+    "decision_refs": [],
+    "github_issue": null,
+    "lifecycle_state": "decision_only",
+    "observed_at": null,
+    "outcome_id": "m9:decision:bookshelf:EVO-002:not-selected",
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-002",
+    "provenance": {
+      "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    "pull_request": null,
+    "quality_gate": null,
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "signals": {
+      "improvement_not_selected": {
+        "meaning": "Human review selected another proposal; this proposal was not selected for implementation handoff. This is not explicit rejection evidence.",
+        "source_ref": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json",
+        "type": "improvement_not_selected",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    ],
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "proposal_rank": 2
+    },
+    "verification": null,
+    "work_item_id": null
+  },
+  {
+    "agent_done": {
+      "observed": false
+    },
+    "candidate_id": null,
+    "content_hash": "09999e99564688f834a6063f428ffb5ed7cb7af713731e09c4758c4f3246afd1",
+    "decision_refs": [],
+    "github_issue": null,
+    "lifecycle_state": "decision_only",
+    "observed_at": null,
+    "outcome_id": "m9:decision:bookshelf:EVO-003:not-selected",
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-003",
+    "provenance": {
+      "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    "pull_request": null,
+    "quality_gate": null,
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "signals": {
+      "improvement_not_selected": {
+        "meaning": "Human review selected another proposal; this proposal was not selected for implementation handoff. This is not explicit rejection evidence.",
+        "source_ref": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json",
+        "type": "improvement_not_selected",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    ],
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "proposal_rank": 3
+    },
+    "verification": null,
+    "work_item_id": null
+  },
+  {
+    "agent_done": {
+      "observed": false
+    },
+    "candidate_id": null,
+    "content_hash": "3889c617bfe73953f75a8309b90bbaa68bdfbcc19377d37726dbc69644cd77e2",
+    "decision_refs": [],
+    "github_issue": null,
+    "lifecycle_state": "decision_only",
+    "observed_at": null,
+    "outcome_id": "m9:decision:bookshelf:EVO-004:not-selected",
+    "product_id": "bookshelf",
+    "proposal_id": "EVO-004",
+    "provenance": {
+      "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    "pull_request": null,
+    "quality_gate": null,
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "signals": {
+      "improvement_not_selected": {
+        "meaning": "Human review selected another proposal; this proposal was not selected for implementation handoff. This is not explicit rejection evidence.",
+        "source_ref": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json",
+        "type": "improvement_not_selected",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    ],
+    "source_run": "m4-4-bookshelf-managed-trial",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "proposal_rank": 4
+    },
+    "verification": null,
+    "work_item_id": null
+  },
+  {
+    "agent_done": {
+      "observed": false
+    },
+    "candidate_id": null,
+    "content_hash": "a957903511a5efc5972e81e103f261ad95660cfa1a9d33b12f1323f6e4e00963",
+    "decision_refs": [
+      "DEC-M8-LIVE-001"
+    ],
+    "github_issue": null,
+    "lifecycle_state": "decision_only",
+    "observed_at": "2026-08-23T07:56:02Z",
+    "outcome_id": "m9:decision:DEC-M8-LIVE-001",
+    "product_id": null,
+    "proposal_id": null,
+    "provenance": {
+      "source_artifact": "docs/m8-telegram-product-decisions-log.json"
+    },
+    "pull_request": null,
+    "quality_gate": null,
+    "repository": null,
+    "request_type": "new-project",
+    "schema_version": 1,
+    "signals": {
+      "handoff_confirmation_accepted": {
+        "meaning": "Product decision signal; not implementation authority.",
+        "source_ref": "docs/m8-telegram-product-decisions-log.json",
+        "type": "handoff_confirmation_accepted",
+        "value": "approved"
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m8-telegram-product-decisions-log.json"
+    ],
+    "source_run": "m8-live-telegram-20260823-001",
+    "source_system": "idea-foundry",
+    "traceability": {},
+    "verification": null,
+    "work_item_id": "WORK-M8-LIVE-001"
+  },
+  {
+    "agent_done": {
+      "observed": false
+    },
+    "candidate_id": null,
+    "content_hash": "d0d3f6e0d62286cef0292314676b110ed23cb5326edfa1ed33f7cc5bc420a95b",
+    "decision_refs": [
+      "DEC-M8-BUTTON-001"
+    ],
+    "github_issue": null,
+    "lifecycle_state": "decision_only",
+    "observed_at": "2026-08-23T08:08:31Z",
+    "outcome_id": "m9:decision:DEC-M8-BUTTON-001",
+    "product_id": null,
+    "proposal_id": null,
+    "provenance": {
+      "source_artifact": "docs/m8-telegram-product-decisions-log.json"
+    },
+    "pull_request": null,
+    "quality_gate": null,
+    "repository": null,
+    "request_type": "new-project",
+    "schema_version": 1,
+    "signals": {
+      "handoff_confirmation_accepted": {
+        "meaning": "Product decision signal; not implementation authority.",
+        "source_ref": "docs/m8-telegram-product-decisions-log.json",
+        "type": "handoff_confirmation_accepted",
+        "value": "approved"
+      }
+    },
+    "source_evidence_refs": [
+      "docs/m8-telegram-product-decisions-log.json"
+    ],
+    "source_run": "m8-1-button-telegram-20260823-001",
+    "source_system": "idea-foundry",
+    "traceability": {},
+    "verification": null,
+    "work_item_id": "WORK-M8-BUTTON-001"
+  },
+  {
+    "agent_done": {
+      "observed": true
+    },
+    "candidate_id": null,
+    "content_hash": "d081069acbf5297673e5e369b95430b94d3a14f3b6198eb01649b801b11ae766",
+    "decision_refs": [
+      "DEC-PV1-002-PRODUCT-001"
+    ],
+    "github_issue": {
+      "number": 29,
+      "state": "OPEN",
+      "terminal_label": "agent:done",
+      "url": "https://github.com/kyamada1928/BookShelf/issues/29"
+    },
+    "lifecycle_state": "agent_done",
+    "observed_at": "2026-08-24T12:52:43Z",
+    "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+    "product_id": "bookshelf",
+    "proposal_id": "PV1-EVO-006",
+    "provenance": {
+      "source_artifact": "docs/production-v1-run-002-state.json"
+    },
+    "pull_request": {
+      "merge_sha": "1a5d5db7722293facc0a22005b52e6b1886ff638",
+      "merged_at": "2026-08-24T12:52:39Z",
+      "number": 30,
+      "state": "MERGED",
+      "url": "https://github.com/kyamada1928/BookShelf/pull/30"
+    },
+    "quality_gate": {
+      "digest": null,
+      "observed_at": "2026-08-24T12:52:44.160Z",
+      "result": "WARN"
+    },
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "schema_version": 1,
+    "signals": {
+      "implementation_terminal_agent_done": {
+        "meaning": "koki-agent-kit terminal agent:done was observed for Issue #29.",
+        "source_ref": "docs/production-v1-run-002-state.json",
+        "type": "implementation_terminal_agent_done",
+        "value": true
+      },
+      "improvement_selected": {
+        "meaning": "Human review selected this Production V1 improvement for implementation handoff.",
+        "source_ref": "docs/production-v1-run-002-state.json",
+        "type": "improvement_selected",
+        "value": true
+      },
+      "pull_request_merged": {
+        "meaning": "Implementation PR merged; this is technical completion evidence, not business success.",
+        "source_ref": "docs/production-v1-run-002-state.json",
+        "type": "pull_request_merged",
+        "value": true
+      }
+    },
+    "source_evidence_refs": [
+      "docs/production-v1-run-002-state.json",
+      "docs/production-v1-run-002-common-handoff.json",
+      "docs/production-v1-run-002-issue-draft.json",
+      "docs/m8-telegram-product-decisions-log.json"
+    ],
+    "source_run": "production-v1-20260824-001",
+    "source_system": "idea-foundry",
+    "traceability": {
+      "github_issue_number": 29,
+      "merge_approval_message_id": "517",
+      "pull_request_number": 30,
+      "source_work_item_id": "production-v1-20260824-001-discovery",
+      "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+    },
+    "verification": {
+      "checkpoint": "passed",
+      "failure_count": 0,
+      "last_repair_result": "verification-passed",
+      "notification_result": "PASS",
+      "observed_at": "2026-08-24T12:52:44.160Z"
+    },
+    "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+  }
+]

@@ -1,0 +1,320 @@
+{
+  "evaluation_id": "m4-5-bookshelf-evaluation",
+  "status": "M4_EVALUATION_READY_FOR_HUMAN_REVIEW",
+  "source_trial": {
+    "trial_id": "m4-4-bookshelf-managed-trial",
+    "target_repository": "kyamada1928/BookShelf",
+    "artifact": "docs/m4-managed-trial/bookShelf-m4-managed-trial.json"
+  },
+  "evaluation_contract": {
+    "questions": [
+      "Does Existing Product Evolution identify a real product problem or opportunity?",
+      "Is the proposed change useful to actual target users?",
+      "Is the proposal specific enough to implement?",
+      "Is the proposal grounded in available product evidence?",
+      "Does prioritization help distinguish strong from weak improvements?",
+      "Can the selected proposal be handed off without major human rewriting?"
+    ],
+    "axes": [
+      {
+        "axis": "problem_relevance",
+        "question": "Is this a real product problem or opportunity for BookShelf?"
+      },
+      {
+        "axis": "user_value",
+        "question": "Would solving it likely improve the experience for the stated or inferred target user?"
+      },
+      {
+        "axis": "specificity",
+        "question": "Is the change described concretely enough for implementation planning?"
+      },
+      {
+        "axis": "evidence_grounding",
+        "question": "Is the proposal traceable to available product evidence without fabricated feedback?"
+      },
+      {
+        "axis": "implementation_readiness",
+        "question": "Are scope, risks, dependencies, and expected behavior clear enough to hand off?"
+      },
+      {
+        "axis": "prioritization_quality",
+        "question": "Do the ranking signals reasonably distinguish stronger from weaker proposals?"
+      }
+    ],
+    "scoring_model": {
+      "type": "integer_1_to_5_or_null_pending",
+      "scale": {
+        "min": 1,
+        "max": 5
+      },
+      "pending_value": null,
+      "score_meaning": {
+        "1": "poor or unsupported",
+        "3": "acceptable with human clarification",
+        "5": "strong and implementation-ready"
+      }
+    }
+  },
+  "go_no_go_rule": {
+    "recorded_before_human_scoring": true,
+    "requirements": [
+      "At least one proposal is judged prototype or implementation-worthy by human review.",
+      "At least one proposal has acceptable human-scored implementation readiness.",
+      "Human-scored evidence grounding is acceptable for the selected proposal.",
+      "The handoff dry run is judged implementation-ready with no major rewrite.",
+      "M4-4 execution and trial stability passed.",
+      "No target repository mutation occurred."
+    ]
+  },
+  "review_packet": {
+    "proposals": [
+      {
+        "proposal_id": "EVO-001",
+        "rank": 1,
+        "title": "Improve BookShelf: Existing shelf editing screen is not implemented",
+        "problem_opportunity": "Existing shelf editing screen is not implemented",
+        "target_user": "unknown: target users are not explicitly identified in repository evidence",
+        "proposed_change": "Add a human-reviewed proposal for an edit flow that can reopen an existing shelf, change books/comments, and preserve publication state.",
+        "rationale": "A published or draft shelf cannot be revised through an explicit editing workflow.",
+        "expected_user_value": "Users can correct or improve a shelf after initial creation instead of recreating it.",
+        "implementation_scope": "medium",
+        "risks": [
+          "Editing rules may affect draft, private, and published shelf states differently"
+        ],
+        "dependencies": [
+          "ShelfService.saveShelfDraft",
+          "MyShelves list",
+          "shelves and shelf_books schema"
+        ],
+        "evidence": [
+          "README.md#未実装",
+          "implementation_summary.md#残課題"
+        ],
+        "ranking_priority_signals": {
+          "score": 9,
+          "reason": "explicit product gap on a core shelf-management workflow",
+          "signals": {
+            "user_value": 9,
+            "problem_importance": 9,
+            "implementation_scope": 8,
+            "dependency_risk": 7,
+            "evidence_strength": 9
+          }
+        }
+      },
+      {
+        "proposal_id": "EVO-002",
+        "rank": 2,
+        "title": "Improve BookShelf: openBD ISBN enrichment is not implemented",
+        "problem_opportunity": "openBD ISBN enrichment is not implemented",
+        "target_user": "unknown: target users are not explicitly identified in repository evidence",
+        "proposed_change": "Add openBD lookup behind the existing BookSearchService extension point when an ISBN is available.",
+        "rationale": "BookSearchService keeps openBD as a service-layer TODO for better metadata and cover enrichment.",
+        "expected_user_value": "Book entries become more complete with less manual correction.",
+        "implementation_scope": "small",
+        "risks": [
+          "External metadata may be incomplete or inconsistent with Google Books results"
+        ],
+        "dependencies": [
+          "BookSearchService",
+          "Google Books result identifiers"
+        ],
+        "evidence": [
+          "README.md#未実装",
+          "TonariNoHondana/Services/BookSearchService.swift"
+        ],
+        "ranking_priority_signals": {
+          "score": 8,
+          "reason": "explicit TODO with contained service boundary",
+          "signals": {
+            "user_value": 8,
+            "problem_importance": 8,
+            "implementation_scope": 8,
+            "dependency_risk": 7,
+            "evidence_strength": 8
+          }
+        }
+      },
+      {
+        "proposal_id": "EVO-003",
+        "rank": 3,
+        "title": "Improve BookShelf: Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+        "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+        "target_user": "unknown: target users are not explicitly identified in repository evidence",
+        "proposed_change": "Design a migration and service change for random_key-based public shelf retrieval.",
+        "rationale": "README and ShelfService both identify a future random_key approach for scaling random shelf selection.",
+        "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+        "implementation_scope": "medium",
+        "risks": [
+          "Migration and RLS behavior need careful validation"
+        ],
+        "dependencies": [
+          "supabase/schema.sql",
+          "ShelfService.fetchRandomShelf"
+        ],
+        "evidence": [
+          "README.md#今後の拡張予定",
+          "TonariNoHondana/Services/ShelfService.swift"
+        ],
+        "ranking_priority_signals": {
+          "score": 7,
+          "reason": "documented scalability path, but likely not urgent before volume grows",
+          "signals": {
+            "user_value": 7,
+            "problem_importance": 7,
+            "implementation_scope": 6,
+            "dependency_risk": 6,
+            "evidence_strength": 7
+          }
+        }
+      },
+      {
+        "proposal_id": "EVO-004",
+        "rank": 4,
+        "title": "Improve BookShelf: Admin report review screen is planned but not implemented",
+        "problem_opportunity": "Admin report review screen is planned but not implemented",
+        "target_user": "unknown: target users are not explicitly identified in repository evidence",
+        "proposed_change": "Define an operator review workflow for reported shelves before building moderation automation.",
+        "rationale": "The product can report shelves, but repository evidence only lists an admin review screen as future work.",
+        "expected_user_value": "Reported content can be reviewed consistently by operators.",
+        "implementation_scope": "medium",
+        "risks": [
+          "Admin permissions and moderation policy are not yet specified in repository evidence"
+        ],
+        "dependencies": [
+          "ReportService",
+          "reports table"
+        ],
+        "evidence": [
+          "README.md#今後の拡張予定",
+          "supabase/schema.sql"
+        ],
+        "ranking_priority_signals": {
+          "score": 6,
+          "reason": "useful trust/safety workflow with unspecified admin requirements",
+          "signals": {
+            "user_value": 6,
+            "problem_importance": 6,
+            "implementation_scope": 6,
+            "dependency_risk": 6,
+            "evidence_strength": 6
+          }
+        }
+      }
+    ],
+    "artifact_notes": [
+      "Human review scores are intentionally unset.",
+      "Direct user feedback was not present in repository evidence.",
+      "Target users were not explicitly identified in repository evidence."
+    ]
+  },
+  "handoff_quality_review": {
+    "artifact": {
+      "proposal_id": "EVO-001",
+      "schema": "existing-product-handoff.schema.json",
+      "validation_status": "valid",
+      "source_artifact": "docs/m4-managed-trial/bookShelf-m4-managed-trial.json#/handoff_dry_run/handoff_request"
+    },
+    "review_questions": [
+      "Is the objective clear?",
+      "Are acceptance criteria implementation-ready?",
+      "Is out-of-scope clear?",
+      "Are risks and dependencies adequate?",
+      "Is traceability sufficient?",
+      "Could this be converted into a GitHub Issue without substantial rewriting?"
+    ],
+    "human_readiness": {
+      "objective_clear": true,
+      "acceptance_criteria_ready": true,
+      "out_of_scope_clear": true,
+      "risks_dependencies_adequate": true,
+      "traceability_sufficient": true,
+      "issue_conversion_ready": true,
+      "notes": "Draft/private/published editing semantics still require implementation-level design detail, but this does not require major handoff rewriting."
+    }
+  },
+  "human_review": {
+    "selected_candidate_ids": [
+      "EVO-001"
+    ],
+    "proposal_scores": [
+      {
+        "proposal_id": "EVO-001",
+        "scoring_status": "COMPLETED",
+        "scores": {
+          "problem_relevance": 5,
+          "user_value": 5,
+          "specificity": 4,
+          "evidence_grounding": 5,
+          "implementation_readiness": 4,
+          "prioritization_quality": 5
+        },
+        "notes": "Implementation-worthy selected candidate."
+      },
+      {
+        "proposal_id": "EVO-002",
+        "scoring_status": "COMPLETED",
+        "scores": {
+          "problem_relevance": 4,
+          "user_value": 4,
+          "specificity": 5,
+          "evidence_grounding": 5,
+          "implementation_readiness": 4,
+          "prioritization_quality": 4
+        },
+        "notes": null
+      },
+      {
+        "proposal_id": "EVO-003",
+        "scoring_status": "COMPLETED",
+        "scores": {
+          "problem_relevance": 3,
+          "user_value": 3,
+          "specificity": 4,
+          "evidence_grounding": 5,
+          "implementation_readiness": 3,
+          "prioritization_quality": 4
+        },
+        "notes": null
+      },
+      {
+        "proposal_id": "EVO-004",
+        "scoring_status": "COMPLETED",
+        "scores": {
+          "problem_relevance": 3,
+          "user_value": 4,
+          "specificity": 3,
+          "evidence_grounding": 4,
+          "implementation_readiness": 2,
+          "prioritization_quality": 4
+        },
+        "notes": null
+      }
+    ],
+    "handoff_readiness": {
+      "objective_clear": true,
+      "acceptance_criteria_ready": true,
+      "out_of_scope_clear": true,
+      "risks_dependencies_adequate": true,
+      "traceability_sufficient": true,
+      "issue_conversion_ready": true,
+      "notes": "Draft/private/published editing semantics still require implementation-level design detail, but this does not require major handoff rewriting."
+    },
+    "overall_go_no_go": {
+      "decision": "GO",
+      "reason": "EVO-001 is implementation-worthy; readiness, evidence grounding, handoff quality, M4-4 stability, and no-mutation requirements are met."
+    },
+    "human_notes": [
+      "EVO-001 selected for implementation-worthy Existing Product Evolution follow-up."
+    ]
+  },
+  "automated_evidence": {
+    "trial_classification": "M4_MANAGED_TRIAL_PASS",
+    "proposal_count": 4,
+    "schema_validation": "valid",
+    "handoff_validation": "valid",
+    "target_repository_mutation_status": "not_modified",
+    "failures": [],
+    "uncontrolled_exceptions": []
+  }
+}

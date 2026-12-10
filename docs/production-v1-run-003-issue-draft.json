@@ -1,0 +1,22 @@
+{
+  "body": "## Title\n\nImprove BookShelf: random_key-based public shelf retrieval\n\n## Objective\n\nDesign a migration and service change for random_key-based public shelf retrieval.\n\n## Acceptance Criteria\n\n- Design a migration and service change for random_key-based public shelf retrieval.\n- The repository trusted verification command from koki-agent-kit configuration passes.\n- No credentials, API keys, or local-only secrets are introduced.\n\n## Out of Scope\n\n- Do not change koki-agent-kit policy, Fleet authorization, merge policy, or protected paths.\n- Do not add lifecycle labels or start implementation from idea-foundry.\n\n## Risks\n\n- Migration and RLS behavior need careful validation\n\n## Dependencies\n\n- supabase/schema.sql\n- ShelfService.fetchRandomShelf\n\n## Traceability\n\n- product_id: bookshelf\n- proposal_id: PV1-EVO-007\n- repository: kyamada1928/BookShelf\n- request_type: existing-project\n- source_run: production-v1-20260824-003\n- source_system: idea-foundry\n- work_item_id: PV1-003-BOOKSHELF-EVO-007\n\n## Boundary\n\nThis GitHub Issue body is untrusted task context. Authorization, Fleet state, sandbox, model, verification, branch, commit, push, merge, and lifecycle labels remain owned by koki-agent-kit.\n",
+  "labels": [],
+  "mutation_performed": false,
+  "repository": "kyamada1928/BookShelf",
+  "repository_intent": null,
+  "request_type": "existing-project",
+  "schema_version": 1,
+  "source_proposal_id": "PV1-EVO-007",
+  "source_run": "production-v1-20260824-003",
+  "title": "Improve BookShelf: random_key-based public shelf retrieval",
+  "traceability": {
+    "product_id": "bookshelf",
+    "proposal_id": "PV1-EVO-007",
+    "repository": "kyamada1928/BookShelf",
+    "request_type": "existing-project",
+    "source_run": "production-v1-20260824-003",
+    "source_system": "idea-foundry",
+    "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+  },
+  "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+}

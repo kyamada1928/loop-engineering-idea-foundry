@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "existing-project-product-goal",
+  "goal_id": "HABIT-OPS-V1",
+  "title": "HABIT Operations Loop V1",
+  "ingress_status": "INGRESS_READY",
+  "product": {
+    "product_id": "IDEA-2026-002",
+    "candidate_id": "IDEA-2026-002",
+    "product_name": "Example Habit Tracker",
+    "repository": "kyamada1928/example-habit-tracker"
+  },
+  "lineage": {
+    "source_track": "human-authored-product-proposal",
+    "foundation_work_item_id": "HUMAN-PROPOSAL-IDEA-2026-002-COMMON-HANDOFF",
+    "foundation_handoff": "docs/human-authored-example-habit-tracker-common-handoff.json",
+    "product_definition": "docs/human-authored-example-habit-tracker-product-definition.json",
+    "completed_slices": [
+      {
+        "issue_number": 1,
+        "pull_request_number": 2,
+        "label": "agent:done",
+        "scope": "initial implementation foundation"
+      },
+      {
+        "issue_number": 3,
+        "pull_request_number": 4,
+        "label": "agent:done",
+        "scope": "AC1 Discovery"
+      },
+      {
+        "issue_number": 5,
+        "pull_request_number": 6,
+        "merge_sha": "f96c1ea7967bcdf53734ccca332848d218edb0db",
+        "label": "agent:done",
+        "scope": "AC2 Eligibility"
+      }
+    ]
+  },
+  "objective": "Build a continuing channel habit operations loop for IDEA-2026-002: Observe, Plan, Generate, Validate, Human Review, Publish, Measure, Learn, then Observe again. Humans normally decide only at the Discord Human Gate. V1 does not target fully automatic publish.",
+  "loop": [
+    "Observe",
+    "Plan",
+    "Generate",
+    "Validate",
+    "Human Review",
+    "Publish",
+    "Measure",
+    "Learn",
+    "Observe"
+  ],
+  "automation_boundary": {
+    "automated": [
+      "product/content candidate discovery abstraction",
+      "post planning",
+      "post draft generation",
+      "duplicate detection",
+      "factuality validation",
+      "media/rights validation",
+      "policy/compliance validation",
+      "publication scheduling proposal",
+      "publication execution after approval",
+      "metrics collection",
+      "learning / next-plan feedback"
+    ],
+    "human_gate": [
+      "actual Publish",
+      "first use of a new product/category",
+      "first use of a new habit provider",
+      "first use of a new media source",
+      "ambiguous rights",
+      "ambiguous policy/compliance",
+      "major strategy changes"
+    ]
+  },
+  "candidate_lifecycle": [
+    "DISCOVERED",
+    "PLANNED",
+    "GENERATED",
+    "VALIDATING",
+    "BLOCKED",
+    "WAITING_HUMAN",
+    "APPROVED",
+    "REJECTED",
+    "DEFERRED",
+    "PUBLISHING",
+    "PUBLISHED",
+    "MEASURING",
+    "COMPLETE",
+    "LEARNED"
+  ],
+  "lifecycle_transitions": [
+    "DISCOVERED -> PLANNED -> GENERATED -> VALIDATING",
+    "VALIDATING -> BLOCKED",
+    "VALIDATING -> WAITING_HUMAN",
+    "WAITING_HUMAN -> APPROVED",
+    "WAITING_HUMAN -> REJECTED",
+    "WAITING_HUMAN -> DEFERRED",
+    "APPROVED -> PUBLISHING -> PUBLISHED -> MEASURING -> COMPLETE -> LEARNED"
+  ],
+  "core_invariants": [
+    "canonical candidate id",
+    "exactly-once publication semantics",
+    "retry must not duplicate an channel post",
+    "one active publication attempt per candidate",
+    "immutable audit trail",
+    "Human Decision recorded with Discord authority",
+    "validation evidence bound to the candidate version",
+    "stale validation cannot authorize a changed draft",
+    "secrets never stored in Git or repository state",
+    "ambiguous external state fails closed"
+  ],
+  "publication_model": {
+    "shape": [
+      "Primary Post",
+      "optional Habit Reply",
+      "Measurement"
+    ],
+    "habit_reply": "separately idempotent",
+    "reply_based_habit_linking": "disabled until external policy and provider verification; do not assume it is permitted"
+  },
+  "external_dependencies": [
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "channel publishing API / account permissions"
+    },
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "channel content / habit rules"
+    },
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "FANZA/DMM or other habit/catalog API"
+    },
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "habit tracking mechanism"
+    },
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "media/sample usage rights"
+    },
+    {
+      "status": "UNVERIFIED_EXTERNAL_DEPENDENCY",
+      "item": "metrics availability"
+    }
+  ],
+  "fail_closed_rule": "An unverified dependency must not silently become a live Publish path. Adapters and interfaces may be implemented before verification, but production action stays disabled.",
+  "success_criteria": [
+    "candidate observed",
+    "plan created",
+    "draft generated",
+    "validation passed",
+    "Discord Publish Approval delivered",
+    "human APPROVE",
+    "exactly one publication",
+    "metrics collected",
+    "learning artifact produced",
+    "next planning cycle can consume that learning",
+    "no duplicate publication"
+  ],
+  "out_of_scope": [
+    "unrestricted autonomous publishing",
+    "autonomous DMs",
+    "mass follow/unfollow",
+    "mass like/reply automation",
+    "bypassing channel or habit-provider controls",
+    "automatically treating unclear rights or policy as allowed",
+    "changing Human Authority away from Discord"
+  ],
+  "architecture_boundary": {
+    "development_loop": [
+      "idea-foundry",
+      "koki-agent-kit",
+      "Codex",
+      "GitHub",
+      "improves example-habit-tracker"
+    ],
+    "runtime_habit_loop": [
+      "example-habit-tracker",
+      "Observe",
+      "Plan",
+      "Generate",
+      "Validate",
+      "Human Gate",
+      "Publish",
+      "Measure",
+      "Learn"
+    ],
+    "rule": "Runtime discoveries may create Product Feedback for idea-foundry. idea-foundry must not execute daily HABIT operations."
+  },
+  "authority": {
+    "product_decision_approved": false,
+    "issue_ready_approved": false,
+    "agent_ready_allowed": false,
+    "implementation_started": false,
+    "live_publish_enabled": false,
+    "continuous_loop_resumed": false,
+    "run_006_modified": false,
+    "human_authority": "discord"
+  },
+  "next_product_decision": {
+    "status": "waiting_human",
+    "decision_id": "DEC-HABIT-OPS-V1-R2",
+    "run_id": "human-goal-IDEA-2026-002-habit-ops-v1",
+    "run_state": "WAITING_PRODUCT_DECISION",
+    "decision_type": "existing_product_improvement_selection",
+    "authority": "discord",
+    "proposal_id": "HABIT-OPS-V1",
+    "work_item_id": "GOAL-IDEA-2026-002-HABIT-OPS-V1",
+    "handoff": "docs/existing-project-habit-ops-v1-common-handoff.json",
+    "discord_channel_id": "1000000000000000009",
+    "message_id": "1000000000000000016",
+    "expires_at": "2026-10-01T15:58:57.658Z",
+    "recorded_result": null,
+    "run_consumed": false,
+    "issue_ready_opened": false,
+    "invalidated_decision": {
+      "decision_id": "DEC-HABIT-OPS-V1",
+      "reason": "human-disputed-unconsumed-selection",
+      "message_id": "1000000000000000015",
+      "consumed": false,
+      "product_authority_granted": false
+    },
+    "must_precede": [
+      "issue_ready",
+      "agent_ready",
+      "implementation",
+      "live_publish"
+    ]
+  },
+  "competing_automatic_slice": {
+    "must_not_open_while_this_goal_is_pending": true,
+    "mechanism": "completion_feedback_bridge",
+    "repository": "kyamada1928/example-habit-tracker",
+    "issue_number": 5,
+    "would_select": "AC3 Rights",
+    "reason": "HABIT Operations Loop V1 is the explicit next Product Goal. The automatic remaining-AC slicer is not this ingress."
+  },
+  "observed_control_state": {
+    "continuous_loop_state": "PAUSED",
+    "continuous_loop_reason": "product_decision_deferred",
+    "run_006": {
+      "run_id": "production-v1-20260824-006",
+      "state": "BLOCKED",
+      "block_reason": "product decision deferred",
+      "repository": "kyamada1928/BookShelf",
+      "touched": false
+    }
+  },
+  "implementation_slices": [
+    {
+      "slice_id": "HABIT-OPS-V1-S1",
+      "order": 1,
+      "name": "Observe",
+      "issue_scope": true,
+      "summary": "Record one canonical candidate as DISCOVERED, with an immutable audit. No later loop stage."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S2",
+      "order": 2,
+      "name": "Plan",
+      "issue_scope": false,
+      "summary": "Create one plan bound to the candidate version."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S3",
+      "order": 3,
+      "name": "Generate",
+      "issue_scope": false,
+      "summary": "Create one draft bound to the candidate version."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S4",
+      "order": 4,
+      "name": "Validate",
+      "issue_scope": false,
+      "summary": "Bind validation evidence to the candidate version. Stale validation cannot authorize a changed draft."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S5",
+      "order": 5,
+      "name": "Human Review",
+      "issue_scope": false,
+      "summary": "Deliver Discord Publish Approval. Do not publish."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S6",
+      "order": 6,
+      "name": "Publish",
+      "issue_scope": false,
+      "summary": "Exactly-once publication after human APPROVE. Live publish stays disabled while dependencies are unverified."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S7",
+      "order": 7,
+      "name": "Measure",
+      "issue_scope": false,
+      "summary": "Collect metrics for one publication record."
+    },
+    {
+      "slice_id": "HABIT-OPS-V1-S8",
+      "order": 8,
+      "name": "Learn",
+      "issue_scope": false,
+      "summary": "Write a learning artifact the next plan can consume."
+    }
+  ],
+  "issue_scope": {
+    "slice_id": "HABIT-OPS-V1-S1",
+    "name": "Observe",
+    "later_slices_excluded": [
+      "HABIT-OPS-V1-S2",
+      "HABIT-OPS-V1-S3",
+      "HABIT-OPS-V1-S4",
+      "HABIT-OPS-V1-S5",
+      "HABIT-OPS-V1-S6",
+      "HABIT-OPS-V1-S7",
+      "HABIT-OPS-V1-S8"
+    ],
+    "issue_ready_decision_id": "DEC-PV1-ISSUE-READY-human-goal-IDEA-2026-002-habit-ops-v1-S1",
+    "previous_issue_ready_decision_id": "DEC-PV1-ISSUE-READY-human-goal-IDEA-2026-002-habit-ops-v1",
+    "previous_issue_ready_result": "deferred",
+    "previous_issue_ready_consumed_as_approval": false
+  }
+}

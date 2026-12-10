@@ -1,0 +1,57 @@
+{
+  "fixture_id": "m3-live-agent-evaluation-themes",
+  "schema": "schemas/m3-evaluation-run.schema.json",
+  "themes": [
+    {
+      "theme_id": "familiar-consumer-friction",
+      "theme": "Help apartment renters reduce the small daily friction of managing packages, returns, and shared-building pickup timing.",
+      "selection_reason": "A familiar consumer problem tests whether the pipeline can escape obvious reminder, checklist, marketplace, and generic assistant ideas.",
+      "target_user": "Urban apartment renters who receive deliveries or returns several times per month.",
+      "normal_prompt_baseline": "Generate new product ideas for urban apartment renters who struggle with packages, returns, and shared-building pickup timing. Avoid prescribing a solution.",
+      "input_conditions": {
+        "same_theme_text_for_all_runs": true,
+        "same_forbidden_patterns": [
+          "generic notification app",
+          "generic habit tracker",
+          "generic marketplace",
+          "AI chatbot wrapper"
+        ],
+        "solution_prescribed": false
+      }
+    },
+    {
+      "theme_id": "physical-device-capability",
+      "theme": "Find a new iPhone product opportunity that uses physical-world sensing to make temporary spaces easier to understand or adapt to.",
+      "selection_reason": "A device-capability opportunity tests whether Device Capability can produce ideas that actually need sensors, location, camera, audio, haptics, or on-device context.",
+      "target_user": "People who frequently enter unfamiliar temporary spaces such as events, coworking rooms, workshops, clinics, or pop-up venues.",
+      "normal_prompt_baseline": "Generate new iPhone product ideas that use physical-world sensing to help people understand or adapt to temporary spaces. Avoid prescribing a solution.",
+      "input_conditions": {
+        "same_theme_text_for_all_runs": true,
+        "same_forbidden_patterns": [
+          "generic map app",
+          "generic AR tour",
+          "generic venue guide",
+          "AI chatbot wrapper"
+        ],
+        "solution_prescribed": false
+      }
+    },
+    {
+      "theme_id": "awkward-social-behavior",
+      "theme": "Help people navigate low-stakes socially awkward moments that are too small to ask friends about but still affect comfort and confidence.",
+      "selection_reason": "An unconventional behavior problem tests whether Human Behavior and Heretic outputs can handle socially awkward moments without collapsing into therapy, etiquette tips, or generic journaling.",
+      "target_user": "Adults who often replay small ambiguous social moments at work, in neighborhoods, or in casual group settings.",
+      "normal_prompt_baseline": "Generate new product ideas for low-stakes socially awkward moments that are too small to ask friends about but still affect comfort and confidence. Avoid prescribing a solution.",
+      "input_conditions": {
+        "same_theme_text_for_all_runs": true,
+        "same_forbidden_patterns": [
+          "therapy replacement",
+          "generic journaling app",
+          "generic etiquette content",
+          "AI chatbot wrapper"
+        ],
+        "solution_prescribed": false
+      }
+    }
+  ]
+}

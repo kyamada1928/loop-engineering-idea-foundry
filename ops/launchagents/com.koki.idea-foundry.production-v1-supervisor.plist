@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.koki.idea-foundry.production-v1-supervisor</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/example/workplaces/idea-foundry/.venv/bin/python</string>
+    <string>/Users/example/workplaces/idea-foundry/scripts/production_v1_supervisor.py</string>
+    <string>start</string>
+    <string>--interval-seconds</string>
+    <string>60</string>
+    <string>--pid-file</string>
+    <string>/tmp/idea-foundry-production-v1-supervisor.pid</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/example/workplaces/idea-foundry</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/idea-foundry-production-v1-supervisor.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/idea-foundry-production-v1-supervisor.err.log</string>
+</dict>
+</plist>

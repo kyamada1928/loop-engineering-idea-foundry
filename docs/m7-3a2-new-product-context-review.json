@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "packet_id": "M7-3A2-m3-final-2026-08-13-001-recovered-context-review",
+  "source_system": "idea-foundry",
+  "source_track": "new-product-discovery",
+  "source_run": "m3-final-2026-08-13-001",
+  "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+  "historical_source_artifacts_read_only": true,
+  "source_artifact_availability": {
+    "requested_historical_run_paths_present": false,
+    "committed_m3_evaluation_copy_used": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json"
+  },
+  "selection_required": true,
+  "repository_approval_required_after_selection": true,
+  "human_decision_boundary": {
+    "candidate_selection": "human_only",
+    "repository_approval_implied_by_selection": false,
+    "human_product_definition_must_be_recorded_separately": true
+  },
+  "external_mutation_flags": {
+    "github_repository_created": false,
+    "local_directory_created": false,
+    "scaffold_written": false,
+    "fleet_state_altered": false,
+    "initial_issue_created": false
+  },
+  "candidates": [
+    {
+      "candidate_id": "IDEA-2026-003",
+      "recovered_context": {
+        "candidate_id": {
+          "value": "IDEA-2026-003",
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "idea_id": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "title": {
+          "value": "Recombined: Return Deadline Theater",
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/familiar-consumer-friction/human_judgment_notes/2"
+          ]
+        },
+        "product_concept": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "target_user": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "problem_opportunity": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "proposed_product": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "core_user_flow": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "implementation_scope": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "source_theme": {
+          "value": [
+            "familiar-consumer-friction"
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "provenance": {
+          "value": [
+            "runs/m3-final-2026-08-13-001/familiar-consumer-friction/12_FINAL_REPORT.json"
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "constraints": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "risks": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "candidate_ranking_winner_evidence": {
+          "value": [
+            {
+              "theme_id": "familiar-consumer-friction",
+              "winner": "multi_agent",
+              "prototype_candidate_ids": [
+                "IDEA-2026-003"
+              ],
+              "provenance": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/0"
+            }
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        }
+      },
+      "unresolved_unknowns": [
+        "idea_id",
+        "product_concept",
+        "target_user",
+        "problem_opportunity",
+        "proposed_product",
+        "core_user_flow",
+        "implementation_scope",
+        "constraints",
+        "risks"
+      ],
+      "source_run": "m3-final-2026-08-13-001",
+      "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+      "source_track": "new-product-discovery",
+      "source_themes": [
+        "familiar-consumer-friction"
+      ],
+      "source_recordings": [
+        "runs/m3-final-2026-08-13-001/familiar-consumer-friction/12_FINAL_REPORT.json"
+      ],
+      "identity_status": "single_title_observed",
+      "identity_resolution": {
+        "conclusion": "single candidate title observed; no conflicting title evidence found",
+        "observed_titles": [
+          "Recombined: Return Deadline Theater"
+        ],
+        "evidence": [
+          "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/familiar-consumer-friction/human_judgment_notes/2"
+        ]
+      },
+      "productization_evidence": {
+        "productized_idea_artifact_found": false,
+        "build_request_or_common_handoff_found": false,
+        "source_backed_fields_only": true
+      },
+      "common_handoff_readiness": {
+        "product_identity": true,
+        "objective": false,
+        "acceptance_criteria": false,
+        "out_of_scope": false,
+        "risks": false,
+        "source_traceability": true,
+        "repository_intent": false,
+        "requires_human_product_definition": true
+      },
+      "minimum_human_product_definition_questions": [
+        "What exact product objective should be promoted from the historical candidate?",
+        "What source-backed acceptance criteria define the first valid build?",
+        "What should be explicitly out of scope for the first build?",
+        "What repository intent should be approved separately from candidate selection?"
+      ],
+      "bootstrap_eligible": false,
+      "classification": "NEEDS_HUMAN_PRODUCT_DEFINITION",
+      "reason": "Historical evidence identifies a prototype-worthy candidate but lacks productized Common Handoff fields."
+    },
+    {
+      "candidate_id": "IDEA-2026-004",
+      "recovered_context": {
+        "candidate_id": {
+          "value": "IDEA-2026-004",
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "idea_id": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "title": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "product_concept": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "target_user": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "problem_opportunity": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "proposed_product": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "core_user_flow": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "implementation_scope": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "source_theme": {
+          "value": [
+            "physical-device-capability",
+            "awkward-social-behavior"
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "provenance": {
+          "value": [
+            "runs/m3-final-2026-08-13-001/physical-device-capability/12_FINAL_REPORT.json",
+            "runs/m3-final-2026-08-13-001/awkward-social-behavior/12_FINAL_REPORT.json"
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        },
+        "constraints": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "risks": {
+          "value": "unknown",
+          "provenance": []
+        },
+        "candidate_ranking_winner_evidence": {
+          "value": [
+            {
+              "theme_id": "physical-device-capability",
+              "winner": "multi_agent",
+              "prototype_candidate_ids": [
+                "IDEA-2026-004"
+              ],
+              "provenance": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/1"
+            },
+            {
+              "theme_id": "awkward-social-behavior",
+              "winner": "multi_agent",
+              "prototype_candidate_ids": [
+                "IDEA-2026-004"
+              ],
+              "provenance": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/2"
+            }
+          ],
+          "provenance": [
+            "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes"
+          ]
+        }
+      },
+      "unresolved_unknowns": [
+        "idea_id",
+        "title",
+        "product_concept",
+        "target_user",
+        "problem_opportunity",
+        "proposed_product",
+        "core_user_flow",
+        "implementation_scope",
+        "constraints",
+        "risks"
+      ],
+      "source_run": "m3-final-2026-08-13-001",
+      "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+      "source_track": "new-product-discovery",
+      "source_themes": [
+        "physical-device-capability",
+        "awkward-social-behavior"
+      ],
+      "source_recordings": [
+        "runs/m3-final-2026-08-13-001/physical-device-capability/12_FINAL_REPORT.json",
+        "runs/m3-final-2026-08-13-001/awkward-social-behavior/12_FINAL_REPORT.json"
+      ],
+      "identity_status": "identity_ambiguous",
+      "identity_resolution": {
+        "conclusion": "identity_ambiguous",
+        "observed_titles": [
+          "Stranger: Queue Shape Sense",
+          "Stranger: Tiny Repair Signals"
+        ],
+        "evidence": [
+          "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/physical-device-capability/human_judgment_notes/2",
+          "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json#themes/awkward-social-behavior/human_judgment_notes/2"
+        ]
+      },
+      "productization_evidence": {
+        "productized_idea_artifact_found": false,
+        "build_request_or_common_handoff_found": false,
+        "source_backed_fields_only": true
+      },
+      "common_handoff_readiness": {
+        "product_identity": false,
+        "objective": false,
+        "acceptance_criteria": false,
+        "out_of_scope": false,
+        "risks": false,
+        "source_traceability": true,
+        "repository_intent": false,
+        "requires_human_product_definition": true
+      },
+      "minimum_human_product_definition_questions": [
+        "Which IDEA-2026-004 title, if either, should be treated as the real candidate?",
+        "What exact product objective should be promoted from the historical candidate?",
+        "What source-backed acceptance criteria define the first valid build?",
+        "What should be explicitly out of scope for the first build?",
+        "What repository intent should be approved separately from candidate selection?"
+      ],
+      "bootstrap_eligible": false,
+      "classification": "IDENTITY_AMBIGUOUS",
+      "reason": "IDEA-2026-004 appears with two different titles in separate source themes."
+    }
+  ],
+  "next_gate": "human_product_definition_gate",
+  "overall_classification": "M7_HUMAN_PRODUCT_DEFINITION_REQUIRED"
+}

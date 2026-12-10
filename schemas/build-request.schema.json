@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/build-request.schema.json",
+  "title": "Build Request",
+  "description": "Handoff contract for an existing autonomous coding system.",
+  "type": "object",
+  "required": [
+    "product_id",
+    "source_run",
+    "target_repository",
+    "implementation_phase",
+    "objective",
+    "user_flows",
+    "implementation_scope",
+    "out_of_scope",
+    "acceptance_criteria",
+    "technical_constraints",
+    "protected_paths",
+    "verify_commands"
+  ],
+  "properties": {
+    "product_id": { "type": "string", "pattern": "^IDEA-[0-9]{4}-[0-9]{3,4}$" },
+    "source_run": { "type": "string", "minLength": 1 },
+    "target_repository": { "type": "string", "minLength": 1, "description": "Prefer owner/repository, but avoid overfitting before remote setup exists." },
+    "target_local_path": { "type": "string", "minLength": 1 },
+    "implementation_phase": { "type": "string", "minLength": 1 },
+    "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+    "objective": { "type": "string", "minLength": 1 },
+    "user_flows": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "implementation_scope": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "out_of_scope": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "technical_constraints": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "protected_paths": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "verify_commands": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "uniqueItems": true },
+    "required_permissions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "data_handling": { "type": "string", "minLength": 1 },
+    "unresolved_questions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "source_documents": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+  },
+  "additionalProperties": false
+}

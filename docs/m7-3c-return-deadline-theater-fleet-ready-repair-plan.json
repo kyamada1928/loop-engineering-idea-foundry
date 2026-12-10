@@ -1,0 +1,56 @@
+{
+  "do_not_execute_in_m7_3c": true,
+  "historical_bootstrap_plan": "docs/m7-3a3-return-deadline-theater-bootstrap-plan.json",
+  "historical_trial_artifact": "docs/m7-3a3-return-deadline-theater-bootstrap-trial.json",
+  "intended_changes": [
+    {
+      "action": "add",
+      "path": "AGENTS.md",
+      "source": "trusted_bootstrapper_template"
+    },
+    {
+      "action": "replace",
+      "path": ".agent-kit.yml",
+      "reason": "quote glob scalars for the koki-agent-kit YAML parser and add doctor-required fields",
+      "source": "trusted_bootstrapper_template"
+    },
+    {
+      "action": "add",
+      "path": "verify.sh",
+      "source": "trusted_bootstrapper_template"
+    },
+    {
+      "action": "canonicalize",
+      "expected": "refs/remotes/origin/HEAD -> origin/main",
+      "path": "refs/remotes/origin/HEAD"
+    }
+  ],
+  "out_of_scope": [
+    "lifecycle labels",
+    "Fleet registry mutation",
+    "ACTIVE authorization",
+    "implementation Issue",
+    "agent:ready",
+    "product implementation",
+    "git reset",
+    "git clean",
+    "git stash"
+  ],
+  "plan_id": "M7-3C-RETURN-DEADLINE-THEATER-FLEET-READY-REPAIR",
+  "rewrite_historical_evidence": false,
+  "safety": {
+    "avoid_reset_clean_stash": true,
+    "explicit_operator_execution_required": true,
+    "fail_closed_on_unexpected_consumer_modifications": true,
+    "validate_bootstrap_commit_ancestry": true,
+    "validate_exact_repository_identity": true
+  },
+  "schema_version": 1,
+  "status": "PREPARED_NOT_EXECUTED",
+  "target": {
+    "bootstrap_commit": "f8d8438ccd85725287a872d26b9f8fdd7236c2d4",
+    "local_path": "/Users/example/workplaces/return-deadline-theater",
+    "origin": "https://github.com/kyamada1928/return-deadline-theater",
+    "repository": "kyamada1928/return-deadline-theater"
+  }
+}

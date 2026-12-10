@@ -1,0 +1,150 @@
+{
+  "architectural_gaps_discovered_and_fixed_during_m7": [
+    {
+      "gap": "Project Bootstrapper originally generated a three-file scaffold that was not Fleet-ready",
+      "fix": "Trusted bootstrap contract upgraded to README.md, .gitignore, .agent-kit.yml, AGENTS.md, and verify.sh, with YAML-safe quoted globs, doctor-required fields, executable verify.sh, origin/HEAD -> origin/main, and trusted policy files that product text cannot override",
+      "status": "fixed_before_final_e2e"
+    },
+    {
+      "gap": "Standalone Fleet onboarding did not originally execute real trusted doctor / verification adapters",
+      "fix": "Trusted Fleet live onboarding checks were wired in koki-agent-kit before the live onboarding of this trial",
+      "status": "fixed_before_final_e2e"
+    }
+  ],
+  "artifact_id": "M7-FINAL-CLOSEOUT-RETURN-DEADLINE-THEATER",
+  "bootstrap_commit": "f8d8438",
+  "bootstrap_commit_full": "f8d8438ccd85725287a872d26b9f8fdd7236c2d4",
+  "delivered_application_files": [
+    "docs/index.html",
+    "scripts/return_deadline.py",
+    "tests/test_return_deadline.py"
+  ],
+  "existing_trial_repair": {
+    "branch": "chore/fleet-ready-bootstrap-repair",
+    "commit": "a860ff4",
+    "commit_message": "fix: apply Fleet-ready scaffold repair",
+    "merged_main_commit": "70aa1e5",
+    "observed_after_merge": {
+      "branch": "main",
+      "origin_head": "origin/main",
+      "origin_main_synced": true,
+      "verify_sh": "PASS",
+      "working_tree": "clean"
+    },
+    "pr_number": 1
+  },
+  "fleet_discovery": "ELIGIBLE return-deadline-theater kyamada1928/return-deadline-theater reason=eligible-github-repository",
+  "fleet_onboarding": {
+    "observed": "kyamada1928/return-deadline-theater action=new state=ACTIVE",
+    "summary": {
+      "active": 3,
+      "blocked": 1
+    }
+  },
+  "fleet_state": "ACTIVE",
+  "follow_up": {
+    "blocks_m7": false,
+    "demotes_existing_active": false,
+    "description": "Fleet discovery can select /Users/example/workplaces/.worktrees/... before the canonical checkout for the same GitHub identity",
+    "likely_future_fix": "exclude the developer/legacy .worktrees root from Fleet discovery just as production managed worktrees are excluded",
+    "m7_completed_safely": true,
+    "observed": "idea-foundry action=existing-identity-drift state=ACTIVE reasonCode=PATH_DRIFT",
+    "sibling_onboarding_blocked": false,
+    "status": "technical_debt",
+    "type": "fleet_discovery_selection_gap"
+  },
+  "historical_evidence_preserved": [
+    "docs/m3-evaluation/",
+    "docs/m4-managed-trial/",
+    "docs/m5-e2e-trial-bookshelf-evo-001.json",
+    "docs/m7-3a-new-product-candidate-review.json",
+    "docs/m7-3a2-new-product-context-review.json",
+    "docs/m7-3a3-return-deadline-theater-bootstrap-plan.json",
+    "docs/m7-3a3-return-deadline-theater-bootstrap-trial.json",
+    "docs/m7-3a3-return-deadline-theater-common-handoff.json",
+    "docs/m7-3a3-return-deadline-theater-product-definition.json",
+    "docs/m7-3c-return-deadline-theater-fleet-ready-repair-plan.json",
+    "docs/m7-3d-return-deadline-theater-fleet-ready-repair-operator.json"
+  ],
+  "human_gates": {
+    "initial_implementation_issue_confirmation": true,
+    "product_definition": true,
+    "product_selection": true,
+    "repository_creation_approval": true,
+    "telegram_pr_merge": true,
+    "telegram_write_approval": true
+  },
+  "implementation_pr": {
+    "branch": "agent/issue-2-implementation",
+    "merged_commit": "cb57630",
+    "merged_commit_message": "Merge pull request #3 from kyamada1928/agent/issue-2-implementation",
+    "number": 3,
+    "state": "MERGED"
+  },
+  "initial_issue": {
+    "human_agent_ready": true,
+    "number": 2,
+    "state": "OPEN",
+    "terminal_label": "agent:done",
+    "title": "Implement Return Deadline Theater MVP",
+    "url": "https://github.com/kyamada1928/return-deadline-theater/issues/2"
+  },
+  "issue_terminal_label": "agent:done",
+  "issue_terminal_state": {
+    "issue_state": "OPEN",
+    "label": "agent:done"
+  },
+  "local_path": "/Users/example/workplaces/return-deadline-theater",
+  "merged_commit": "cb57630",
+  "milestone": "M7",
+  "observed_path": [
+    "New Product candidate",
+    "Human product definition",
+    "Human selection",
+    "Human repository approval",
+    "GitHub repository bootstrap",
+    "trusted Fleet-ready scaffold",
+    "Fleet discovery",
+    "Fleet onboarding",
+    "Fleet ACTIVE",
+    "initial implementation Issue",
+    "human agent:ready",
+    "agent analysis",
+    "Telegram approval",
+    "Codex implementation",
+    "verification / quality flow",
+    "PR",
+    "human merge",
+    "agent:done"
+  ],
+  "product_id": "IDEA-2026-003",
+  "product_title": "Return Deadline Theater",
+  "proven_real_repository": true,
+  "repository": "kyamada1928/return-deadline-theater",
+  "repository_url": "https://github.com/kyamada1928/return-deadline-theater",
+  "result": "FINAL_GO",
+  "rewrite_historical_evidence": false,
+  "safety": {
+    "automatic_agent_ready": false,
+    "automatic_merge": false,
+    "direct_target_source_mutation_by_idea_foundry": false,
+    "fleet_active_inferred_from_repository_existence": false,
+    "historical_evidence_rewritten": false,
+    "implementation_issue_created_before_fleet_active": false
+  },
+  "schema_version": 1,
+  "telegram_audit": [
+    "Agent action approved via Telegram.",
+    "Agent PR merged after human review via Telegram."
+  ],
+  "theoretical_or_fixture_only": false,
+  "trial_id": "M7-FINAL-RETURN-DEADLINE-THEATER",
+  "verification": {
+    "observed_after_implementation_merge": {
+      "local_main_synced": true,
+      "tests": "3 tests PASS",
+      "verify_sh": "PASS",
+      "working_tree": "clean"
+    }
+  }
+}

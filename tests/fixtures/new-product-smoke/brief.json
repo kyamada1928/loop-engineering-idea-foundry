@@ -1,0 +1,67 @@
+{
+  "id": "new-product-smoke-m1b",
+  "version": 1,
+  "theme": "20-30s professionals: make ordinary daily life slightly extraordinary and adventurous through an iPhone experience",
+  "language": "ja-JP",
+  "target_user": "20-30s working adults with ordinary weekday routines",
+  "target_moment": "Solo gaps in daily life such as commuting, lunch breaks, walking home, waiting, and after-work decompression",
+  "objective": "Generate new iPhone-native product ideas that make daily life feel slightly non-ordinary or adventurous without becoming a generic chat, social, or habit product.",
+  "constraints": {
+    "mvp_validation": "One person can validate the MVP without production infrastructure.",
+    "platform": "iPhone-first experience that can use iPhone-specific capabilities.",
+    "feasibility_posture": "Do not over-filter for implementation feasibility during ideation.",
+    "forbidden_patterns": [
+      "generic AI chat app",
+      "generic HABIT",
+      "generic habit tracker",
+      "AI add-on to an existing app",
+      "pure gamification layer",
+      "unauthorized surveillance",
+      "unsafe real-world missions"
+    ]
+  },
+  "agents": [
+    "heretic",
+    "cross-domain",
+    "human-behavior",
+    "device-capability"
+  ],
+  "allowed_knowledge": {
+    "heretic": [
+      "agents/heretic.md",
+      "schemas/idea.schema.json",
+      "this brief"
+    ],
+    "cross-domain": [
+      "agents/cross-domain.md",
+      "schemas/idea.schema.json",
+      "this brief"
+    ],
+    "human-behavior": [
+      "agents/human-behavior.md",
+      "schemas/idea.schema.json",
+      "this brief"
+    ],
+    "device-capability": [
+      "agents/device-capability.md",
+      "knowledge/device-capabilities.md",
+      "schemas/idea.schema.json",
+      "this brief"
+    ]
+  },
+  "independence_rules": {
+    "execution": "Run each ideation agent in a separate Codex session with only its allowed knowledge.",
+    "forbidden_for_ideation_agents": [
+      "other ideation agent outputs",
+      "past-products",
+      "cliche detector evaluations",
+      "first 30 exclusion rule"
+    ]
+  },
+  "output": {
+    "ideas_per_agent": 12,
+    "minimum_acceptable_ideas_per_agent": 10,
+    "schema": "schemas/idea.schema.json",
+    "format": "JSON array"
+  }
+}

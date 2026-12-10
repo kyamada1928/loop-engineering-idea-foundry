@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "agent_ready_allowed": false,
+  "artifact_id": "schemas/examples/human-authored-new-product-candidate.valid.json",
+  "bootstrap_eligible": false,
+  "candidate_id": "IDEA-2026-009",
+  "eligibility_reason": "human-authored proposal ingress does not grant product definition or bootstrap eligibility",
+  "idea_id": "unknown",
+  "implementation_scope": "unknown",
+  "problem_opportunity": "unknown",
+  "product_concept": "unknown",
+  "product_selection_status": "pending",
+  "proposed_product": "unknown",
+  "provenance": {
+    "source_document": "docs/example-human-product-proposal.md",
+    "submitted_at": "2026-09-14T00:00:00Z",
+    "submitted_by": "human"
+  },
+  "repository_approval_implied": false,
+  "repository_creation_approved": false,
+  "source_run": "human-proposal-IDEA-2026-009",
+  "source_system": "idea-foundry",
+  "source_track": "human-authored-product-proposal",
+  "source_type": "human-authored-product-proposal",
+  "summary": "Generic human-authored product proposal fixture for schema and ingress contract tests.",
+  "target_user": "unknown",
+  "title": "Example Human Product",
+  "unresolved_risks": [
+    "Human-authored proposal has not completed product definition.",
+    "No Common Handoff artifact is committed for this candidate."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "READY_FOR_LIVE_LOOP",
+  "phase": "Production V1 Continuous Loop Phase 2",
+  "pass_claim": false,
+  "pass_requires": "A real new Production V1 run reaches COMPLETE and the system itself creates/presents the following candidate without manual Codex intervention.",
+  "architecture_implemented": [
+    "bounded coordinator integrated with scripts/production_v1_supervisor.py",
+    "existing Production V1 runner remains the implementation lifecycle engine",
+    "existing-project evolution only",
+    "LaunchAgent normal path discovers current active/pending run without fixed Run #003 argument",
+    "persistent supervisor normal mode uses the existing M8/M8.1 OpenClaw Telegram product-decision sender"
+  ],
+  "live_preflight_repair": {
+    "telegram_sender_root_cause": "scripts/production_v1_supervisor.py passed sender=None into continuous_loop_once on the no-active-run path, while scripts/production_v1_continuous_loop.py treated that dry-run placeholder as sent.",
+    "sender_path_reused": "scripts.production_v1_supervisor.build_continuous_loop_sender resolves the existing M8 Telegram target and calls scripts.m8_telegram_live_trial.send_m8_button_prompt_via_openclaw.",
+    "dry_run_semantics": "sender=None records telegram_send_state=dry_run_not_sent and does not record sent.",
+    "sent_semantics": "telegram_send_state=sent requires a trusted sender result with messageId/message_id/id.",
+    "failure_semantics": "Telegram failure after durable run/context/prompt/loop persistence records failed_after_persistence and preserves the same run, decision, prompt, and callback binding for bounded retry.",
+    "restart_recovery": "A pending decision whose telegram_send_state is not sent is retried from its persisted prompt instead of creating another candidate.",
+    "callback_binding": "Callback ingress remains bound to docs/production-v1-current-pending-decision-context.json."
+  },
+  "launch_agent_diagnosis": {
+    "program": "/Users/example/workplaces/idea-foundry/.venv/bin/python",
+    "script": "/Users/example/workplaces/idea-foundry/scripts/production_v1_supervisor.py",
+    "state_dir": "/Users/example/workplaces/idea-foundry/docs",
+    "working_directory": "/Users/example/workplaces/idea-foundry",
+    "path": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "stdout": "/tmp/idea-foundry-production-v1-supervisor.out.log",
+    "stderr": "/tmp/idea-foundry-production-v1-supervisor.err.log",
+    "root_cause": "LaunchAgent stderr showed the supervisor crashed while loading GitHub Issue observations because the child process could not find gh, while stdout showed repeated supervisor already running messages from stale pid/restart behavior. Status could report supervisor=running from LaunchAgent state alone even when no matching usable supervisor pid was present. Before this repair, any no-active-run first poll would also have supplied sender=None and could create incorrect live send state.",
+    "repair": "Status can report unhealthy for LaunchAgent running without a matching supervisor pid after non-zero exit evidence, and _run_loop builds the real sender before the first no-active-run continuous-loop poll."
+  },
+  "continuous_loop_states": [
+    "IDLE",
+    "PREPARING_NEXT_RUN",
+    "WAITING_PRODUCT_DECISION",
+    "ACTIVE_RUN",
+    "COOLDOWN",
+    "BLOCKED"
+  ],
+  "m9_integration": {
+    "consumed_artifacts": [
+      "docs/m9-existing-product-learning-context-bookshelf.json",
+      "docs/m9-portfolio-knowledge.json"
+    ],
+    "fail_closed_when_insufficient": true
+  },
+  "implemented_work_exclusion": {
+    "excluded_proposal_ids": [
+      "EVO-001",
+      "PV1-EVO-005",
+      "PV1-EVO-006",
+      "PV1-EVO-007"
+    ],
+    "excluded_work_item_ids": [
+      "M5-3-BOOKSHELF-EVO-001",
+      "PV1-002-BOOKSHELF-EVO-006",
+      "PV1-003-BOOKSHELF-EVO-007"
+    ],
+    "not_selected_remains_eligible": true
+  },
+  "authority_boundaries_preserved": {
+    "creates_github_issue": false,
+    "adds_agent_ready": false,
+    "grants_koki_agent_kit_write_approval": false,
+    "approves_merge": false,
+    "mutates_fleet": false,
+    "mutates_bookshelf": false,
+    "starts_run_004": false,
+    "sends_real_telegram_candidate": false
+  },
+  "historical_replay_coverage": [
+    "duplicate COMPLETE polling does not create duplicate next runs",
+    "implemented candidates are not blindly regenerated",
+    "not-selected candidates retain non-rejected semantics",
+    "pending decision survives restart",
+    "failed send retries the same exact decision after restart",
+    "rejected candidate does not start implementation",
+    "approved candidate enters existing Production V1 path",
+    "only one active run exists"
+  ],
+  "verification_commands": {
+    "focused_tests": ".venv/bin/python -m pytest tests/test_production_v1_supervisor.py -q",
+    "full_verify": "./verify.sh",
+    "diff_check": "git diff --check"
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "authority": {
+    "agent_ready_auto_added": false,
+    "auto_merge_allowed": false,
+    "fleet_self_authorized": false,
+    "github_issue_auto_created": false,
+    "implementation_write_approved": false,
+    "repository_auto_created": false,
+    "target_repository_write_allowed": false
+  },
+  "block_reason": null,
+  "candidate_id": null,
+  "completed_transitions": [
+    "PRODUCT_WORK_READY",
+    "WAITING_PRODUCT_DECISION",
+    "PRODUCT_SELECTED",
+    "HANDOFF_READY",
+    "WAITING_FLEET_ACTIVE",
+    "FLEET_ACTIVE",
+    "ISSUE_DRAFT_READY",
+    "WAITING_AGENT_READY_CONFIRMATION",
+    "AGENT_READY",
+    "IMPLEMENTATION_RUNNING",
+    "PR_READY",
+    "WAITING_FINAL_MERGE",
+    "MERGED",
+    "AGENT_DONE",
+    "FEEDBACK_INGESTED",
+    "COMPLETE"
+  ],
+  "created_at": "2026-08-24T12:30:00Z",
+  "external_identities": {
+    "github_issue_number": 29,
+    "github_issue_url": "https://github.com/kyamada1928/BookShelf/issues/29",
+    "github_pull_request_number": 30,
+    "github_pull_request_url": "https://github.com/kyamada1928/BookShelf/pull/30",
+    "koki_agent_kit_run_id": "a9dfd274-67e8-4512-a538-9ab408c189a3",
+    "merge_approval_action_interaction_id": "mi_c8ed0784bf6a01f03aa7469bfee3e32f",
+    "merge_approval_telegram_message_id": "517",
+    "merge_commit_sha": "1a5d5db7722293facc0a22005b52e6b1886ff638",
+    "repository": "kyamada1928/BookShelf",
+    "write_approval_action_interaction_id": "ai_f684fdf5ae2a68a5bd333db2f52dbdca",
+    "write_approval_response_interaction_id": "ri_e4c228527915158c03f5565a6e1863eaec75306a7754eb6cc0ff0c0dfb8a3598",
+    "write_approval_telegram_message_id": "516"
+  },
+  "feedback": {
+    "m9_feedback_connected": true,
+    "mode": "local_append_outcome",
+    "normalized_outcome_count": 8,
+    "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+    "portfolio_product_count": 4,
+    "status": "appended"
+  },
+  "human_decisions": {
+    "agent_ready": "approved",
+    "final_merge": "approved",
+    "product": "selected",
+    "write_approval": "approved"
+  },
+  "human_touchpoints": [
+    {
+      "authority_boundary_involved": "idea-foundry product decision",
+      "decision": "selected",
+      "gate": "product_selection",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T12:45:00Z",
+      "required_action": "Select or reject the product candidate/improvement",
+      "run_id": "production-v1-20260824-001",
+      "state": "WAITING_PRODUCT_DECISION",
+      "telegram_message_reference": {
+        "messageId": "512",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T12:30:00Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:1",
+      "why_human_approval_exists": "Product choice is the primary human product decision."
+    },
+    {
+      "authority_boundary_involved": "GitHub Issue + agent:ready",
+      "decision": "approved",
+      "gate": "agent_ready_confirmation",
+      "interface": "GitHub manual action",
+      "observed_at": "2026-08-24T12:42:02Z",
+      "required_action": "Confirm Issue and add first agent:ready manually",
+      "run_id": "production-v1-20260824-001",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": true,
+      "timestamp": "2026-08-24T12:50:00Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:2",
+      "why_human_approval_exists": "Current policy keeps the first formal implementation handoff explicit."
+    },
+    {
+      "authority_boundary_involved": "koki-agent-kit workspace write approval",
+      "decision": "approved",
+      "gate": "implementation_write_approval",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T12:44:39.603Z",
+      "required_action": "Approve or reject agent workspace write for GitHub Issue #29",
+      "run_id": "production-v1-20260824-001",
+      "state": "IMPLEMENTATION_RUNNING",
+      "telegram_message_reference": {
+        "messageId": "516",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T12:44:27.447Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:3",
+      "why_human_approval_exists": "agent:ready authorizes handoff only; target-repo workspace writes require separate human approval."
+    },
+    {
+      "authority_boundary_involved": "human PR review and merge",
+      "decision": "approved",
+      "gate": "final_merge_approval",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T12:52:44.160Z",
+      "required_action": "Review PR #30 and approve or reject merge",
+      "run_id": "production-v1-20260824-001",
+      "state": "WAITING_FINAL_MERGE",
+      "telegram_message_reference": {
+        "messageId": "517",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T12:51:45.392Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:4",
+      "why_human_approval_exists": "Merging target-repository code remains a human authority boundary."
+    }
+  ],
+  "last_observed_external_state": {
+    "agent_done": true,
+    "agent_ready": {
+      "confirmed": true,
+      "evidence": "Issue #29 contained agent:ready before koki-agent-kit advanced it to agent:running/agent:write-approved",
+      "observed_at": "2026-08-24T12:42:02Z"
+    },
+    "final_merge_approval": {
+      "action_interaction_id": "mi_c8ed0784bf6a01f03aa7469bfee3e32f",
+      "approved": true,
+      "consumed_at": "2026-08-24T12:52:44.160Z",
+      "quality_gate_result": "WARN",
+      "source": "telegram-action",
+      "telegram_message_id": "517",
+      "verification_result": "PASS"
+    },
+    "fleet_status": "ACTIVE",
+    "github_issue": {
+      "labels": [
+        "agent:done"
+      ],
+      "number": 29,
+      "state": "OPEN",
+      "terminal_label": "agent:done",
+      "updated_at": "2026-08-24T12:52:43Z",
+      "url": "https://github.com/kyamada1928/BookShelf/issues/29"
+    },
+    "implementation_result": {
+      "added_lines": 116,
+      "branch_name": "agent/issue-29-implementation",
+      "changed_file_count": 1,
+      "codex_exit_code": 0,
+      "codex_termination_kind": "exit-zero",
+      "commit_sha": "033a6f7fe475e76bbb484812c4e5e88cb2469e12",
+      "deleted_lines": 27,
+      "execution_stage": "implementation-completed",
+      "observed_at": "2026-08-24T12:52:44.160Z",
+      "state": "merged"
+    },
+    "implementation_running": {
+      "dispatch_request_created": true,
+      "github_issue_label": "agent:write-approved",
+      "observed_at": "2026-08-24T12:44:39.603Z"
+    },
+    "koki_agent_kit_lifecycle": {
+      "approval_notification": {
+        "action_interaction_id": "ai_f684fdf5ae2a68a5bd333db2f52dbdca",
+        "action_state": "consumed",
+        "consumed_at": "2026-08-24T12:44:39.603Z",
+        "delivered": true,
+        "event_type": "approval-needed",
+        "result_action": "approve",
+        "telegram_message_id": "516"
+      },
+      "claim_reason_code": "issue-analyzed",
+      "claim_result": "analyzed",
+      "claim_state": "analyzed",
+      "claim_updated_at": "2026-08-24T12:44:26.255Z",
+      "cleanup_result": "removed",
+      "dispatch_request": {
+        "created": true,
+        "created_at": "2026-08-24T12:44:39.602Z",
+        "source": "telegram-action"
+      },
+      "issue_number": 29,
+      "merged_at": "2026-08-24T12:52:40.355Z",
+      "observed_at": "2026-08-24T12:44:39.603Z",
+      "pull_request_number": 30,
+      "repo_key": "bookshelf",
+      "run_id": "a9dfd274-67e8-4512-a538-9ab408c189a3",
+      "write_claim_execution_stage": "implementation-completed",
+      "write_claim_state": "merged"
+    },
+    "m9_feedback": {
+      "content_hash": "d081069acbf5297673e5e369b95430b94d3a14f3b6198eb01649b801b11ae766",
+      "normalized_outcome_count": 8,
+      "observed_at": "2026-08-24T12:52:43Z",
+      "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+      "portfolio_product_count": 4,
+      "status": "appended"
+    },
+    "pull_request": {
+      "base_ref": "main",
+      "head_ref": "agent/issue-29-implementation",
+      "head_sha": "033a6f7fe475e76bbb484812c4e5e88cb2469e12",
+      "merge_commit_sha": "1a5d5db7722293facc0a22005b52e6b1886ff638",
+      "merged_at": "2026-08-24T12:52:39Z",
+      "number": 30,
+      "observed_at": "2026-08-24T12:52:44.160Z",
+      "reviews": [],
+      "state": "MERGED",
+      "status_check_rollup": [],
+      "title": "Agent implementation for issue #29",
+      "url": "https://github.com/kyamada1928/BookShelf/pull/30"
+    },
+    "quality_gate": {
+      "digest": null,
+      "observed_at": "2026-08-24T12:52:44.160Z",
+      "result": "WARN"
+    },
+    "verification_result": {
+      "checkpoint": "passed",
+      "failure_count": 0,
+      "last_repair_result": "verification-passed",
+      "notification_result": "PASS",
+      "observed_at": "2026-08-24T12:52:44.160Z"
+    },
+    "write_approval": {
+      "action_interaction_id": "ai_f684fdf5ae2a68a5bd333db2f52dbdca",
+      "approved": true,
+      "consumed_at": "2026-08-24T12:44:39.603Z",
+      "source": "telegram-action",
+      "telegram_message_id": "516"
+    }
+  },
+  "pending_gate": null,
+  "product_definition_required": false,
+  "product_id": "bookshelf",
+  "proposal_id": "PV1-EVO-006",
+  "repository": "kyamada1928/BookShelf",
+  "run_id": "production-v1-20260824-001",
+  "run_type": "existing-project",
+  "schema_version": 1,
+  "source_artifact_refs": [
+    "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json",
+    "docs/m9-existing-product-learning-context-bookshelf.json",
+    "docs/production-v1-run-002-agent-ready-gate-prompt.json",
+    "docs/production-v1-run-002-common-handoff.json",
+    "docs/production-v1-run-002-issue-draft.json",
+    "docs/production-v1-run-002-issue-preview.md",
+    "docs/production-v1-run-002-product-decision-callback.json",
+    "docs/production-v1-run-002-product-decision-prompt.json"
+  ],
+  "state": "COMPLETE",
+  "touchpoints": [
+    {
+      "authority_boundary_involved": "idea-foundry product decision",
+      "decision": "selected",
+      "gate": "product_selection",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T12:45:00Z",
+      "required_action": "Select or reject the product candidate/improvement",
+      "run_id": "production-v1-20260824-001",
+      "state": "WAITING_PRODUCT_DECISION",
+      "telegram_message_reference": {
+        "messageId": "512",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T12:30:00Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:1",
+      "why_human_approval_exists": "Product choice is the primary human product decision."
+    },
+    {
+      "authority_boundary_involved": "GitHub Issue + agent:ready",
+      "decision": "approved",
+      "gate": "agent_ready_confirmation",
+      "interface": "GitHub manual action",
+      "observed_at": "2026-08-24T12:42:02Z",
+      "required_action": "Confirm Issue and add first agent:ready manually",
+      "run_id": "production-v1-20260824-001",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": true,
+      "timestamp": "2026-08-24T12:50:00Z",
+      "touchpoint_id": "production-v1-20260824-001:tp:2",
+      "why_human_approval_exists": "Current policy keeps the first formal implementation handoff explicit."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "INITIALIZED",
+      "timestamp": "2026-08-24T12:30:00Z",
+      "to": "PRODUCT_WORK_READY"
+    },
+    {
+      "from": "PRODUCT_WORK_READY",
+      "timestamp": "2026-08-24T12:30:00Z",
+      "to": "WAITING_PRODUCT_DECISION"
+    },
+    {
+      "from": "WAITING_PRODUCT_DECISION",
+      "timestamp": "2026-08-24T12:45:00Z",
+      "to": "PRODUCT_SELECTED"
+    },
+    {
+      "from": "PRODUCT_SELECTED",
+      "timestamp": "2026-08-24T12:45:00Z",
+      "to": "HANDOFF_READY"
+    },
+    {
+      "from": "HANDOFF_READY",
+      "timestamp": "2026-08-24T12:45:00Z",
+      "to": "WAITING_FLEET_ACTIVE"
+    },
+    {
+      "from": "WAITING_FLEET_ACTIVE",
+      "timestamp": "2026-08-24T12:50:00Z",
+      "to": "FLEET_ACTIVE"
+    },
+    {
+      "from": "FLEET_ACTIVE",
+      "timestamp": "2026-08-24T12:50:00Z",
+      "to": "ISSUE_DRAFT_READY"
+    },
+    {
+      "from": "ISSUE_DRAFT_READY",
+      "timestamp": "2026-08-24T12:50:00Z",
+      "to": "WAITING_AGENT_READY_CONFIRMATION"
+    },
+    {
+      "from": "WAITING_AGENT_READY_CONFIRMATION",
+      "timestamp": "2026-08-24T12:42:02Z",
+      "to": "AGENT_READY"
+    },
+    {
+      "from": "AGENT_READY",
+      "timestamp": "2026-08-24T12:42:02Z",
+      "to": "IMPLEMENTATION_RUNNING"
+    },
+    {
+      "from": "IMPLEMENTATION_RUNNING",
+      "reason": "koki-agent-kit opened PR #30 for Issue #29",
+      "timestamp": "2026-08-24T12:51:42Z",
+      "to": "PR_READY"
+    },
+    {
+      "from": "PR_READY",
+      "reason": "koki-agent-kit delivered merge approval prompt for PR #30",
+      "timestamp": "2026-08-24T12:51:49.508Z",
+      "to": "WAITING_FINAL_MERGE"
+    },
+    {
+      "from": "WAITING_FINAL_MERGE",
+      "reason": "PR #30 observed merged with approved merge action",
+      "timestamp": "2026-08-24T12:52:39Z",
+      "to": "MERGED"
+    },
+    {
+      "from": "MERGED",
+      "reason": "Issue #29 observed with terminal agent:done label",
+      "timestamp": "2026-08-24T12:52:43Z",
+      "to": "AGENT_DONE"
+    },
+    {
+      "from": "AGENT_DONE",
+      "reason": "M9 feedback outcome recorded idempotently",
+      "timestamp": "2026-08-24T12:52:43Z",
+      "to": "FEEDBACK_INGESTED"
+    },
+    {
+      "from": "FEEDBACK_INGESTED",
+      "reason": "Production V1 Run #002 reconciled to terminal completion",
+      "timestamp": "2026-08-24T12:52:43Z",
+      "to": "COMPLETE"
+    }
+  ],
+  "updated_at": "2026-08-24T12:52:43Z",
+  "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+}

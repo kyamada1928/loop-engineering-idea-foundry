@@ -1,0 +1,25 @@
+{
+  "proposal_id": "EVO-001",
+  "rank": 1,
+  "title": "Improve MapAlbum: album editing is slow",
+  "problem_opportunity": "album editing is slow",
+  "target_user": "travelers",
+  "rationale": "This limitation blocks the product's stated core use.",
+  "proposed_change": "Create a guided edit flow for the slowest album-cleanup step.",
+  "expected_user_value": "Users can finish a useful album while the outing is still fresh.",
+  "scope_estimate": "small",
+  "risks": ["workflow may be too narrow"],
+  "dependencies": ["existing album timeline"],
+  "evidence": ["known_limitations[0]", "I want an easier way to tell the story of a walk."],
+  "priority_signal": {
+    "score": 9,
+    "reason": "direct limitation with user-facing friction",
+    "signals": {
+      "user_value": 9,
+      "problem_importance": 9,
+      "implementation_scope": 8,
+      "dependency_risk": 7,
+      "evidence_strength": 9
+    }
+  }
+}

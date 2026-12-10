@@ -1,0 +1,8 @@
+{
+  "source_type": "human-authored-product-proposal",
+  "title": "Example Human Product",
+  "source_document": "docs/example-human-product-proposal.md",
+  "submitted_by": "human",
+  "submitted_at": "2026-09-14T00:00:00Z",
+  "summary": "Generic human-authored product proposal fixture for schema and ingress contract tests."
+}

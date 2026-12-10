@@ -1,0 +1,31 @@
+# Glossary
+
+- Idea Orchestrator: 企画run全体を進行し、各成果物をファイルで受け渡す司令塔。
+- Heretic Agent: 前提を壊し、常識的な制約から離れた案を出す発案Agent。
+- Cross-domain Agent: 別領域の構造を持ち込み、企画へ転用する発案Agent。
+- Human Behavior Agent: 人間の習慣、感情、関係性、行動変化から案を出す発案Agent。
+- Device Capability Agent: iPhoneなど端末能力から体験を発想する発案Agent。
+- Cliché Detector: 既視感、頻出パターン、説明だけ斬新な案を検出する批評役。
+- Productizer: 斬新さを残しながらMVP企画へ落とす役割。
+- Build Handoff Agent: 採用案を実装依頼へ変換する役割。コード変更は担当しない。
+- Build Readiness Gate: 実装依頼として渡せる粒度、リスク、境界を確認する関門。
+- Initial Ideas: 発案Agentが最初に出す未評価の案。
+- Idea Graveyard: 最終候補から外した案を保存する場所または概念。
+- Reusable Parts: 不採用案から抽出した再利用可能な体験、制約、技術、比喩。
+- Mutation: Reusable Partsを組み替えて第2世代案を生成する工程。
+- Productized Idea: MVP範囲、対象ユーザー、検証方法が整理された企画。
+- `product_id`: Productized Ideaをrun、Issue、PRまで追跡する識別子。
+- run: 1つの企画テーマからFinal Reportまでの実行単位。
+- Existing Autonomous Coding System: `koki-agent-kit` + Codex CLI + GitHub を中心とする既存実装基盤。Telegram write approval / merge はその基盤側の機能であり、idea-foundry M8 ではない。
+- protected paths: Agentが自動変更すべきでない重要パス。
+- repository allowlist: 操作可能な対象リポジトリを明示的に制限する一覧。実行時の正本は koki-agent-kit Fleet `ACTIVE` と trusted repo map。
+- JSON Schema: JSON成果物の型、必須項目、許可値、追加プロパティ禁止などを定義する契約。
+- Data Contract: AgentやRunnerがファイル経由で受け渡すデータの構造上の約束。
+- Source of Truth: 機械処理で正本として扱う成果物。JSONを正本とする。
+- Human-authored Product Proposal: 人間が先に書いた製品提案。`source_type = human-authored-product-proposal` のJSONが機械入力であり、Markdownは source evidence に留める。
+- New Product Candidate: `IDEA-YYYY-NNN` を持つ正規候補。M3 discovery（評価JSON内の `prototype_candidate_ids`）または Human Proposal Ingress から発行され、発行時点では product selection / repository creation / `agent:ready` を許可しない。Human Proposal 由来の機械契約は `human-authored-new-product-candidate.schema.json`。
+- Agent Definition: Agentの目的、責務、入力、許可Context、禁止Context、出力契約を固定する文書。
+- Agent Runner: Agent定義を読み、実行順序や再試行を制御するコンポーネント。idea-foundry 内の決定論的 runner（`scripts/new_product_poc.py`, `scripts/existing_product_evolution.py`）と M3 live Codex adapter。対象プロダクトの実装 runner は koki-agent-kit。
+- Common Handoff: New Product と Existing Product を正規化した実装依頼パッケージ。`request_type` は `new-project` または `existing-project`。
+- Project Bootstrapper: 承認済み `new-project` に対するリポジトリ作成と Fleet-ready scaffold。アプリケーションコードは書かない。
+- Schema Version: データ契約の互換性を管理する識別方針。破壊的変更時に明示する。

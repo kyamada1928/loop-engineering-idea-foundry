@@ -1,0 +1,19 @@
+{
+  "product_id": "IDEA-2026-007",
+  "source_idea_id": "M-101",
+  "title": "Borrowed Silence",
+  "one_line_concept": "A tiny iPhone app where people send each other a timed absence from their phone.",
+  "target_user": "Close friends or partners.",
+  "usage_moment": "After a meaningful interaction.",
+  "core_novelty": "The product makes restraint the artifact.",
+  "first_experience": "A user sends a 20-minute silence token.",
+  "retention_reason": "The gesture can become a ritual.",
+  "shareable_output": "A receipt showing the silence window.",
+  "mvp_scope": ["Create a silence token"],
+  "technical_approach": {"platform": "iPhone", "client": "Prototype", "backend": "None", "storage": "Local", "required_capabilities": ["notifications"], "required_permissions": ["notifications"]},
+  "validation_plan": {"hypothesis": "People value it.", "method": "Mock test", "target_participants": "5 pairs", "timebox_days": 14, "evidence_to_collect": ["Repeat use"]},
+  "success_criteria": ["Second use"],
+  "kill_criteria": ["Feels coercive"],
+  "technical_risks": ["Device state limits"],
+  "demand_risks": ["No repeat use"]
+}

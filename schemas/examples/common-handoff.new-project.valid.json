@@ -1,0 +1,25 @@
+{
+  "request_type": "new-project",
+  "source_system": "idea-foundry",
+  "work_item_id": "WORK-060",
+  "source_run": "2026-07-28-borrowed-silence",
+  "title": "Borrowed Silence",
+  "objective": "Build a tiny prototype that lets users create one time-boxed token.",
+  "acceptance_criteria": ["A user can create a token with recipient label and duration."],
+  "out_of_scope": ["payments", "public social network"],
+  "risks": ["local-only prototype"],
+  "dependencies": [],
+  "traceability": {
+    "source_system": "idea-foundry",
+    "source_run": "2026-07-28-borrowed-silence",
+    "work_item_id": "WORK-060",
+    "request_type": "new-project",
+    "source_candidate_id": "M-01",
+    "product_id": "IDEA-2026-001",
+    "source_artifacts": ["11_PRODUCTIZED_IDEAS.json", "12_FINAL_REPORT.json"]
+  },
+  "product_id": "IDEA-2026-001",
+  "selected_idea_id": "M-01",
+  "repository_intent": "kyamada1928/borrowed-silence",
+  "implementation_phase": "MVP bootstrap"
+}

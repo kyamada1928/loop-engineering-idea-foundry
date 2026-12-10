@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "packet_id": "M7-3A-m3-final-2026-08-13-001-candidate-review",
+  "source_system": "idea-foundry",
+  "source_track": "new-product-discovery",
+  "source_run": "m3-final-2026-08-13-001",
+  "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+  "schema_validation": {
+    "schema": "m3-evaluation-run.schema.json",
+    "status": "valid"
+  },
+  "selection_required": true,
+  "repository_approval_required_after_selection": true,
+  "promotion_status": "awaiting_explicit_human_candidate_selection",
+  "candidates": [
+    {
+      "candidate_id": "IDEA-2026-003",
+      "idea_id": "unknown",
+      "title": "Recombined: Return Deadline Theater",
+      "product_concept": "unknown",
+      "target_user": "unknown",
+      "problem_opportunity": "unknown",
+      "proposed_product": "unknown",
+      "implementation_scope": "unknown",
+      "source_run": "m3-final-2026-08-13-001",
+      "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+      "source_track": "new-product-discovery",
+      "source_themes": [
+        "familiar-consumer-friction"
+      ],
+      "source_recordings": [
+        "runs/m3-final-2026-08-13-001/familiar-consumer-friction/12_FINAL_REPORT.json"
+      ],
+      "existing_productization_evaluation_evidence": [
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Recombined: Return Deadline Theater (IDEA-2026-003)."
+      ],
+      "repository_name_suggestion": "recombined-return-deadline-theater",
+      "unresolved_risks": [
+        "No productized-idea artifact is committed for this candidate.",
+        "No build-request/Common Handoff artifact is committed for this candidate."
+      ],
+      "bootstrap_eligible": false,
+      "eligibility_reason": "insufficient product context for a new-project Common Handoff"
+    },
+    {
+      "candidate_id": "IDEA-2026-004",
+      "idea_id": "unknown",
+      "title": "Stranger: Queue Shape Sense",
+      "product_concept": "unknown",
+      "target_user": "unknown",
+      "problem_opportunity": "unknown",
+      "proposed_product": "unknown",
+      "implementation_scope": "unknown",
+      "source_run": "m3-final-2026-08-13-001",
+      "source_artifact": "docs/m3-evaluation/m3-final-2026-08-13-001-comparison.json",
+      "source_track": "new-product-discovery",
+      "source_themes": [
+        "physical-device-capability",
+        "awkward-social-behavior"
+      ],
+      "source_recordings": [
+        "runs/m3-final-2026-08-13-001/physical-device-capability/12_FINAL_REPORT.json",
+        "runs/m3-final-2026-08-13-001/awkward-social-behavior/12_FINAL_REPORT.json"
+      ],
+      "existing_productization_evaluation_evidence": [
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Stranger: Queue Shape Sense (IDEA-2026-004).",
+        "Human quality review recorded for m3-final-2026-08-13-001.",
+        "Theme winner recorded as multi_agent.",
+        "Prototype-worthy candidate: Stranger: Tiny Repair Signals (IDEA-2026-004)."
+      ],
+      "repository_name_suggestion": "stranger-queue-shape-sense",
+      "unresolved_risks": [
+        "No productized-idea artifact is committed for this candidate.",
+        "No build-request/Common Handoff artifact is committed for this candidate.",
+        "The same candidate id appears with two titles across theme notes; human review must resolve the intended source evidence before promotion."
+      ],
+      "bootstrap_eligible": false,
+      "eligibility_reason": "insufficient product context for a new-project Common Handoff"
+    }
+  ],
+  "repository_intent": {
+    "expected_owner": "kyamada1928",
+    "trusted_local_root": "/Users/example/workplaces",
+    "collision_status": "not_checked_for_unselected_candidates",
+    "github_repository": null,
+    "local_scaffold_status": "not_created"
+  },
+  "external_mutation_flags": {
+    "github_repository_created": false,
+    "local_directory_created": false,
+    "scaffold_written": false,
+    "fleet_state_altered": false,
+    "initial_issue_created": false
+  },
+  "next_gate": "explicit_human_candidate_selection"
+}

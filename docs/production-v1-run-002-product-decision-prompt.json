@@ -1,0 +1,63 @@
+{
+  "artifact_id": "PRODUCTION-V1-RUN-002-PRODUCT-DECISION-PROMPT",
+  "callback_contract": {
+    "approve": "m8:v1:approve:DEC-PV1-002-PRODUCT-001",
+    "callback_cannot_override": [
+      "target",
+      "repository",
+      "work_item_id",
+      "decision_type",
+      "source_run",
+      "Fleet authorization",
+      "agent:ready",
+      "implementation write approval",
+      "sandbox",
+      "verification",
+      "branch policy",
+      "merge policy",
+      "Quality Gate"
+    ],
+    "reject": "m8:v1:reject:DEC-PV1-002-PRODUCT-001",
+    "trusted_context_source": "decision_context"
+  },
+  "decision_context": {
+    "decision_id": "DEC-PV1-002-PRODUCT-001",
+    "decision_type": "existing_product_improvement_selection",
+    "observed_at": "2026-08-24T12:30:00Z",
+    "product": {
+      "name": "BookShelf",
+      "product_id": "bookshelf"
+    },
+    "proposal": {
+      "objective": "Review whether to select a new BookShelf improvement that adds openBD ISBN enrichment behind the existing BookSearchService extension point.",
+      "proposal_id": "PV1-EVO-006",
+      "source_proposal_id": "EVO-002",
+      "title": "Improve BookShelf: add openBD ISBN enrichment"
+    },
+    "repository": {
+      "full_name": "kyamada1928/BookShelf"
+    },
+    "source_run": "production-v1-20260824-001",
+    "target": {
+      "product_id": "bookshelf",
+      "proposal_id": "PV1-EVO-006",
+      "repository": "kyamada1928/BookShelf",
+      "track": "existing-product"
+    },
+    "trial_id": "production-v1-20260824-001",
+    "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+  },
+  "external_mutations": [
+    "telegram_message_sent"
+  ],
+  "forbidden_mutations_observed": [],
+  "observed_at": "2026-08-24T12:30:00Z",
+  "prompt_text": "Production V1 Controlled Run #002\nRun ID: production-v1-20260824-001\nDecision: existing_product_improvement_selection\nDecision ID: DEC-PV1-002-PRODUCT-001\nTarget product/repository: BookShelf / kyamada1928/BookShelf\nCandidate improvement: PV1-EVO-006 - Improve BookShelf: add openBD ISBN enrichment\nSource-backed origin: M4 proposal EVO-002 from docs/m4-managed-trial/bookShelf-m4-5-evaluation.json.\nObjective: decide whether this existing-product improvement should proceed toward Common Handoff preparation.\nSource-backed scope: add openBD lookup behind the existing BookSearchService extension point when an ISBN is available. The proposal is grounded in README.md#未実装 and TonariNoHondana/Services/BookSearchService.swift evidence recorded by M4.\nM9 context used: EVO-001 and Production V1 Run #001 are already implemented and must not be reused. EVO-002/EVO-003/EVO-004 were not-selected historical M4 proposals, not explicit rejections. This run selects a fresh Production V1 identity for the source-backed EVO-002 candidate.\nConsequence of approval: records a Product Intelligence selection only and allows idea-foundry to prepare the next handoff artifacts after you respond.\nConsequence of rejection: records that this candidate is not selected for this Production V1 run.\nThis product selection is NOT koki-agent-kit implementation write approval, does NOT add agent:ready, does NOT mutate Fleet, does NOT create a GitHub Issue, does NOT start Codex, and does NOT approve merge.",
+  "run_id": "production-v1-20260824-001",
+  "schema_version": 1,
+  "telegram_button_used": true,
+  "telegram_message_reference": {
+    "messageId": "512",
+    "provider": "telegram"
+  }
+}

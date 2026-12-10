@@ -1,0 +1,89 @@
+{
+  "blocker_reason": null,
+  "bootstrap_plan": {
+    "bootstrap_state": "PENDING_HUMAN_REPOSITORY_APPROVAL",
+    "collision_checks": {
+      "github_repository_exists": false,
+      "local_path_exists": false,
+      "policy": "fail_closed_on_unexpected_collision",
+      "read_only": true
+    },
+    "common_handoff_work_item": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF",
+    "deterministic": true,
+    "intended_local_path": "/Users/example/workplaces/return-deadline-theater",
+    "normalized_repository_name": "return-deadline-theater",
+    "planned_files": [
+      "README.md",
+      ".gitignore",
+      ".agent-kit.yml"
+    ],
+    "repository_owner": "kyamada1928",
+    "repository_slug": "return-deadline-theater",
+    "runtime_policy_source": "trusted_bootstrapper_defaults",
+    "scaffold": "trusted_minimal_scaffold"
+  },
+  "current_state": "FLEET_DISCOVERY_PENDING",
+  "external_mutation_flags": {
+    "agent_ready_added": false,
+    "automatic_merge": false,
+    "fleet_active_inferred": false,
+    "fleet_state_altered": false,
+    "github_repository_created": true,
+    "initial_issue_created": false,
+    "local_directory_created": true,
+    "scaffold_written": true
+  },
+  "fleet_discovery": "pending_supported_koki_agent_kit_discovery",
+  "fleet_status": "not_observed / not_active",
+  "github_repository_identity": {
+    "full_name": "kyamada1928/return-deadline-theater",
+    "html_url": "https://github.com/kyamada1928/return-deadline-theater",
+    "name": "return-deadline-theater",
+    "owner": "kyamada1928"
+  },
+  "historical_source_run": "m3-final-2026-08-13-001",
+  "human_candidate_selection_observed": true,
+  "human_product_definition_identity": "docs/m7-3a3-return-deadline-theater-product-definition.json",
+  "human_repository_approval": {
+    "approval_purpose": "M7 controlled live bootstrap trial",
+    "approved": true,
+    "approved_identity": {
+      "local_path": "/Users/example/workplaces/return-deadline-theater",
+      "repository": "kyamada1928/return-deadline-theater"
+    },
+    "observed": true
+  },
+  "initial_implementation_issue_eligible": false,
+  "intended_local_path": "/Users/example/workplaces/return-deadline-theater",
+  "local_repository_scaffold": "created",
+  "m7_3b_attempt": {
+    "actual_fleet_state": "not_observed / not_active",
+    "bootstrap_commit_pushed": true,
+    "bootstrap_commit_sha": "f8d8438ccd85725287a872d26b9f8fdd7236c2d4",
+    "fleet_discovery": "pending_supported_koki_agent_kit_discovery",
+    "github_repository_creation": "created",
+    "initial_issue_created": false,
+    "initial_issue_eligibility": false,
+    "local_scaffold_creation": "created",
+    "origin_identity": "https://github.com/kyamada1928/return-deadline-theater",
+    "product_implementation_started": false,
+    "remote_main": "f8d8438ccd85725287a872d26b9f8fdd7236c2d4",
+    "repository_url": "https://github.com/kyamada1928/return-deadline-theater",
+    "result": "FLEET_DISCOVERY_PENDING",
+    "revalidation": {
+      "approved_identity_matches_plan": true,
+      "common_handoff_remains_valid_from_committed_artifact": true,
+      "common_handoff_work_item": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF",
+      "github_repository_absence_confirmed": false,
+      "local_path_absence_confirmed": false,
+      "source_candidate": "IDEA-2026-003",
+      "trial_already_records_repository_creation": false
+    }
+  },
+  "proposed_github_repository": "kyamada1928/return-deadline-theater",
+  "repository_approval": "approved",
+  "repository_approval_implied_by_candidate_selection": false,
+  "schema_version": 1,
+  "source_candidate_id": "IDEA-2026-003",
+  "trial_id": "M7-3A3-IDEA-2026-003-TRIAL"
+}

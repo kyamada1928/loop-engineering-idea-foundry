@@ -1,0 +1,62 @@
+{
+  "request_type": "existing-project",
+  "source_system": "idea-foundry",
+  "work_item_id": "GOAL-IDEA-2026-002-HABIT-OPS-V1",
+  "source_run": "human-goal-IDEA-2026-002-habit-ops-v1",
+  "title": "HABIT Operations Loop V1",
+  "objective": "Make HABIT Operations Loop V1 the next development direction for IDEA-2026-002 (kyamada1928/example-habit-tracker). Build one continuing channel habit operations loop: Observe, Plan, Generate, Validate, Human Review, Publish, Measure, Learn, then Observe again. Humans decide at the Discord Human Gate. V1 does not target fully automatic publish. Unverified channel, habit, rights, and metrics dependencies stay fail-closed, and production publish stays disabled. This handoff does not approve a Product Decision, Issue Ready, or implementation.",
+  "acceptance_criteria": [
+    "One safe operational cycle can complete from an observed candidate through a plan, a generated draft, passed validation, a delivered Discord Publish Approval, a human APPROVE, exactly one publication, collected metrics, and a learning artifact the next planning cycle can consume.",
+    "Publication is exactly-once: a retry does not create a second channel post, and only one publication attempt is active per candidate.",
+    "Candidate state moves only through the recorded lifecycle, including BLOCKED, WAITING_HUMAN, APPROVED, REJECTED, and DEFERRED.",
+    "Human Gate remains required for actual Publish, first use of a new product or category, first use of a new habit provider, first use of a new media source, ambiguous rights, ambiguous policy or compliance, and major strategy changes.",
+    "Every listed external dependency remains UNVERIFIED_EXTERNAL_DEPENDENCY until separately verified, and an unverified dependency cannot become a live Publish path.",
+    "An optional Habit Reply is a separate idempotent publication and stays disabled until external policy and provider verification.",
+    "Validation evidence is bound to the candidate version, and stale validation cannot authorize a changed draft.",
+    "This package does not grant Product Decision approval, Issue Ready, agent:ready, or live publish."
+  ],
+  "out_of_scope": [
+    "Unrestricted autonomous publishing",
+    "Autonomous DMs",
+    "Mass follow or unfollow automation",
+    "Mass like or reply automation",
+    "Bypassing channel or habit-provider controls",
+    "Treating unclear rights or policy as allowed",
+    "Changing Human Authority away from Discord",
+    "idea-foundry executing daily HABIT operations",
+    "Resuming the BookShelf continuous loop",
+    "Modifying production-v1 run 006"
+  ],
+  "risks": [
+    "An unverified channel, habit, rights, or metrics dependency could be treated as a live Publish path.",
+    "A retry or second attempt could duplicate an channel post.",
+    "Stale validation could authorize a changed draft.",
+    "Reply-based habit linking could be enabled before policy and provider verification.",
+    "The automatic AC3 Rights slice could be opened instead of this Product Goal."
+  ],
+  "dependencies": [
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [X]: publishing API / account permissions",
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [X]: current content / habit rules",
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [FANZA/DMM]: habit or catalog API",
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [Habit/Revenue]: habit tracking mechanism",
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [Media]: sample usage rights",
+    "UNVERIFIED_EXTERNAL_DEPENDENCY [X]: metrics availability",
+    "Completed foundation, AC1 Discovery, and AC2 Eligibility remain in place"
+  ],
+  "traceability": {
+    "source_system": "idea-foundry",
+    "source_run": "human-goal-IDEA-2026-002-habit-ops-v1",
+    "work_item_id": "GOAL-IDEA-2026-002-HABIT-OPS-V1",
+    "request_type": "existing-project",
+    "proposal_id": "HABIT-OPS-V1",
+    "repository": "kyamada1928/example-habit-tracker",
+    "proposal_rank": 1,
+    "source_artifacts": [
+      "docs/existing-project-product-goal-habit-ops-v1.json"
+    ],
+    "source_work_item_id": "HUMAN-PROPOSAL-IDEA-2026-002-COMMON-HANDOFF"
+  },
+  "product_id": "IDEA-2026-002",
+  "repository": "kyamada1928/example-habit-tracker",
+  "proposal_id": "HABIT-OPS-V1"
+}

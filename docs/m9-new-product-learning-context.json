@@ -1,0 +1,23 @@
+{
+  "authority": {
+    "agent_ready_allowed": false,
+    "fleet_authorized": false,
+    "github_issue_creation_approved": false,
+    "implementation_write_approved": false,
+    "merge_approved": false,
+    "repository_creation_approved": false
+  },
+  "implemented_candidates": [
+    {
+      "candidate_id": "IDEA-2026-003",
+      "outcome_id": "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+      "provenance": {
+        "source_artifact": "docs/m7-final-closeout-return-deadline-theater.json"
+      },
+      "repository": "kyamada1928/return-deadline-theater",
+      "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+    }
+  ],
+  "read_only": true,
+  "schema_version": 1
+}

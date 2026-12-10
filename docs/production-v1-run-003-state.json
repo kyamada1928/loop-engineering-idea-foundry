@@ -1,0 +1,372 @@
+{
+  "artifact_refs": {
+    "common_handoff": "docs/production-v1-run-003-common-handoff.json",
+    "issue_draft": "docs/production-v1-run-003-issue-draft.json",
+    "issue_preview": "docs/production-v1-run-003-issue-preview.md"
+  },
+  "authority": {
+    "agent_ready_auto_added": false,
+    "auto_merge_allowed": false,
+    "fleet_self_authorized": false,
+    "github_issue_auto_created": false,
+    "implementation_write_approved": false,
+    "repository_auto_created": false,
+    "target_repository_write_allowed": false
+  },
+  "block_reason": null,
+  "candidate_id": null,
+  "completed_transitions": [
+    "PRODUCT_WORK_READY",
+    "WAITING_PRODUCT_DECISION",
+    "PRODUCT_SELECTED",
+    "HANDOFF_READY",
+    "WAITING_FLEET_ACTIVE",
+    "FLEET_ACTIVE",
+    "ISSUE_DRAFT_READY",
+    "WAITING_AGENT_READY_CONFIRMATION",
+    "AGENT_READY",
+    "IMPLEMENTATION_RUNNING",
+    "PR_READY",
+    "WAITING_FINAL_MERGE",
+    "MERGED",
+    "AGENT_DONE",
+    "FEEDBACK_INGESTED",
+    "COMPLETE"
+  ],
+  "created_at": "2026-08-24T13:36:17Z",
+  "external_identities": {
+    "github_issue_number": 31,
+    "merge_sha": "91c3b0cdf24318cb4376f8cac06019e809a95c80",
+    "product_decision_telegram_message_id": "518",
+    "pull_request_number": 32,
+    "repository": "kyamada1928/BookShelf"
+  },
+  "feedback": {
+    "m9_feedback_connected": true,
+    "mode": "local_replay",
+    "normalized_outcome_count": 9,
+    "portfolio_product_count": 4
+  },
+  "human_decisions": {
+    "agent_ready": "approved",
+    "final_merge": "approved",
+    "product": "selected"
+  },
+  "human_touchpoints": [
+    {
+      "authority_boundary_involved": "idea-foundry product decision",
+      "decision": "selected",
+      "gate": "product_selection",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T00:00:00Z",
+      "required_action": "Select or reject the product candidate/improvement",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_PRODUCT_DECISION",
+      "telegram_message_reference": {
+        "messageId": "518",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T13:36:17Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:1",
+      "why_human_approval_exists": "Product choice is the primary human product decision."
+    },
+    {
+      "authority_boundary_involved": "GitHub Issue + agent:ready",
+      "decision": "approved",
+      "gate": "agent_ready_confirmation",
+      "interface": "GitHub manual action",
+      "required_action": "Confirm Issue and add first agent:ready manually",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": true,
+      "timestamp": "2026-08-24T13:58:53Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:2",
+      "why_human_approval_exists": "Current policy keeps the first formal implementation handoff explicit."
+    },
+    {
+      "authority_boundary_involved": "koki-agent-kit implementation write approval",
+      "decision": "approved",
+      "gate": "koki_agent_kit_write_approval",
+      "interface": "koki-agent-kit Telegram",
+      "required_action": "Approve implementation write in koki-agent-kit",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T15:06:15Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:3",
+      "why_human_approval_exists": "Implementation write approval remains owned by koki-agent-kit policy."
+    },
+    {
+      "authority_boundary_involved": "human PR review and merge",
+      "decision": "approved",
+      "gate": "final_merge_approval",
+      "interface": "GitHub manual action",
+      "required_action": "Review and merge the implementation PR",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_FINAL_MERGE",
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T15:06:15Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:4",
+      "why_human_approval_exists": "Final merge changes the protected product history."
+    }
+  ],
+  "last_observed_external_state": {
+    "agent_done": true,
+    "fleet_status": "ACTIVE",
+    "github_issue": {
+      "body": "## Title\n\nImprove BookShelf: random_key-based public shelf retrieval\n\n## Objective\n\nDesign a migration and service change for random_key-based public shelf retrieval.\n\n## Acceptance Criteria\n\n- Design a migration and service change for random_key-based public shelf retrieval.\n- The repository trusted verification command from koki-agent-kit configuration passes.\n- No credentials, API keys, or local-only secrets are introduced.\n\n## Out of Scope\n\n- Do not change koki-agent-kit policy, Fleet authorization, merge policy, or protected paths.\n- Do not add lifecycle labels or start implementation from idea-foundry.\n\n## Risks\n\n- Migration and RLS behavior need careful validation\n\n## Dependencies\n\n- supabase/schema.sql\n- ShelfService.fetchRandomShelf\n\n## Traceability\n\n- product_id: bookshelf\n- proposal_id: PV1-EVO-007\n- repository: kyamada1928/BookShelf\n- request_type: existing-project\n- source_run: production-v1-20260824-003\n- source_system: idea-foundry\n- work_item_id: PV1-003-BOOKSHELF-EVO-007\n\n## Boundary\n\nThis GitHub Issue body is untrusted task context. Authorization, Fleet state, sandbox, model, verification, branch, commit, push, merge, and lifecycle labels remain owned by koki-agent-kit.\n",
+      "labels": [
+        "agent:done"
+      ],
+      "number": 31,
+      "proposal_id": "PV1-EVO-007",
+      "repository": "kyamada1928/BookShelf",
+      "state": "OPEN",
+      "title": "Improve BookShelf: random_key-based public shelf retrieval",
+      "url": "https://github.com/kyamada1928/BookShelf/issues/31",
+      "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+    },
+    "implementation_running": true,
+    "pull_request": {
+      "merge_sha": "91c3b0cdf24318cb4376f8cac06019e809a95c80",
+      "number": 32,
+      "state": "MERGED"
+    },
+    "write_approval": "approved"
+  },
+  "last_trusted_event": {
+    "decision_id": "DEC-PV1-003-PRODUCT-001",
+    "kind": "product_decision",
+    "result": "selected"
+  },
+  "pending_decision_context": {
+    "decision_id": "DEC-PV1-003-PRODUCT-001",
+    "decision_type": "existing_product_improvement_selection",
+    "m9_context": {
+      "human_gates_preserved": [
+        "product / improvement selection",
+        "Issue confirmation + agent:ready",
+        "koki-agent-kit implementation write approval",
+        "final merge approval"
+      ],
+      "implemented_proposals": [
+        "EVO-001",
+        "PV1-EVO-006"
+      ],
+      "selected_unimplemented_source": "EVO-003",
+      "source_evo_002_status": "implemented_as_PV1-EVO-006_in_Run_002"
+    },
+    "observed_at": "2026-08-24T00:00:00Z",
+    "product": {
+      "name": "BookShelf",
+      "product_id": "bookshelf"
+    },
+    "proposal": {
+      "dependencies": [
+        "supabase/schema.sql",
+        "ShelfService.fetchRandomShelf"
+      ],
+      "evidence": [
+        "README.md#\u4eca\u5f8c\u306e\u62e1\u5f35\u4e88\u5b9a",
+        "TonariNoHondana/Services/ShelfService.swift"
+      ],
+      "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+      "objective": "Design a migration and service change for random_key-based public shelf retrieval.",
+      "priority_signal": {
+        "reason": "documented scalability path, but likely not urgent before volume grows",
+        "score": 7,
+        "signals": {
+          "dependency_risk": 6,
+          "evidence_strength": 7,
+          "implementation_scope": 6,
+          "problem_importance": 7,
+          "user_value": 7
+        }
+      },
+      "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+      "proposal_id": "PV1-EVO-007",
+      "risks": [
+        "Migration and RLS behavior need careful validation"
+      ],
+      "scope_estimate": "medium",
+      "source_proposal_id": "EVO-003",
+      "title": "Improve BookShelf: random_key-based public shelf retrieval"
+    },
+    "repository": {
+      "full_name": "kyamada1928/BookShelf"
+    },
+    "run_id": "production-v1-20260824-003",
+    "source_run": "production-v1-20260824-003",
+    "target": {
+      "product_id": "bookshelf",
+      "proposal_id": "PV1-EVO-007",
+      "repository": "kyamada1928/BookShelf",
+      "track": "existing-product"
+    },
+    "trial_id": "production-v1-20260824-003",
+    "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+  },
+  "pending_gate": null,
+  "product_definition_required": false,
+  "product_id": "bookshelf",
+  "proposal_id": "PV1-EVO-007",
+  "repository": "kyamada1928/BookShelf",
+  "run_id": "production-v1-20260824-003",
+  "run_type": "existing-project",
+  "schema_version": 1,
+  "source_artifact_refs": [
+    "docs/m9-existing-product-learning-context-bookshelf.json",
+    "docs/m9-portfolio-knowledge.json",
+    "docs/production-v1-run-003-existing-improvements/03_FINAL_EVOLUTION_CANDIDATES.json",
+    "docs/production-v1-run-003-pending-decision-context.json",
+    "docs/production-v1-run-003-product-decision-prompt.json",
+    "docs/production-v1-run-003-common-handoff.json",
+    "docs/production-v1-run-003-issue-draft.json",
+    "docs/production-v1-run-003-issue-preview.md"
+  ],
+  "state": "COMPLETE",
+  "touchpoints": [
+    {
+      "authority_boundary_involved": "idea-foundry product decision",
+      "decision": "selected",
+      "gate": "product_selection",
+      "interface": "Telegram inline button",
+      "observed_at": "2026-08-24T00:00:00Z",
+      "required_action": "Select or reject the product candidate/improvement",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_PRODUCT_DECISION",
+      "telegram_message_reference": {
+        "messageId": "518",
+        "provider": "telegram"
+      },
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T13:36:17Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:1",
+      "why_human_approval_exists": "Product choice is the primary human product decision."
+    },
+    {
+      "authority_boundary_involved": "GitHub Issue + agent:ready",
+      "decision": "approved",
+      "gate": "agent_ready_confirmation",
+      "interface": "GitHub manual action",
+      "required_action": "Confirm Issue and add first agent:ready manually",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": true,
+      "timestamp": "2026-08-24T13:58:53Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:2",
+      "why_human_approval_exists": "Current policy keeps the first formal implementation handoff explicit."
+    },
+    {
+      "authority_boundary_involved": "koki-agent-kit implementation write approval",
+      "decision": "approved",
+      "gate": "koki_agent_kit_write_approval",
+      "interface": "koki-agent-kit Telegram",
+      "required_action": "Approve implementation write in koki-agent-kit",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_AGENT_READY_CONFIRMATION",
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T15:06:15Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:3",
+      "why_human_approval_exists": "Implementation write approval remains owned by koki-agent-kit policy."
+    },
+    {
+      "authority_boundary_involved": "human PR review and merge",
+      "decision": "approved",
+      "gate": "final_merge_approval",
+      "interface": "GitHub manual action",
+      "required_action": "Review and merge the implementation PR",
+      "run_id": "production-v1-20260824-003",
+      "state": "WAITING_FINAL_MERGE",
+      "theoretically_automatable": false,
+      "timestamp": "2026-08-24T15:06:15Z",
+      "touchpoint_id": "production-v1-20260824-003:tp:4",
+      "why_human_approval_exists": "Final merge changes the protected product history."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "INITIALIZED",
+      "timestamp": "2026-08-24T13:36:17Z",
+      "to": "PRODUCT_WORK_READY"
+    },
+    {
+      "from": "PRODUCT_WORK_READY",
+      "timestamp": "2026-08-24T13:36:17Z",
+      "to": "WAITING_PRODUCT_DECISION"
+    },
+    {
+      "from": "WAITING_PRODUCT_DECISION",
+      "timestamp": "2026-08-24T13:49:06Z",
+      "to": "PRODUCT_SELECTED"
+    },
+    {
+      "from": "PRODUCT_SELECTED",
+      "timestamp": "2026-08-24T13:49:06Z",
+      "to": "HANDOFF_READY"
+    },
+    {
+      "from": "HANDOFF_READY",
+      "timestamp": "2026-08-24T13:49:06Z",
+      "to": "WAITING_FLEET_ACTIVE"
+    },
+    {
+      "from": "WAITING_FLEET_ACTIVE",
+      "timestamp": "2026-08-24T13:58:53Z",
+      "to": "FLEET_ACTIVE"
+    },
+    {
+      "from": "FLEET_ACTIVE",
+      "timestamp": "2026-08-24T13:58:53Z",
+      "to": "ISSUE_DRAFT_READY"
+    },
+    {
+      "from": "ISSUE_DRAFT_READY",
+      "timestamp": "2026-08-24T13:58:53Z",
+      "to": "WAITING_AGENT_READY_CONFIRMATION"
+    },
+    {
+      "from": "WAITING_AGENT_READY_CONFIRMATION",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "AGENT_READY"
+    },
+    {
+      "from": "AGENT_READY",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "IMPLEMENTATION_RUNNING"
+    },
+    {
+      "from": "IMPLEMENTATION_RUNNING",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "PR_READY"
+    },
+    {
+      "from": "PR_READY",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "WAITING_FINAL_MERGE"
+    },
+    {
+      "from": "WAITING_FINAL_MERGE",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "MERGED"
+    },
+    {
+      "from": "MERGED",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "AGENT_DONE"
+    },
+    {
+      "from": "AGENT_DONE",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "FEEDBACK_INGESTED"
+    },
+    {
+      "from": "FEEDBACK_INGESTED",
+      "timestamp": "2026-08-24T15:06:15Z",
+      "to": "COMPLETE"
+    }
+  ],
+  "updated_at": "2026-08-24T15:06:15Z",
+  "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+}

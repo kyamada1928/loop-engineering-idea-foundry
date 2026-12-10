@@ -1,0 +1,90 @@
+{
+  "actual_human_touchpoints": 4,
+  "artifact_id": "PRODUCTION-V1-RUN-002-CLOSEOUT",
+  "authority_boundary_confirmations": {
+    "agent_ready_auto_added": false,
+    "fleet_mutated_by_idea_foundry": false,
+    "github_issue_auto_created_by_idea_foundry": false,
+    "merge_executed_by_idea_foundry": false,
+    "new_automation_introduced": false,
+    "target_repository_modified_by_idea_foundry": false,
+    "write_approval_conflated_with_agent_ready": false
+  },
+  "closeout_status": "SUCCESS",
+  "created_at": "2026-08-24T12:52:43Z",
+  "evidence_refs": {
+    "agent_ready_gate_prompt": "docs/production-v1-run-002-agent-ready-gate-prompt.json",
+    "common_handoff": "docs/production-v1-run-002-common-handoff.json",
+    "issue_draft": "docs/production-v1-run-002-issue-draft.json",
+    "m8_decision_log": "docs/m8-telegram-product-decisions-log.json",
+    "m9_feedback": "docs/m9-normalized-outcomes.json",
+    "product_decision_callback": "docs/production-v1-run-002-product-decision-callback.json",
+    "product_decision_prompt": "docs/production-v1-run-002-product-decision-prompt.json",
+    "run_state": "docs/production-v1-run-002-state.json"
+  },
+  "final_state": "COMPLETE",
+  "human_touchpoints": [
+    {
+      "decision": "selected",
+      "gate": "product_selection",
+      "message_id": "512",
+      "touchpoint_id": "production-v1-20260824-001:tp:1"
+    },
+    {
+      "decision": "approved",
+      "gate": "agent_ready_confirmation",
+      "touchpoint_id": "production-v1-20260824-001:tp:2"
+    },
+    {
+      "decision": "approved",
+      "gate": "implementation_write_approval",
+      "message_id": "516",
+      "touchpoint_id": "production-v1-20260824-001:tp:3"
+    },
+    {
+      "decision": "approved",
+      "gate": "final_merge_approval",
+      "message_id": "517",
+      "touchpoint_id": "production-v1-20260824-001:tp:4"
+    }
+  ],
+  "implementation": {
+    "codex_exit_code": 0,
+    "completed": true,
+    "quality_gate": "WARN",
+    "verification": "PASS"
+  },
+  "issue": {
+    "number": 29,
+    "terminal_label": "agent:done",
+    "url": "https://github.com/kyamada1928/BookShelf/issues/29"
+  },
+  "m9_feedback": {
+    "ingestion_status": "appended",
+    "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006"
+  },
+  "normal_path_reproduction": {
+    "independently_reproduced_run_001_normal_path": true,
+    "note": "Run #002 independently reproduced the completed Run #001 normal path with a new run_id, proposal_id, work_item_id, Issue, PR, merge SHA, terminal agent:done, M9 feedback ingestion, and 4 actual human touchpoints.",
+    "previous_run_not_reused": {
+      "issue": 27,
+      "pr": 28,
+      "run_id": "production-v1-20260823-001"
+    }
+  },
+  "production_record": {
+    "immutable_success_record": true,
+    "proposal_id": "PV1-EVO-006",
+    "repository": "kyamada1928/BookShelf",
+    "run_id": "production-v1-20260824-001",
+    "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+  },
+  "pull_request": {
+    "merge_sha": "1a5d5db7722293facc0a22005b52e6b1886ff638",
+    "merged_at": "2026-08-24T12:52:39Z",
+    "number": 30,
+    "state": "MERGED",
+    "url": "https://github.com/kyamada1928/BookShelf/pull/30"
+  },
+  "schema_version": 1
+}

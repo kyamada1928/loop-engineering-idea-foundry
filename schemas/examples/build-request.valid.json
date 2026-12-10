@@ -1,0 +1,17 @@
+{
+  "product_id": "IDEA-2026-007",
+  "source_run": "2026-07-28-borrowed-silence",
+  "target_repository": "example/borrowed-silence",
+  "implementation_phase": "mvp-01",
+  "priority": "medium",
+  "objective": "Build a local prototype that creates, receives, and displays silence tokens.",
+  "user_flows": ["Sender creates a token", "Receiver views token state"],
+  "implementation_scope": ["Token creation form", "Token list", "Local persistence"],
+  "out_of_scope": ["Public feed", "Production authentication"],
+  "acceptance_criteria": ["A user can create a token with recipient label and duration."],
+  "technical_constraints": ["No OpenAI API usage", "No external paid services"],
+  "protected_paths": [],
+  "verify_commands": ["./verify.sh"],
+  "data_handling": "Use synthetic local-only data for the prototype.",
+  "source_documents": ["schemas/examples/productized-idea.valid.json"]
+}

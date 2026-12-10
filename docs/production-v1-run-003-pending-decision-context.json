@@ -1,0 +1,67 @@
+{
+  "decision_id": "DEC-PV1-003-PRODUCT-001",
+  "decision_type": "existing_product_improvement_selection",
+  "m9_context": {
+    "human_gates_preserved": [
+      "product / improvement selection",
+      "Issue confirmation + agent:ready",
+      "koki-agent-kit implementation write approval",
+      "final merge approval"
+    ],
+    "implemented_proposals": [
+      "EVO-001",
+      "PV1-EVO-006"
+    ],
+    "selected_unimplemented_source": "EVO-003",
+    "source_evo_002_status": "implemented_as_PV1-EVO-006_in_Run_002"
+  },
+  "observed_at": "2026-08-24T00:00:00Z",
+  "product": {
+    "name": "BookShelf",
+    "product_id": "bookshelf"
+  },
+  "proposal": {
+    "dependencies": [
+      "supabase/schema.sql",
+      "ShelfService.fetchRandomShelf"
+    ],
+    "evidence": [
+      "README.md#今後の拡張予定",
+      "TonariNoHondana/Services/ShelfService.swift"
+    ],
+    "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+    "objective": "Design a migration and service change for random_key-based public shelf retrieval.",
+    "priority_signal": {
+      "reason": "documented scalability path, but likely not urgent before volume grows",
+      "score": 7,
+      "signals": {
+        "dependency_risk": 6,
+        "evidence_strength": 7,
+        "implementation_scope": 6,
+        "problem_importance": 7,
+        "user_value": 7
+      }
+    },
+    "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+    "proposal_id": "PV1-EVO-007",
+    "risks": [
+      "Migration and RLS behavior need careful validation"
+    ],
+    "scope_estimate": "medium",
+    "source_proposal_id": "EVO-003",
+    "title": "Improve BookShelf: random_key-based public shelf retrieval"
+  },
+  "repository": {
+    "full_name": "kyamada1928/BookShelf"
+  },
+  "run_id": "production-v1-20260824-003",
+  "source_run": "production-v1-20260824-003",
+  "target": {
+    "product_id": "bookshelf",
+    "proposal_id": "PV1-EVO-007",
+    "repository": "kyamada1928/BookShelf",
+    "track": "existing-product"
+  },
+  "trial_id": "production-v1-20260824-003",
+  "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+}

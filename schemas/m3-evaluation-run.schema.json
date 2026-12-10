@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/m3-evaluation-run.schema.json",
+  "title": "M3 Live Agent Evaluation Run",
+  "description": "Contract for the M3 pilot comparison of normal prompting against the live Codex CLI multi-agent boundary.",
+  "type": "object",
+  "required": ["run_id", "evaluation_stage", "themes", "go_no_go"],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^m3-(pilot|final)-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{3}$"
+    },
+    "evaluation_stage": { "type": "string", "enum": ["pilot", "final"] },
+    "themes": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/familiar_theme_result" },
+          { "$ref": "#/$defs/device_theme_result" },
+          { "$ref": "#/$defs/awkward_theme_result" }
+        ]
+      }
+    },
+    "go_no_go": { "$ref": "#/$defs/go_no_go" },
+    "cost_record": { "$ref": "#/$defs/cost_record" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "evaluation_stage": { "const": "pilot" } },
+        "required": ["evaluation_stage"]
+      },
+      "then": {
+        "properties": {
+          "themes": {
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "evaluation_stage": { "const": "final" } },
+        "required": ["evaluation_stage"]
+      },
+      "then": {
+        "properties": {
+          "themes": {
+            "minItems": 3,
+            "maxItems": 3,
+            "prefixItems": [
+              { "$ref": "#/$defs/familiar_theme_result" },
+              { "$ref": "#/$defs/device_theme_result" },
+              { "$ref": "#/$defs/awkward_theme_result" }
+            ],
+            "items": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "go_no_go": {
+            "properties": { "decision": { "const": "GO" } },
+            "required": ["decision"]
+          }
+        },
+        "required": ["go_no_go"]
+      },
+      "then": {
+        "properties": {
+          "go_no_go": {
+            "properties": {
+              "multi_agent_theme_wins": { "minimum": 2 },
+              "prototype_candidate_count": { "minimum": 1 },
+              "cost_acceptable": { "const": true },
+              "stability_acceptable": { "const": true }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "familiar_theme_result": {
+      "allOf": [
+        { "$ref": "#/$defs/theme_result" },
+        { "properties": { "theme_id": { "const": "familiar-consumer-friction" } } }
+      ]
+    },
+    "device_theme_result": {
+      "allOf": [
+        { "$ref": "#/$defs/theme_result" },
+        { "properties": { "theme_id": { "const": "physical-device-capability" } } }
+      ]
+    },
+    "awkward_theme_result": {
+      "allOf": [
+        { "$ref": "#/$defs/theme_result" },
+        { "properties": { "theme_id": { "const": "awkward-social-behavior" } } }
+      ]
+    },
+    "theme_result": {
+      "type": "object",
+      "required": [
+        "theme_id",
+        "comparison",
+        "scores",
+        "winner",
+        "prototype_candidate_ids",
+        "human_judgment_notes",
+        "automated_measure_notes"
+      ],
+      "properties": {
+        "theme_id": {
+          "type": "string",
+          "enum": [
+            "familiar-consumer-friction",
+            "physical-device-capability",
+            "awkward-social-behavior"
+          ]
+        },
+        "comparison": {
+          "type": "object",
+          "required": ["baseline", "multi_agent"],
+          "properties": {
+            "baseline": {
+              "allOf": [
+                { "$ref": "#/$defs/output_record" },
+                { "properties": { "source_type": { "const": "baseline" } } }
+              ]
+            },
+            "multi_agent": {
+              "allOf": [
+                { "$ref": "#/$defs/output_record" },
+                { "properties": { "source_type": { "const": "multi_agent" } } }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "scores": {
+          "type": "object",
+          "required": [
+            "novelty",
+            "surprise",
+            "build_interest",
+            "usefulness",
+            "agent_diversity",
+            "duplication_cliche_rate",
+            "schema_validity",
+            "execution_stability",
+            "codex_usage",
+            "human_intervention_count"
+          ],
+          "properties": {
+            "novelty": { "$ref": "#/$defs/score_pair" },
+            "surprise": { "$ref": "#/$defs/score_pair" },
+            "build_interest": { "$ref": "#/$defs/score_pair" },
+            "usefulness": { "$ref": "#/$defs/score_pair" },
+            "agent_diversity": { "$ref": "#/$defs/score_pair" },
+            "duplication_cliche_rate": { "$ref": "#/$defs/score_pair" },
+            "schema_validity": { "$ref": "#/$defs/score_pair" },
+            "execution_stability": { "$ref": "#/$defs/score_pair" },
+            "codex_usage": { "$ref": "#/$defs/score_pair" },
+            "human_intervention_count": { "$ref": "#/$defs/score_pair" }
+          },
+          "additionalProperties": false
+        },
+        "winner": { "type": "string", "enum": ["baseline", "multi_agent", "tie"] },
+        "prototype_candidate_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^IDEA-[0-9]{4}-[0-9]{3}$" },
+          "uniqueItems": true
+        },
+        "human_judgment_notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "automated_measure_notes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "output_record": {
+      "type": "object",
+      "required": ["source_type", "recording_path", "idea_count"],
+      "properties": {
+        "source_type": { "type": "string", "enum": ["baseline", "multi_agent"] },
+        "recording_path": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "idea_count": { "type": "integer", "minimum": 0, "maximum": 200 }
+      },
+      "additionalProperties": false
+    },
+    "score_pair": {
+      "type": "object",
+      "required": ["baseline", "multi_agent", "evidence"],
+      "properties": {
+        "baseline": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "multi_agent": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "cost_record": {
+      "type": "object",
+      "required": [
+        "total_tokens",
+        "threshold_total_tokens",
+        "usage_based_api_billing",
+        "provenance",
+        "policy_adopted_after_run"
+      ],
+      "properties": {
+        "total_tokens": { "type": ["integer", "null"], "minimum": 0 },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "cached_input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "reasoning_output_tokens": { "type": "integer", "minimum": 0 },
+        "live_invocation_count": { "type": "integer", "minimum": 0 },
+        "threshold_total_tokens": { "const": 300000 },
+        "usage_based_api_billing": { "type": "boolean" },
+        "provenance": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "policy_adopted_after_run": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "go_no_go": {
+      "type": "object",
+      "required": [
+        "multi_agent_theme_wins",
+        "prototype_candidate_count",
+        "cost_acceptable",
+        "stability_acceptable",
+        "decision",
+        "reason"
+      ],
+      "properties": {
+        "multi_agent_theme_wins": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "prototype_candidate_count": { "type": "integer", "minimum": 0, "maximum": 9 },
+        "cost_acceptable": { "type": "boolean" },
+        "stability_acceptable": { "type": "boolean" },
+        "decision": { "type": "string", "enum": ["GO", "NO-GO"] },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 1500 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

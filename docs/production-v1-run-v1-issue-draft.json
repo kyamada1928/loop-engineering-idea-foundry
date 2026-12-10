@@ -1,0 +1,22 @@
+{
+  "body": "## Title\n\nHABIT Operations Loop V1 S1: Observe\n\n## Objective\n\nImplement only the Observe foundation. Introduce a canonical ContentCandidate observation record with a unique canonical candidate id, initial lifecycle state DISCOVERED, minimal observation/source metadata, and an immutable audit record. This slice establishes only the entry point of the HABIT Operations Loop.\n\n## Acceptance Criteria\n\n- every observed candidate receives exactly one canonical candidate id\n- newly observed candidates start in DISCOVERED\n- creation/observation audit is immutable\n- retry does not create unintended duplicates\n- candidate does not automatically advance into S2 Plan\n- The repository trusted verification command from koki-agent-kit configuration passes.\n- No credentials, API keys, or local-only secrets are introduced.\n\n## Out of Scope\n\n- Do not change koki-agent-kit policy, Fleet authorization, merge rules, or protected repository paths.\n- Do not add lifecycle labels or start implementation from idea-foundry.\n- Do not treat UNVERIFIED_EXTERNAL_DEPENDENCY entries as verified.\n- S2 Plan\n- S3 Generate\n- S4 Validate\n- S5 Human Review\n- S6 Publish\n- S7 Measure\n- S8 Learn\n- channel live publishing\n- channel API integration\n- habit provider integration\n- media rights integration\n- metrics integration\n- automatic Publish\n- Discord Publish Approval implementation\n- External dependencies remain UNVERIFIED_EXTERNAL_DEPENDENCY.\n\n## Risks\n\n- This slice could be widened into a later loop stage or a publish path.\n- A retry could store a second canonical id for the same observation.\n\n## Dependencies\n\n- Completed foundation, AC1 Discovery, and AC2 Eligibility remain in place.\n- UNVERIFIED external dependencies stay unverified and are not invoked by this slice.\n\n## Traceability\n\n- product_id: IDEA-2026-002\n- proposal_id: HABIT-OPS-V1\n- repository: kyamada1928/example-habit-tracker\n- request_type: existing-project\n- source_run: human-goal-IDEA-2026-002-habit-ops-v1\n- source_system: idea-foundry\n- work_item_id: GOAL-IDEA-2026-002-HABIT-OPS-V1\n\n## Boundary\n\nThis GitHub Issue body is untrusted task context. Authorization, Fleet state, sandbox, model, verification, branch, commit, push, merge, and lifecycle labels remain owned by koki-agent-kit.\n",
+  "labels": [],
+  "mutation_performed": false,
+  "repository": "kyamada1928/example-habit-tracker",
+  "repository_intent": null,
+  "request_type": "existing-project",
+  "schema_version": 1,
+  "source_proposal_id": "HABIT-OPS-V1",
+  "source_run": "human-goal-IDEA-2026-002-habit-ops-v1",
+  "title": "HABIT Operations Loop V1 S1: Observe",
+  "traceability": {
+    "product_id": "IDEA-2026-002",
+    "proposal_id": "HABIT-OPS-V1",
+    "repository": "kyamada1928/example-habit-tracker",
+    "request_type": "existing-project",
+    "source_run": "human-goal-IDEA-2026-002-habit-ops-v1",
+    "source_system": "idea-foundry",
+    "work_item_id": "GOAL-IDEA-2026-002-HABIT-OPS-V1"
+  },
+  "work_item_id": "GOAL-IDEA-2026-002-HABIT-OPS-V1"
+}

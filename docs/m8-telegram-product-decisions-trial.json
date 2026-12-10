@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "title": "Telegram Product Decisions",
+  "status": "DONE / FINAL GO",
+  "observed_real_telegram_interaction": true,
+  "decision_model": {
+    "module": "scripts/product_decisions.py",
+    "supported_decision_types": [
+      "new_product_candidate_selection",
+      "existing_product_improvement_selection",
+      "handoff_confirmation",
+      "repository_creation_approval"
+    ],
+    "evidence_preserved": [
+      "decision_id",
+      "decision_type",
+      "target",
+      "result",
+      "human_actor",
+      "source_run",
+      "work_item_id",
+      "candidate",
+      "proposal",
+      "product",
+      "repository",
+      "observed_at",
+      "provenance",
+      "content_hash"
+    ],
+    "replay_policy": "Exact identical replay is recognized without appending another effective decision; conflicting duplicate decisions fail closed."
+  },
+  "telegram_adapter": {
+    "module": "scripts/telegram_product_decisions.py",
+    "boundary": "Renders deterministic prompts and normalizes untrusted human text into the transport-independent decision model. The live bridge uses fixed OpenClaw Telegram send argv as an external operator transport boundary. It does not call Telegram Bot APIs directly, execute arbitrary shell commands, mutate GitHub, mutate Fleet, or grant implementation authority."
+  },
+  "live_trial": {
+    "trial_id": "m8-live-telegram-20260823-001",
+    "decision_id": "DEC-M8-LIVE-001",
+    "decision_type": "handoff_confirmation",
+    "target": {
+      "track": "handoff",
+      "work_item_id": "WORK-M8-LIVE-001",
+      "request_type": "new-project"
+    },
+    "prompt_message": {
+      "provider": "telegram",
+      "messageId": "486"
+    },
+    "response_message": null,
+    "human_actor": {
+      "kind": "telegram_user",
+      "id": "operator-confirmed"
+    },
+    "raw_response_classification": "operator_supplied_exact_text",
+    "validated_outcome": "approved",
+    "observed_at": "2026-08-23T07:56:02Z",
+    "decision_content_hash": "8203736d6f0dcf7fe13a0d2517c26b51f02b41bdb15215d414b8587d883810d4",
+    "decision_log": "docs/m8-telegram-product-decisions-log.json",
+    "closeout_artifact": "docs/m8-telegram-product-decisions-live-closeout.json",
+    "external_mutations": [
+      "telegram_message_send"
+    ],
+    "implementation_authority_granted": false
+  },
+  "authority_confirmations": {
+    "candidate_selection_implies_repository_creation_approval": false,
+    "handoff_confirmation_implies_implementation_write_approval": false,
+    "repository_creation_approval_requires_explicit_repository_identity": true,
+    "auto_add_agent_ready": false,
+    "implementation_execution_authority": "koki-agent-kit",
+    "formal_implementation_handoff": "GitHub Issue + agent:ready"
+  },
+  "tests": {
+    "focused_command": ".venv/bin/python -m pytest -q tests/test_product_decisions.py",
+    "coverage_summary": [
+      "New Product selection and rejection",
+      "Existing Product selection and rejection",
+      "handoff confirmation and rejection",
+      "repository approval and rejection",
+      "selection does not imply repo approval",
+      "handoff confirmation does not imply implementation write approval",
+      "repo approval requires explicit repo identity",
+      "malformed, unknown, and ambiguous decisions fail closed",
+      "conflicting duplicate fails closed",
+      "idempotent replay",
+      "traceability",
+      "Telegram render to response to validated decision flow",
+      "Telegram payload cannot override trusted policy",
+      "generated artifacts contain no secrets"
+    ]
+  },
+  "blocked_reason": null,
+  "next_action": "Begin M9 Feedback Loop / Portfolio Learning when ready. Do not reinterpret M8 product decisions as implementation authority."
+}

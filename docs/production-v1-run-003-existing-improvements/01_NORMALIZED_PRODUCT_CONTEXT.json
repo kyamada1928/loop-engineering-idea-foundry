@@ -1,0 +1,91 @@
+{
+  "product_id": "bookshelf",
+  "product_name": "BookShelf",
+  "short_description": "iOS app where users create small three-book shelves from operator-provided themes and encounter other public shelves randomly.",
+  "target_users": [
+    "unknown: target users are not explicitly identified in repository evidence"
+  ],
+  "current_capabilities": [
+    "Onboarding",
+    "Random display of public published shelves",
+    "Shelf creation with draft and published states",
+    "Google Books API search",
+    "Manual book entry",
+    "Save and unsave books",
+    "Save and unsave shelves",
+    "View history for viewed/skipped/saved events",
+    "Hide and report shelves",
+    "Saved screen and MyShelves list",
+    "Local fallback when Supabase is not configured"
+  ],
+  "known_limitations": [
+    "5-book shelf UI is not fully supported",
+    "Sign in with Apple is interface-only and not complete",
+    "openBD ISBN enrichment is not implemented",
+    "Existing shelf editing screen is not implemented",
+    "Random shelf retrieval uses an MVP client-side shuffle and should move to random_key as volume grows",
+    "Admin report review screen is planned but not implemented"
+  ],
+  "user_feedback": [
+    "unknown: repository evidence does not contain direct user feedback"
+  ],
+  "constraints": [
+    "BookShelf must remain read-only product context during idea-foundry trials.",
+    "MVP centers random discovery instead of search or rankings.",
+    "iOS 17+, SwiftUI, Swift Package Manager, Supabase, and Google Books API are declared stack constraints.",
+    "No fabricated user feedback; repository evidence does not include direct user feedback."
+  ],
+  "supplied_evidence": {
+    "current_capabilities": [
+      "Onboarding",
+      "Random display of public published shelves",
+      "Shelf creation with draft and published states",
+      "Google Books API search",
+      "Manual book entry",
+      "Save and unsave books",
+      "Save and unsave shelves",
+      "View history for viewed/skipped/saved events",
+      "Hide and report shelves",
+      "Saved screen and MyShelves list",
+      "Local fallback when Supabase is not configured"
+    ],
+    "known_limitations": [
+      "5-book shelf UI is not fully supported",
+      "Sign in with Apple is interface-only and not complete",
+      "openBD ISBN enrichment is not implemented",
+      "Existing shelf editing screen is not implemented",
+      "Random shelf retrieval uses an MVP client-side shuffle and should move to random_key as volume grows",
+      "Admin report review screen is planned but not implemented"
+    ],
+    "user_feedback": [
+      "unknown: repository evidence does not contain direct user feedback"
+    ],
+    "constraints": [
+      "BookShelf must remain read-only product context during idea-foundry trials.",
+      "MVP centers random discovery instead of search or rankings.",
+      "iOS 17+, SwiftUI, Swift Package Manager, Supabase, and Google Books API are declared stack constraints.",
+      "No fabricated user feedback; repository evidence does not include direct user feedback."
+    ]
+  },
+  "inferences": [
+    "Improvement surfaces are inferred from known limitations and relevant feedback."
+  ],
+  "improvement_surfaces": [
+    "5-book shelf UI is not fully supported",
+    "Sign in with Apple is interface-only and not complete",
+    "openBD ISBN enrichment is not implemented",
+    "Existing shelf editing screen is not implemented",
+    "Random shelf retrieval uses an MVP client-side shuffle and should move to random_key as volume grows",
+    "Admin report review screen is planned but not implemented"
+  ],
+  "summary": {
+    "capability_count": 11,
+    "limitation_count": 6,
+    "feedback_count": 1
+  },
+  "context_sources": [
+    "input.current_capabilities",
+    "input.known_limitations",
+    "input.user_feedback"
+  ]
+}

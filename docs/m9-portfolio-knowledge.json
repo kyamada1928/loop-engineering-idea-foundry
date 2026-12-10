@@ -1,0 +1,269 @@
+{
+  "outcome_ids": [
+    "m9:existing-project:M5-3-BOOKSHELF-EVO-001",
+    "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+    "m9:decision:bookshelf:EVO-002:not-selected",
+    "m9:decision:bookshelf:EVO-003:not-selected",
+    "m9:decision:bookshelf:EVO-004:not-selected",
+    "m9:decision:DEC-M8-LIVE-001",
+    "m9:decision:DEC-M8-BUTTON-001",
+    "m9:existing-project:PV1-002-BOOKSHELF-EVO-006"
+  ],
+  "products": {
+    "IDEA-2026-003": {
+      "explicitly_rejected_improvements": [],
+      "handoff_outcomes": [],
+      "implementation_outcomes": [
+        {
+          "agent_done": {
+            "observed": true
+          },
+          "issue": {
+            "number": 2,
+            "state": "OPEN",
+            "terminal_label": "agent:done",
+            "url": "https://github.com/kyamada1928/return-deadline-theater/issues/2"
+          },
+          "outcome_id": "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+          "provenance": {
+            "source_artifact": "docs/m7-final-closeout-return-deadline-theater.json"
+          },
+          "pull_request": {
+            "merge_sha": "cb57630",
+            "merged_at": null,
+            "number": 3,
+            "state": "MERGED",
+            "url": null
+          },
+          "repository": "kyamada1928/return-deadline-theater"
+        }
+      ],
+      "implemented_candidates": [
+        {
+          "candidate_id": "IDEA-2026-003",
+          "outcome_id": "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+          "provenance": {
+            "source_artifact": "docs/m7-final-closeout-return-deadline-theater.json"
+          },
+          "repository": "kyamada1928/return-deadline-theater",
+          "work_item_id": "M7-3A3-IDEA-2026-003-COMMON-HANDOFF"
+        }
+      ],
+      "implemented_improvements": [],
+      "not_selected_improvements": [],
+      "product_id": "IDEA-2026-003",
+      "repositories": [
+        "kyamada1928/return-deadline-theater"
+      ]
+    },
+    "WORK-M8-BUTTON-001": {
+      "explicitly_rejected_improvements": [],
+      "handoff_outcomes": [
+        {
+          "outcome_id": "m9:decision:DEC-M8-BUTTON-001",
+          "provenance": {
+            "source_artifact": "docs/m8-telegram-product-decisions-log.json"
+          },
+          "signals": [
+            "handoff_confirmation_accepted"
+          ]
+        }
+      ],
+      "implementation_outcomes": [],
+      "implemented_candidates": [],
+      "implemented_improvements": [],
+      "not_selected_improvements": [],
+      "product_id": null,
+      "repositories": []
+    },
+    "WORK-M8-LIVE-001": {
+      "explicitly_rejected_improvements": [],
+      "handoff_outcomes": [
+        {
+          "outcome_id": "m9:decision:DEC-M8-LIVE-001",
+          "provenance": {
+            "source_artifact": "docs/m8-telegram-product-decisions-log.json"
+          },
+          "signals": [
+            "handoff_confirmation_accepted"
+          ]
+        }
+      ],
+      "implementation_outcomes": [],
+      "implemented_candidates": [],
+      "implemented_improvements": [],
+      "not_selected_improvements": [],
+      "product_id": null,
+      "repositories": []
+    },
+    "bookshelf": {
+      "explicitly_rejected_improvements": [],
+      "handoff_outcomes": [
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-002:not-selected",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "signals": [
+            "improvement_not_selected"
+          ]
+        },
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-003:not-selected",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "signals": [
+            "improvement_not_selected"
+          ]
+        },
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-004:not-selected",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "signals": [
+            "improvement_not_selected"
+          ]
+        }
+      ],
+      "implementation_outcomes": [
+        {
+          "agent_done": {
+            "observed": true
+          },
+          "issue": {
+            "number": 25,
+            "state": "OPEN",
+            "terminal_label": "agent:done",
+            "url": "https://github.com/kyamada1928/BookShelf/issues/25"
+          },
+          "outcome_id": "m9:existing-project:M5-3-BOOKSHELF-EVO-001",
+          "provenance": {
+            "source_artifact": "docs/m5-e2e-trial-bookshelf-evo-001.json"
+          },
+          "pull_request": {
+            "merge_sha": "b1a4aed8769a18bd8405f74258f31775736a11e9",
+            "merged_at": "2026-08-18T14:04:36Z",
+            "number": 26,
+            "state": "MERGED",
+            "url": "https://github.com/kyamada1928/BookShelf/pull/26"
+          },
+          "repository": "kyamada1928/BookShelf"
+        },
+        {
+          "agent_done": {
+            "observed": true
+          },
+          "issue": {
+            "number": 29,
+            "state": "OPEN",
+            "terminal_label": "agent:done",
+            "url": "https://github.com/kyamada1928/BookShelf/issues/29"
+          },
+          "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+          "provenance": {
+            "source_artifact": "docs/production-v1-run-002-state.json"
+          },
+          "pull_request": {
+            "merge_sha": "1a5d5db7722293facc0a22005b52e6b1886ff638",
+            "merged_at": "2026-08-24T12:52:39Z",
+            "number": 30,
+            "state": "MERGED",
+            "url": "https://github.com/kyamada1928/BookShelf/pull/30"
+          },
+          "repository": "kyamada1928/BookShelf"
+        }
+      ],
+      "implemented_candidates": [],
+      "implemented_improvements": [
+        {
+          "outcome_id": "m9:existing-project:M5-3-BOOKSHELF-EVO-001",
+          "proposal_id": "EVO-001",
+          "provenance": {
+            "source_artifact": "docs/m5-e2e-trial-bookshelf-evo-001.json"
+          },
+          "repository": "kyamada1928/BookShelf",
+          "work_item_id": "M5-3-BOOKSHELF-EVO-001"
+        },
+        {
+          "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+          "proposal_id": "PV1-EVO-006",
+          "provenance": {
+            "source_artifact": "docs/production-v1-run-002-state.json"
+          },
+          "repository": "kyamada1928/BookShelf",
+          "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+        }
+      ],
+      "not_selected_improvements": [
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-002:not-selected",
+          "proposal_id": "EVO-002",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "repository": "kyamada1928/BookShelf",
+          "work_item_id": null
+        },
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-003:not-selected",
+          "proposal_id": "EVO-003",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "repository": "kyamada1928/BookShelf",
+          "work_item_id": null
+        },
+        {
+          "outcome_id": "m9:decision:bookshelf:EVO-004:not-selected",
+          "proposal_id": "EVO-004",
+          "provenance": {
+            "source_artifact": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+          },
+          "repository": "kyamada1928/BookShelf",
+          "work_item_id": null
+        }
+      ],
+      "product_id": "bookshelf",
+      "repositories": [
+        "kyamada1928/BookShelf"
+      ]
+    }
+  },
+  "provenance": [
+    {
+      "outcome_id": "m9:existing-project:M5-3-BOOKSHELF-EVO-001",
+      "source": "docs/m5-e2e-trial-bookshelf-evo-001.json"
+    },
+    {
+      "outcome_id": "m9:new-project:M7-FINAL-RETURN-DEADLINE-THEATER",
+      "source": "docs/m7-final-closeout-return-deadline-theater.json"
+    },
+    {
+      "outcome_id": "m9:decision:bookshelf:EVO-002:not-selected",
+      "source": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    {
+      "outcome_id": "m9:decision:bookshelf:EVO-003:not-selected",
+      "source": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    {
+      "outcome_id": "m9:decision:bookshelf:EVO-004:not-selected",
+      "source": "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json"
+    },
+    {
+      "outcome_id": "m9:decision:DEC-M8-LIVE-001",
+      "source": "docs/m8-telegram-product-decisions-log.json"
+    },
+    {
+      "outcome_id": "m9:decision:DEC-M8-BUTTON-001",
+      "source": "docs/m8-telegram-product-decisions-log.json"
+    },
+    {
+      "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+      "source": "docs/production-v1-run-002-state.json"
+    }
+  ],
+  "schema_version": 1
+}

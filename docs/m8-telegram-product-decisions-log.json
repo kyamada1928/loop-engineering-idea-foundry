@@ -1,0 +1,244 @@
+[
+  {
+    "authorities": {
+      "agent_ready_allowed": false,
+      "candidate_selected": false,
+      "existing_improvement_selected": false,
+      "handoff_confirmed": true,
+      "implementation_write_approved": false,
+      "repository_creation_approved": false
+    },
+    "candidate": null,
+    "content_hash": "8203736d6f0dcf7fe13a0d2517c26b51f02b41bdb15215d414b8587d883810d4",
+    "decision_id": "DEC-M8-LIVE-001",
+    "decision_type": "handoff_confirmation",
+    "effective": true,
+    "human_actor": {
+      "id": "operator-confirmed",
+      "kind": "telegram_user"
+    },
+    "observed_at": "2026-08-23T07:56:02Z",
+    "product": null,
+    "proposal": null,
+    "provenance": {
+      "external_mutations": [
+        "telegram_message_send"
+      ],
+      "implementation_authority_granted": false,
+      "prompt_message": {
+        "messageId": "486",
+        "provider": "telegram"
+      },
+      "raw_response_classification": "operator_supplied_exact_text",
+      "response_message": null,
+      "transport": "telegram",
+      "trial_id": "m8-live-telegram-20260823-001"
+    },
+    "repository": null,
+    "result": "approved",
+    "schema_version": 1,
+    "source_run": "m8-live-telegram-20260823-001",
+    "target": {
+      "request_type": "new-project",
+      "track": "handoff",
+      "work_item_id": "WORK-M8-LIVE-001"
+    },
+    "work_item_id": "WORK-M8-LIVE-001"
+  },
+  {
+    "authorities": {
+      "agent_ready_allowed": false,
+      "candidate_selected": false,
+      "existing_improvement_selected": false,
+      "handoff_confirmed": true,
+      "implementation_write_approved": false,
+      "repository_creation_approved": false
+    },
+    "candidate": null,
+    "content_hash": "4a8a33c7553387b2e3b124c3691255cc255ef79b1facb6c0f718aa96d306675a",
+    "decision_id": "DEC-M8-BUTTON-001",
+    "decision_type": "handoff_confirmation",
+    "effective": true,
+    "human_actor": {
+      "id": "operator-confirmed",
+      "kind": "telegram_user"
+    },
+    "observed_at": "2026-08-23T08:08:31Z",
+    "product": null,
+    "proposal": null,
+    "provenance": {
+      "callback_action": "approve",
+      "callback_contract": "m8:v1",
+      "external_mutations": [
+        "telegram_button_callback"
+      ],
+      "implementation_authority_granted": false,
+      "prompt_message": {
+        "messageId": "490",
+        "provider": "telegram"
+      },
+      "raw_response_classification": "button_callback",
+      "response_message": {
+        "messageId": "490",
+        "provider": "telegram"
+      },
+      "transport": "telegram",
+      "trial_id": "m8-1-button-telegram-20260823-001"
+    },
+    "repository": null,
+    "result": "approved",
+    "schema_version": 1,
+    "source_run": "m8-1-button-telegram-20260823-001",
+    "target": {
+      "request_type": "new-project",
+      "track": "handoff",
+      "work_item_id": "WORK-M8-BUTTON-001"
+    },
+    "work_item_id": "WORK-M8-BUTTON-001"
+  },
+  {
+    "authorities": {
+      "agent_ready_allowed": false,
+      "candidate_selected": false,
+      "existing_improvement_selected": true,
+      "handoff_confirmed": false,
+      "implementation_write_approved": false,
+      "repository_creation_approved": false
+    },
+    "candidate": null,
+    "content_hash": "590ae1c0024878507fa62b49dc6aa2d517001753afac1ba7c43e5076a56a4bf6",
+    "decision_id": "DEC-PV1-002-PRODUCT-001",
+    "decision_type": "existing_product_improvement_selection",
+    "effective": true,
+    "human_actor": {
+      "representation": "Production V1 human operator",
+      "type": "telegram_human"
+    },
+    "observed_at": "2026-08-24T12:45:00Z",
+    "product": {
+      "name": "BookShelf",
+      "product_id": "bookshelf"
+    },
+    "proposal": {
+      "objective": "Review whether to select a new BookShelf improvement that adds openBD ISBN enrichment behind the existing BookSearchService extension point.",
+      "proposal_id": "PV1-EVO-006",
+      "source_proposal_id": "EVO-002",
+      "title": "Improve BookShelf: add openBD ISBN enrichment"
+    },
+    "provenance": {
+      "callback_action": "approve",
+      "callback_contract": "m8:v1",
+      "external_mutations": [
+        "telegram_button_callback"
+      ],
+      "implementation_authority_granted": false,
+      "prompt_message": {
+        "messageId": "512",
+        "provider": "telegram"
+      },
+      "raw_response_classification": "button_callback",
+      "response_message": {
+        "messageId": "512",
+        "provider": "telegram"
+      },
+      "transport": "telegram",
+      "trial_id": "production-v1-20260824-001"
+    },
+    "repository": null,
+    "result": "selected",
+    "schema_version": 1,
+    "source_run": "production-v1-20260824-001",
+    "target": {
+      "product_id": "bookshelf",
+      "proposal_id": "PV1-EVO-006",
+      "repository": "kyamada1928/BookShelf",
+      "track": "existing-product"
+    },
+    "work_item_id": "PV1-002-BOOKSHELF-EVO-006"
+  },
+  {
+    "authorities": {
+      "agent_ready_allowed": false,
+      "candidate_selected": false,
+      "existing_improvement_selected": true,
+      "handoff_confirmed": false,
+      "implementation_write_approved": false,
+      "repository_creation_approved": false
+    },
+    "candidate": null,
+    "content_hash": "31f1189f232a2e70c3d524423d4a78c83e9eefeeb693e36427aa2b44337621e3",
+    "decision_id": "DEC-PV1-003-PRODUCT-001",
+    "decision_type": "existing_product_improvement_selection",
+    "effective": true,
+    "human_actor": {
+      "id": "8000000001",
+      "kind": "telegram_user"
+    },
+    "observed_at": "2026-08-24T00:00:00Z",
+    "product": {
+      "name": "BookShelf",
+      "product_id": "bookshelf"
+    },
+    "proposal": {
+      "dependencies": [
+        "supabase/schema.sql",
+        "ShelfService.fetchRandomShelf"
+      ],
+      "evidence": [
+        "README.md#\u4eca\u5f8c\u306e\u62e1\u5f35\u4e88\u5b9a",
+        "TonariNoHondana/Services/ShelfService.swift"
+      ],
+      "expected_user_value": "Random discovery remains responsive as the number of shelves grows.",
+      "objective": "Design a migration and service change for random_key-based public shelf retrieval.",
+      "priority_signal": {
+        "reason": "documented scalability path, but likely not urgent before volume grows",
+        "score": 7,
+        "signals": {
+          "dependency_risk": 6,
+          "evidence_strength": 7,
+          "implementation_scope": 6,
+          "problem_importance": 7,
+          "user_value": 7
+        }
+      },
+      "problem_opportunity": "Random shelf retrieval is MVP-oriented and not efficient for larger datasets",
+      "proposal_id": "PV1-EVO-007",
+      "risks": [
+        "Migration and RLS behavior need careful validation"
+      ],
+      "scope_estimate": "medium",
+      "source_proposal_id": "EVO-003",
+      "title": "Improve BookShelf: random_key-based public shelf retrieval"
+    },
+    "provenance": {
+      "callback_action": "approve",
+      "callback_contract": "m8:v1",
+      "external_mutations": [
+        "telegram_button_callback"
+      ],
+      "implementation_authority_granted": false,
+      "prompt_message": {
+        "messageId": "518",
+        "provider": "telegram"
+      },
+      "raw_response_classification": "button_callback",
+      "response_message": {
+        "messageId": "518",
+        "provider": "telegram"
+      },
+      "transport": "telegram",
+      "trial_id": "production-v1-20260824-003"
+    },
+    "repository": null,
+    "result": "selected",
+    "schema_version": 1,
+    "source_run": "production-v1-20260824-003",
+    "target": {
+      "product_id": "bookshelf",
+      "proposal_id": "PV1-EVO-007",
+      "repository": "kyamada1928/BookShelf",
+      "track": "existing-product"
+    },
+    "work_item_id": "PV1-003-BOOKSHELF-EVO-007"
+  }
+]

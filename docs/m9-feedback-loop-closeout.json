@@ -1,0 +1,58 @@
+{
+  "authority_confirmations": {
+    "agent_ready_allowed": false,
+    "fleet_authorized": false,
+    "github_issue_creation_approved": false,
+    "implementation_write_approved": false,
+    "merge_approved": false,
+    "repository_creation_approved_by_learning": false
+  },
+  "evidence_inputs": [
+    "docs/m5-e2e-trial-bookshelf-evo-001.json",
+    "docs/m7-final-closeout-return-deadline-theater.json",
+    "docs/m4-managed-trial/bookShelf-m4-5-evaluation.json",
+    "docs/m8-telegram-product-decisions-log.json",
+    "docs/production-v1-run-002-state.json"
+  ],
+  "historical_evidence_rewritten": false,
+  "last_production_v1_feedback_ingestion": {
+    "m9_feedback_connected": true,
+    "mode": "local_append_outcome",
+    "normalized_outcome_count": 8,
+    "outcome_id": "m9:existing-project:PV1-002-BOOKSHELF-EVO-006",
+    "portfolio_product_count": 4,
+    "status": "appended"
+  },
+  "learning_contexts": [
+    "docs/m9-new-product-learning-context.json",
+    "docs/m9-existing-product-learning-context-bookshelf.json"
+  ],
+  "limitations": [
+    "Implementation completion is technical completion evidence only; M9 does not infer business success, retention, revenue, or user satisfaction.",
+    "M8 decisions available in the current log are handoff confirmations only; candidate/repository decision signals will appear when future decision logs contain them.",
+    "M4 BookShelf EVO-002, EVO-003, and EVO-004 are recorded as not selected, not explicitly rejected.",
+    "M9 replay uses local source-backed artifacts and does not scrape or mutate GitHub."
+  ],
+  "lineage_demonstrated": {
+    "existing_project": "BookShelf EVO-001 -> M5-3-BOOKSHELF-EVO-001 -> Issue #25 -> PR #26 -> agent:done",
+    "new_project": "IDEA-2026-003 -> M7-3A3-IDEA-2026-003-COMMON-HANDOFF -> Issue #2 -> PR #3 -> agent:done",
+    "production_v1_run_002": "PV1-EVO-006 -> PV1-002-BOOKSHELF-EVO-006 -> Issue #29 -> PR #30 -> agent:done"
+  },
+  "milestone": "M9",
+  "normalized_outcome_count": 8,
+  "normalized_outcomes": "docs/m9-normalized-outcomes.json",
+  "portfolio_knowledge": "docs/m9-portfolio-knowledge.json",
+  "portfolio_product_count": 4,
+  "schema_version": 1,
+  "signal_taxonomy": [
+    "product_candidate_selected",
+    "repository_creation_approved",
+    "improvement_selected",
+    "improvement_not_selected",
+    "handoff_confirmation_accepted",
+    "pull_request_merged",
+    "implementation_terminal_agent_done"
+  ],
+  "status": "DONE / FINAL GO",
+  "title": "Feedback Loop / Portfolio Learning"
+}

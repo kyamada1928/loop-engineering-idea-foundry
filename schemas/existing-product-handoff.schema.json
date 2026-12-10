@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://idea-foundry.local/schemas/existing-product-handoff.schema.json",
+  "title": "Existing Product Handoff",
+  "description": "Compact handoff request for a human-selected Existing Product Evolution proposal.",
+  "type": "object",
+  "required": [
+    "request_type",
+    "source_system",
+    "work_item_id",
+    "product_id",
+    "repository",
+    "source_run",
+    "proposal_id",
+    "title",
+    "objective",
+    "acceptance_criteria",
+    "out_of_scope",
+    "risks",
+    "dependencies",
+    "implementation_notes",
+    "traceability"
+  ],
+  "properties": {
+    "request_type": { "type": "string", "const": "existing-project" },
+    "source_system": { "type": "string", "const": "idea-foundry" },
+    "work_item_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "product_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "repository": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "source_run": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "out_of_scope": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "implementation_notes": { "type": "string", "maxLength": 2000 },
+    "traceability": {
+      "type": "object",
+      "required": ["source_system", "source_run", "proposal_id", "proposal_rank", "source_artifacts"],
+      "properties": {
+        "source_system": { "type": "string", "const": "idea-foundry" },
+        "source_run": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "proposal_id": { "type": "string", "pattern": "^EVO-[0-9]{3}$" },
+        "proposal_rank": { "type": "integer", "minimum": 1 },
+        "source_artifacts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

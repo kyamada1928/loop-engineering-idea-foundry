@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "milestone": "M8.1",
+  "title": "Telegram Button Approval UX",
+  "status": "LIVE BUTTON TRIAL PASS",
+  "base_m8_status_preserved": "DONE / FINAL GO",
+  "decision_type": "handoff_confirmation",
+  "trial_id": "m8-1-button-telegram-20260823-001",
+  "decision_id": "DEC-M8-BUTTON-001",
+  "target": {
+    "track": "handoff",
+    "work_item_id": "WORK-M8-BUTTON-001",
+    "request_type": "new-project"
+  },
+  "button_contract": {
+    "approve": "m8:v1:approve:DEC-M8-BUTTON-001",
+    "reject": "m8:v1:reject:DEC-M8-BUTTON-001",
+    "trusted_binding_source": "pending decision context",
+    "untrusted_callback_fields": [
+      "callback value",
+      "callback action",
+      "decision id in callback"
+    ]
+  },
+  "authority_confirmations": {
+    "button_approval_is_product_decision_only": true,
+    "implementation_write_approved": false,
+    "agent_ready_allowed": false,
+    "fleet_authorized": false,
+    "repository_creation_approved": false,
+    "github_issue_creation_approved": false,
+    "codex_execution_approved": false,
+    "merge_approved": false
+  },
+  "resolved_message_policy": {
+    "preferred": "edit original message when OpenClaw edit presentation support is safely available",
+    "current": "send or render deterministic terminal confirmation with no buttons because local openclaw message edit help does not advertise --presentation"
+  },
+  "live_trial": {
+    "prompt_message": {
+      "provider": "telegram",
+      "messageId": "490"
+    },
+    "button_click_observed": true,
+    "callback_evidence_available": {
+      "raw_callback_value": "m8:v1:approve:DEC-M8-BUTTON-001",
+      "source": "local OpenClaw session evidence",
+      "transport_acknowledgement_only": false
+    },
+    "callback_resolution": {
+      "decision_id": "DEC-M8-BUTTON-001",
+      "action": "approve",
+      "pending_context_target": "WORK-M8-BUTTON-001",
+      "pending_context_decision_type": "handoff_confirmation",
+      "trusted_context_source": "docs/m8-1-telegram-button-approval-trial.json pending decision record and scripts/m8_telegram_live_trial.py context",
+      "callback_controlled_target_used": false,
+      "callback_controlled_repository_used": false,
+      "callback_controlled_policy_used": false
+    },
+    "validated_decision_recorded": true,
+    "decision_log": "docs/m8-telegram-product-decisions-log.json",
+    "closeout_artifact": "docs/m8-1-telegram-button-approval-live-closeout.json",
+    "validated_decision": {
+      "decision_id": "DEC-M8-BUTTON-001",
+      "decision_type": "handoff_confirmation",
+      "target_work_item_id": "WORK-M8-BUTTON-001",
+      "result": "approved",
+      "effective": true,
+      "content_hash": "4a8a33c7553387b2e3b124c3691255cc255ef79b1facb6c0f718aa96d306675a"
+    }
+  },
+  "next_action": "No M8.1 action remains before M9. Preserve M8/M8.1 product-decision evidence as audit records and do not treat it as implementation authority."
+}
