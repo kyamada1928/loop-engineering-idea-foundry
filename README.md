@@ -18,11 +18,14 @@
 
 ```mermaid
 flowchart LR
-    A["idea-foundry（ここ）<br/>何を作るか決める"] -->|Issue を作る| B["agent-kit<br/>作る"]
-    B -->|結果を返す| A
-    H(("人間<br/>スマホのボタン")) -.判断.-> A
-    H -.判断.-> B
+    A["idea-foundry<br/>要件定義・設計を担当"] -->|Issue作成| B["agent-kit<br/>実装を担当"]
+    B -->|実装結果を返す| A
+    H(("人間<br/>（外部入力）")) -.レビュー.-> A
+    H -.レビュー.-> B
 ```
+
+- idea-foundry：https://github.com/kyamada1928/loop-engineering-idea-foundry
+- agent-kit：https://github.com/kyamada1928/loop-engineering-agent-kit
 
 ## なぜ作ったか
 
